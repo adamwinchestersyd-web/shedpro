@@ -1,0 +1,1368 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="12.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProductVersion>9.0.30729</ProductVersion>
+    <SchemaVersion>2.0</SchemaVersion>
+    <ProjectGuid>{C215D627-33A3-4DCE-A9B3-08A92B4211C4}</ProjectGuid>
+    <OutputType>WinExe</OutputType>
+    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <RootNamespace>ForeSite</RootNamespace>
+    <AssemblyName>ShedPro</AssemblyName>
+    <TargetFrameworkVersion>v4.8</TargetFrameworkVersion>
+    <FileAlignment>512</FileAlignment>
+    <ProjectTypeGuids>{60dc8134-eba5-43b8-bcc9-bb4bc16c2548};{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}</ProjectTypeGuids>
+    <WarningLevel>4</WarningLevel>
+    <FileUpgradeFlags>
+    </FileUpgradeFlags>
+    <UpgradeBackupLocation>
+    </UpgradeBackupLocation>
+    <OldToolsVersion>3.5</OldToolsVersion>
+    <TargetFrameworkProfile />
+    <PublishUrl>publish\</PublishUrl>
+    <Install>true</Install>
+    <InstallFrom>Disk</InstallFrom>
+    <UpdateEnabled>false</UpdateEnabled>
+    <UpdateMode>Foreground</UpdateMode>
+    <UpdateInterval>7</UpdateInterval>
+    <UpdateIntervalUnits>Days</UpdateIntervalUnits>
+    <UpdatePeriodically>false</UpdatePeriodically>
+    <UpdateRequired>false</UpdateRequired>
+    <MapFileExtensions>true</MapFileExtensions>
+    <ApplicationRevision>0</ApplicationRevision>
+    <ApplicationVersion>0.1.35.%2a</ApplicationVersion>
+    <IsWebBootstrapper>false</IsWebBootstrapper>
+    <UseApplicationTrust>false</UseApplicationTrust>
+    <BootstrapperEnabled>true</BootstrapperEnabled>
+    <NuGetPackageImportStamp>
+    </NuGetPackageImportStamp>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\Debug\</OutputPath>
+    <DefineConstants>TRACE;DEBUG;NOEXCEPTIONHANDLING</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+    <PlatformTarget>x86</PlatformTarget>
+    <UseVSHostingProcess>true</UseVSHostingProcess>
+    <Prefer32Bit>false</Prefer32Bit>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\Release\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+    <PlatformTarget>x86</PlatformTarget>
+    <Prefer32Bit>false</Prefer32Bit>
+  </PropertyGroup>
+  <PropertyGroup>
+    <StartupObject>ForeSite.AppStartup</StartupObject>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'Debug|x86'">
+    <DebugSymbols>true</DebugSymbols>
+    <OutputPath>bin\x86\Debug\</OutputPath>
+    <DefineConstants>TRACE;DEBUG;NOEXCEPTIONHANDLING</DefineConstants>
+    <DebugType>full</DebugType>
+    <PlatformTarget>x86</PlatformTarget>
+    <ErrorReport>prompt</ErrorReport>
+    <CodeAnalysisRuleSet>MinimumRecommendedRules.ruleset</CodeAnalysisRuleSet>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'Release|x86'">
+    <OutputPath>bin\x86\Release\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <Optimize>true</Optimize>
+    <DebugType>pdbonly</DebugType>
+    <PlatformTarget>x86</PlatformTarget>
+    <ErrorReport>prompt</ErrorReport>
+    <CodeAnalysisRuleSet>MinimumRecommendedRules.ruleset</CodeAnalysisRuleSet>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'Debug|x64'">
+    <DebugSymbols>true</DebugSymbols>
+    <OutputPath>bin\x64\Debug\</OutputPath>
+    <DefineConstants>TRACE;DEBUG;NOEXCEPTIONHANDLING</DefineConstants>
+    <DebugType>full</DebugType>
+    <PlatformTarget>x64</PlatformTarget>
+    <ErrorReport>prompt</ErrorReport>
+    <CodeAnalysisRuleSet>MinimumRecommendedRules.ruleset</CodeAnalysisRuleSet>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'Release|x64'">
+    <OutputPath>bin\x64\Release\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <Optimize>true</Optimize>
+    <DebugType>pdbonly</DebugType>
+    <PlatformTarget>x64</PlatformTarget>
+    <ErrorReport>prompt</ErrorReport>
+    <CodeAnalysisRuleSet>MinimumRecommendedRules.ruleset</CodeAnalysisRuleSet>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="CrashReporter.NET">
+      <HintPath>..\packages\CrashReporterdotNet.1.5\lib\net20\CrashReporter.NET.dll</HintPath>
+    </Reference>
+    <Reference Include="CsvHelper, Version=2.0.0.0, Culture=neutral, PublicKeyToken=8c4959082be5c823, processorArchitecture=MSIL">
+      <HintPath>..\packages\CsvHelper.2.16.3.0\lib\net45\CsvHelper.dll</HintPath>
+    </Reference>
+    <Reference Include="Itenso.Windows.Controls.ListViewLayout">
+      <HintPath>..\Library\Itenso.Windows.Controls.ListViewLayout\Itenso.Windows.Controls.ListViewLayout.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Build.Framework" />
+    <Reference Include="Microsoft.CSharp" />
+    <Reference Include="Microsoft.VisualBasic" />
+    <Reference Include="Microsoft.WindowsAPICodePack, Version=1.1.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.WindowsAPICodePack.Core.1.1.0\lib\Microsoft.WindowsAPICodePack.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="Microsoft.WindowsAPICodePack.Shell, Version=1.1.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.WindowsAPICodePack.Shell.1.1.0\lib\Microsoft.WindowsAPICodePack.Shell.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="ReachFramework">
+      <RequiredTargetFramework>3.0</RequiredTargetFramework>
+    </Reference>
+    <Reference Include="System" />
+    <Reference Include="System.Core">
+      <RequiredTargetFramework>3.5</RequiredTargetFramework>
+    </Reference>
+    <Reference Include="System.Data.SQLite, Version=1.0.115.5, Culture=neutral, PublicKeyToken=db937bc2d44ff139, processorArchitecture=MSIL">
+      <HintPath>..\packages\Stub.System.Data.SQLite.Core.NetFramework.1.0.115.5\lib\net40\System.Data.SQLite.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Drawing" />
+    <Reference Include="System.Printing">
+      <RequiredTargetFramework>3.0</RequiredTargetFramework>
+    </Reference>
+    <Reference Include="System.Runtime.Remoting" />
+    <Reference Include="System.Windows.Forms" />
+    <Reference Include="System.Xaml" />
+    <Reference Include="System.Xml.Linq">
+      <RequiredTargetFramework>3.5</RequiredTargetFramework>
+    </Reference>
+    <Reference Include="System.Data.DataSetExtensions">
+      <RequiredTargetFramework>3.5</RequiredTargetFramework>
+    </Reference>
+    <Reference Include="System.Data" />
+    <Reference Include="System.Xml" />
+    <Reference Include="UIAutomationProvider">
+      <RequiredTargetFramework>3.0</RequiredTargetFramework>
+    </Reference>
+    <Reference Include="WindowsBase">
+      <RequiredTargetFramework>3.0</RequiredTargetFramework>
+    </Reference>
+    <Reference Include="PresentationCore">
+      <RequiredTargetFramework>3.0</RequiredTargetFramework>
+    </Reference>
+    <Reference Include="PresentationFramework">
+      <RequiredTargetFramework>3.0</RequiredTargetFramework>
+    </Reference>
+    <Reference Include="Wpf.SplitButton, Version=1.1.0.0, Culture=neutral, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\Library\WPFSplitButton\Wpf.SplitButton.dll</HintPath>
+    </Reference>
+    <Reference Include="WPFToolkit.Extended">
+      <HintPath>..\Library\ExtendedWPFToolkit\WPFToolkit.Extended.dll</HintPath>
+    </Reference>
+  </ItemGroup>
+  <ItemGroup>
+    <ApplicationDefinition Include="App.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </ApplicationDefinition>
+    <Compile Include="App.xaml.cs">
+      <DependentUpon>App.xaml</DependentUpon>
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Classes\CMF\AccessControl\AclPaths.cs" />
+    <Compile Include="Classes\CMF\AccessControl\Permissions.cs" />
+    <Compile Include="Classes\CMF\AccessControl\Roles.cs" />
+    <Compile Include="Classes\CMF\Entities\Inventory\Attributes\MetalFinishType.cs" />
+    <Compile Include="Classes\CMF\Entities\Inventory\IPart.cs" />
+    <Compile Include="Classes\CMF\Entities\Inventory\IPartDefinition.cs" />
+    <Compile Include="Classes\CMF\Entities\Inventory\Parts\Floors\FloorPart.cs" />
+    <Compile Include="Classes\CMF\Entities\Inventory\Parts\Floors\FootingsFloorPart.cs" />
+    <Compile Include="Classes\CMF\Entities\Inventory\Parts\Floors\SlabFloorPart.cs" />
+    <Compile Include="Classes\CMF\Entities\Inventory\Parts\GenericPart.cs" />
+    <Compile Include="Classes\CMF\Entities\Inventory\Parts\Hardware\RadDrivePart.cs" />
+    <Compile Include="Classes\CMF\Entities\Inventory\Parts\LaborPart.cs" />
+    <Compile Include="Classes\CMF\Entities\Inventory\Parts\LinearMetal\Downpipe.cs" />
+    <Compile Include="Classes\CMF\Entities\Inventory\Parts\Openings\FixedOpeningPart.cs" />
+    <Compile Include="Classes\CMF\Entities\Inventory\Parts\Openings\OpeningPart.cs" />
+    <Compile Include="Classes\CMF\Entities\Inventory\Parts\Openings\PADoorPart.cs" />
+    <Compile Include="Classes\CMF\Entities\Inventory\Parts\Openings\SlidingGlassDoorPart.cs" />
+    <Compile Include="Classes\CMF\Entities\Inventory\Parts\Openings\WindowPart.cs" />
+    <Compile Include="Classes\CMF\Entities\Inventory\Parts\Openings\RadPart.cs" />
+    <Compile Include="Classes\CMF\Entities\Inventory\Parts\LinearMetal\Guttering.cs" />
+    <Compile Include="Classes\CMF\Entities\Inventory\SupplierParts\FloorSupplierPart.cs" />
+    <Compile Include="Classes\CMF\Entities\Inventory\SupplierParts\DomainPartsCatalog.cs" />
+    <Compile Include="Classes\CMF\Entities\Inventory\SupplierParts\FootingsFloorSupplierPart.cs" />
+    <Compile Include="Classes\CMF\Entities\Inventory\SupplierParts\GenericSupplierPart.cs" />
+    <Compile Include="Classes\CMF\Entities\Inventory\SupplierParts\GenericSupplierPartVariation.cs" />
+    <Compile Include="Classes\CMF\Entities\Inventory\SupplierParts\ISupplierCatalogEntry.cs" />
+    <Compile Include="Classes\CMF\Entities\Inventory\SupplierParts\LysaghtRadVariationImporter.cs" />
+    <Compile Include="Classes\CMF\Entities\Inventory\SupplierParts\LysaghtSupplierParts.cs" />
+    <Compile Include="Classes\CMF\Entities\Inventory\SupplierParts\OpeningSupplierPart.cs" />
+    <Compile Include="Classes\CMF\Entities\Inventory\SupplierParts\OpeningSupplierPartVariation.cs" />
+    <Compile Include="Classes\CMF\Entities\Inventory\SupplierParts\RadDriveSupplierPart.cs" />
+    <Compile Include="Classes\CMF\Entities\Inventory\SupplierParts\SlabFloorSupplierPart.cs" />
+    <Compile Include="Classes\CMF\Entities\Inventory\SupplierParts\SlidingGlassDoorSupplierPart.cs" />
+    <Compile Include="Classes\CMF\Entities\Inventory\SupplierParts\StramitSupplierParts.cs" />
+    <Compile Include="Classes\CMF\Entities\Inventory\SupplierParts\SupplierPartsCatalogLink.cs" />
+    <Compile Include="Classes\CMF\Entities\Inventory\SupplierParts\RadSupplierPart.cs" />
+    <Compile Include="Classes\CMF\Entities\Inventory\SupplierParts\RadSupplierPartVariation.cs" />
+    <Compile Include="Classes\CMF\Entities\Inventory\SupplierParts\SupplierPartsCollection.cs" />
+    <Compile Include="Classes\CMF\Entities\Quotations\Quotation.cs" />
+    <Compile Include="Classes\CMF\Entities\Quotations\QuotationLineItem.cs" />
+    <Compile Include="Classes\CMF\Entities\Quotations\QuotationOptionsSchema.cs" />
+    <Compile Include="Classes\CMF\Operations\SupplierPricingImportOperation.cs" />
+    <Compile Include="Classes\CMF\Storage\FSBuildingModelSchema.cs" />
+    <Compile Include="Classes\CMF\Storage\FSBuildingModelSchemaV3.cs" />
+    <Compile Include="Classes\CMF\Storage\FSBuildingModelSchemaV2.cs" />
+    <Compile Include="Classes\CMF\Storage\FSEngineeringSchema.cs" />
+    <Compile Include="Classes\CMF\Storage\FSEngineeringSchemaV7.cs" />
+    <Compile Include="Classes\CMF\Storage\FSEngineeringSchemaV6.cs" />
+    <Compile Include="Classes\CMF\Storage\FSEngineeringSchemaV5.cs" />
+    <Compile Include="Classes\CMF\Storage\FSEngineeringSchemaV4.cs" />
+    <Compile Include="Classes\CMF\Storage\FSEngineeringSchemaV3.cs" />
+    <Compile Include="Classes\CMF\Storage\FSInventorySchemaV4.cs" />
+    <Compile Include="Classes\CMF\Storage\FSInventorySchemaV3.cs" />
+    <Compile Include="Classes\CMF\Storage\FSInventorySchemaV2.cs" />
+    <Compile Include="Classes\CMF\Storage\FSSupplierInventoryDataLysaghtSchemaV2.cs" />
+    <Compile Include="Classes\CMF\Storage\FSSupplierInventoryDataCommonSchemaV1.cs" />
+    <Compile Include="Classes\CMF\Storage\FSSupplierInventoryDataStramitSchemaV4.cs" />
+    <Compile Include="Classes\CMF\Storage\FSSupplierInventoryDataStramitSchemaV3.cs" />
+    <Compile Include="Classes\CMF\Storage\FSSupplierInventoryDataStramitSchemaV2.cs" />
+    <Compile Include="Classes\CMF\Storage\FSSupplierInventoryDataStramitSchemaV1.cs" />
+    <Compile Include="Classes\CMF\Storage\FSSupplierInventoryDataLysaghtSchemaV1.cs" />
+    <Compile Include="Classes\CMF\Storage\FSSupplierInventoryDataStramitSchemaV5.cs" />
+    <Compile Include="Classes\CMF\Storage\FSSupplierInventorySchemaV1.cs" />
+    <Compile Include="Classes\CMF\Storage\FSSupplierInventoryDataSchemaBase.cs" />
+    <Compile Include="Classes\CMF\Storage\FSSupplierInventorySchemaV6.cs" />
+    <Compile Include="Classes\CMF\Storage\FSSupplierInventorySchemaV5.cs" />
+    <Compile Include="Classes\CMF\Storage\FSSupplierInventorySchemaV4.cs" />
+    <Compile Include="Classes\CMF\Storage\FSSupplierInventorySchemaV3.cs" />
+    <Compile Include="Classes\CMF\Storage\FSSupplierInventorySchemaV2.cs" />
+    <Compile Include="Classes\Designer\BuildingModel\AwningPurlin.cs" />
+    <Compile Include="Classes\Designer\BuildingModel\BuildingEavePurlin.cs" />
+    <Compile Include="Classes\Designer\BuildingModel\ClearOpeningArgs.cs" />
+    <Compile Include="Classes\Designer\BuildingModel\CMFSchema\EnclosableWallSupportSchema.cs" />
+    <Compile Include="Classes\Designer\BuildingModel\CMFSchema\WallSupportSchema.cs" />
+    <Compile Include="Classes\Designer\BuildingModel\ComponentBoundsType.cs" />
+    <Compile Include="Classes\Designer\BuildingModel\Conditions\MetalFinishCondition.cs" />
+    <Compile Include="Classes\Designer\BuildingModel\Conditions\MetalFinishTypeCondition.cs" />
+    <Compile Include="Classes\Designer\BuildingModel\Conditions\OpeningPartIncludedCondition.cs" />
+    <Compile Include="Classes\Designer\BuildingModel\Conditions\RadHeightCondition.cs" />
+    <Compile Include="Classes\Designer\BuildingModel\Conditions\RadWidthCondition.cs" />
+    <Compile Include="Classes\CMF\Entities\Inventory\SupplierParts\Supplier.cs" />
+    <Compile Include="Classes\CMF\Entities\Inventory\SupplierParts\SupplierPart.cs" />
+    <Compile Include="Classes\CMF\Entities\Inventory\SupplierParts\SupplierPartsCatalog.cs" />
+    <Compile Include="Classes\CMF\Entities\Inventory\SupplierParts\SupplierPartVariation.cs" />
+    <Compile Include="Classes\CMF\Entities\Projects\BuildingDesignResource.cs" />
+    <Compile Include="Classes\CMF\Entities\ContactCategories.cs" />
+    <Compile Include="Classes\CMF\Entities\Inventory\Attributes\Attribute.cs" />
+    <Compile Include="Classes\CMF\Entities\Inventory\Attributes\MetalFinish.cs" />
+    <Compile Include="Classes\CMF\Entities\Inventory\Parts\Hardware\Bracket.cs" />
+    <Compile Include="Classes\CMF\Entities\Inventory\Parts\Hardware\Fixing.cs" />
+    <Compile Include="Classes\CMF\Entities\Inventory\Parts\LinearMetal\CFlashing.cs" />
+    <Compile Include="Classes\CMF\Entities\Inventory\Parts\LinearMetal\CSectionSteel.cs" />
+    <Compile Include="Classes\CMF\Entities\Inventory\Parts\LinearMetal\Flashing.cs" />
+    <Compile Include="Classes\CMF\Entities\Inventory\Parts\LinearMetal\LFlashing.cs" />
+    <Compile Include="Classes\CMF\Entities\Inventory\Parts\LinearMetal\LinearMetal.cs" />
+    <Compile Include="Classes\CMF\Entities\Inventory\Parts\LinearMetal\TopHatSteel.cs" />
+    <Compile Include="Classes\CMF\Entities\Inventory\Parts\LinearMetal\ZSectionSteel.cs" />
+    <Compile Include="Classes\CMF\Entities\Inventory\Parts\Part.cs" />
+    <Compile Include="Classes\CMF\Entities\Inventory\Parts\SheetMetal\SheetMetal.cs" />
+    <Compile Include="Classes\CMF\Entities\Projects\NoteResource.cs" />
+    <Compile Include="Classes\CMF\Entities\Organization.cs" />
+    <Compile Include="Classes\CMF\Entities\Projects\ProjectResource.cs" />
+    <Compile Include="Classes\CMF\Storage\FSBuildingModelSchemaV1.cs" />
+    <Compile Include="Classes\CMF\Storage\FSEngineeringSchemaV2.cs" />
+    <Compile Include="Classes\CMF\Storage\FSInventorySchemaV1.cs" />
+    <Compile Include="Classes\CMF\Storage\FSStorageCompatibility.cs" />
+    <Compile Include="Classes\Designer\BuildingFormatting\Formatter.cs" />
+    <Compile Include="Classes\Designer\BuildingFormatting\StandardFormatter2010.cs" />
+    <Compile Include="Classes\Designer\BuildingModel\AnchorLink.cs" />
+    <Compile Include="Classes\Designer\BuildingModel\Gutter.cs" />
+    <Compile Include="Classes\Designer\BuildingModel\DownpipeInfo.cs" />
+    <Compile Include="Classes\Designer\BuildingModel\GirtPosition.cs" />
+    <Compile Include="Classes\Designer\BuildingModel\IBuildingModelRenderable.cs" />
+    <Compile Include="Classes\Designer\BuildingModel\IEnclosableWallSupport.cs" />
+    <Compile Include="Classes\Designer\BuildingModel\IOpeningArgs.cs" />
+    <Compile Include="Classes\Designer\BuildingModel\IRoofedStructure.cs" />
+    <Compile Include="Classes\Designer\BuildingModel\ISectionComponentRegionSource.cs" />
+    <Compile Include="Classes\Designer\BuildingModel\ISupport.cs" />
+    <Compile Include="Classes\Designer\BuildingModel\ISupportedFrame.cs" />
+    <Compile Include="Classes\CMF\Entities\Inventory\SupplierParts\FixedOpeningSupplierPart.cs" />
+    <Compile Include="Classes\CMF\Entities\Inventory\SupplierParts\PADoorSupplierPart.cs" />
+    <Compile Include="Classes\Designer\BuildingModel\LinearRunComponent.cs" />
+    <Compile Include="Classes\Designer\BuildingModel\OpeningFixedArgs.cs" />
+    <Compile Include="Classes\Designer\BuildingModel\OpeningGroup.cs" />
+    <Compile Include="Classes\Designer\BuildingModel\OpeningMullion.cs" />
+    <Compile Include="Classes\Designer\BuildingModel\OpeningSet.cs" />
+    <Compile Include="Classes\Designer\BuildingModel\PositionCandidate.cs" />
+    <Compile Include="Classes\Designer\BuildingModel\PositionCandidateCollection.cs" />
+    <Compile Include="Classes\Designer\BuildingModel\RADArgs.cs" />
+    <Compile Include="Classes\Designer\BuildingModel\RADCandidate.cs" />
+    <Compile Include="Classes\Designer\BuildingModel\RADCandidateCollection.cs" />
+    <Compile Include="Classes\Designer\BuildingModel\RoofPlaneInfo.cs" />
+    <Compile Include="Classes\Designer\BuildingModel\SlidingGlassDoor.cs" />
+    <Compile Include="Classes\Designer\BuildingModel\TopSideWall.cs" />
+    <Compile Include="Classes\Designer\BuildingModel\EndWallSpan.cs" />
+    <Compile Include="Classes\Designer\BuildingModel\SectionComponentCoordinateOrderedList.cs" />
+    <Compile Include="Classes\Designer\BuildingModel\SideWallSpan.cs" />
+    <Compile Include="Classes\Designer\BuildingModel\WallSection.cs" />
+    <Compile Include="Classes\Designer\BuildingModel\WallSectionCollection.cs" />
+    <Compile Include="Classes\Designer\BuildingModel\WallSectionLine.cs" />
+    <Compile Include="Classes\Designer\BuildingModel\WallSectionLineCollection.cs" />
+    <Compile Include="Classes\Designer\BuildingModel\WallSectionPoint.cs" />
+    <Compile Include="Classes\Designer\BuildingModel\WallSheet.cs" />
+    <Compile Include="Classes\Designer\BuildingModel\WallSpan.cs" />
+    <Compile Include="Classes\CMF\Entities\Inventory\SupplierParts\WindowSupplierPart.cs" />
+    <Compile Include="Classes\Designer\BuildingValidation\Solutions\HelpSolution.cs" />
+    <Compile Include="Classes\Designer\BuildingValidation\ValidationMessages\DimensionOutOfRangeMessage.cs" />
+    <Compile Include="Classes\Designer\BuildingValidation\ValidationMessages\GenericValidationMessage.cs" />
+    <Compile Include="Classes\Designer\BuildingValidation\ValidationMessages\OpenBuildingStandardAwningIllegalMessage.cs" />
+    <Compile Include="Classes\Designer\BuildingValidation\ValidationMessages\OpenBuildingSkirtWallMissingMessage.cs" />
+    <Compile Include="Classes\Designer\BuildingValidation\ValidationMessages\OpenBuildingSkirtWallTooShortMessage.cs" />
+    <Compile Include="Classes\Designer\BuildingValidation\ValidationMessages\OpeningBoundsCollisionMessage.cs" />
+    <Compile Include="Classes\Designer\BuildingValidation\ValidationMessages\PropertyInvalidMessage.cs" />
+    <Compile Include="Classes\Designer\Commanding\AwningCreateSequenceCommand.cs" />
+    <Compile Include="Classes\Designer\BuildingModel\OpeningArgs.cs" />
+    <Compile Include="Classes\Designer\Commanding\OpeningFixedCreateCommand.cs" />
+    <Compile Include="Classes\Designer\Commanding\OpeningClearCreateCommand.cs" />
+    <Compile Include="Classes\Designer\Commanding\OpeningPADoorCreateCommand.cs" />
+    <Compile Include="Classes\Designer\Commanding\OpeningCreateCommand.cs" />
+    <Compile Include="Classes\Designer\Commanding\OpeningRadCreateCommand.cs" />
+    <Compile Include="Classes\Designer\Commanding\OpeningRemoveCommand.cs" />
+    <Compile Include="Classes\Designer\BuildingModel\OpeningResizableArgs.cs" />
+    <Compile Include="Classes\Designer\Commanding\OpeningResizableCreateCommand.cs" />
+    <Compile Include="Classes\Designer\Commanding\OpeningWindowCreateCommand.cs" />
+    <Compile Include="Classes\Designer\Commanding\RemoveReplaceColumnCommand.cs" />
+    <Compile Include="Classes\Designer\Commanding\WallPunchCommand.cs" />
+    <Compile Include="Classes\Designer\Dimensioning\FramingDiagramDimensioner.cs" />
+    <Compile Include="Classes\Designer\Dimensioning\RoofPlaneFramingDimensioner.cs" />
+    <Compile Include="Classes\Designer\Dimensioning\WallFramingDiagramDimensioner.cs" />
+    <Compile Include="Classes\Designer\Dimensioning\DimensionBuildEventArgs.cs" />
+    <Compile Include="Classes\Designer\Dimensioning\FloorLayerDimensioner.cs" />
+    <Compile Include="Classes\Designer\Dimensioning\OpeningsLayerDimensioner.cs" />
+    <Compile Include="Classes\Designer\Dimensioning\OutputDimensioner.cs" />
+    <Compile Include="Classes\Designer\Dimensioning\PresentationKeyDimensioner.cs" />
+    <Compile Include="Classes\Designer\Dimensioning\WallSheetingDiagramDimensioner.cs" />
+    <Compile Include="Classes\Designer\Dimensioning\WallsKeyDiagramDimensioner.cs" />
+    <Compile Include="Classes\Designer\Dimensioning\PresentationFramingDimensioner.cs" />
+    <Compile Include="Classes\Designer\Dimensioning\WallsLayerDimensioner.cs" />
+    <Compile Include="Classes\Designer\Drawing\RoofDiagramDrawingController.cs" />
+    <Compile Include="Classes\Designer\Drawing\WallDiagramDrawingController.cs" />
+    <Compile Include="Classes\Designer\Drawing\WallFramingDrawingController.cs" />
+    <Compile Include="Classes\Designer\Drawing\DrawingWatermark.cs" />
+    <Compile Include="Classes\Designer\Drawing\Footnote.cs" />
+    <Compile Include="Classes\Designer\Drawing\FootnoteCollection.cs" />
+    <Compile Include="Classes\Designer\Drawing\Label.cs" />
+    <Compile Include="Classes\Designer\Drawing\LabelDimension.cs" />
+    <Compile Include="Classes\Designer\Drawing\DimensionTierCollection.cs" />
+    <Compile Include="Classes\Designer\Drawing\EnumExtensions.cs" />
+    <Compile Include="Classes\Designer\Drawing\RoofPitchLabel.cs" />
+    <Compile Include="Classes\Designer\Drawing\WallSheetingDrawingController.cs" />
+    <Compile Include="Classes\Designer\MaterialList\CMFSchema\OptionsSchema.cs" />
+    <Compile Include="Classes\Designer\MaterialList\ConditionalPartQuantity.cs" />
+    <Compile Include="Classes\Designer\MaterialList\FixingPartUsage.cs" />
+    <Compile Include="Classes\Designer\MaterialList\FlashingPartUsage.cs" />
+    <Compile Include="Classes\Designer\MaterialList\PartUsageQuantities\AwningLengthQuantity.cs" />
+    <Compile Include="Classes\Designer\MaterialList\PartUsageQuantities\BuildingAreaQuantity.cs" />
+    <Compile Include="Classes\Designer\MaterialList\PartUsageQuantities\BuildingVolumeQuantity.cs" />
+    <Compile Include="Classes\Designer\MaterialList\PartUsageQuantities\ConcreteAreaQuantity.cs" />
+    <Compile Include="Classes\Designer\MaterialList\PartUsageQuantities\RakingBeamLengthQuantity.cs" />
+    <Compile Include="Classes\Designer\MaterialList\PartUsageQuantities\WallSpanAreaQuantity.cs" />
+    <Compile Include="Classes\Designer\MaterialList\PartUsageQuantity.cs" />
+    <Compile Include="Classes\Designer\MaterialList\GenericPartUsage.cs" />
+    <Compile Include="Classes\Designer\MaterialList\MaterialList.cs" />
+    <Compile Include="Classes\Designer\MaterialList\MaterialListGenerator.cs" />
+    <Compile Include="Classes\Designer\MaterialList\OpeningPartUsage.cs" />
+    <Compile Include="Classes\Designer\MaterialList\PartQuantity.cs" />
+    <Compile Include="Classes\Designer\MaterialList\PartSchedule.cs" />
+    <Compile Include="Classes\Designer\MaterialList\PartUsage.cs" />
+    <Compile Include="Classes\Designer\MaterialList\PartUsageOption.cs" />
+    <Compile Include="Classes\Designer\MaterialList\RadPartUsage.cs" />
+    <Compile Include="Classes\Designer\MaterialList\SheetMetalPartUsage.cs" />
+    <Compile Include="Classes\Designer\MaterialList\StandardMaterialListGenerator2015.cs" />
+    <Compile Include="Classes\Designer\Tools\AddOpeningFixedTool.cs" />
+    <Compile Include="Classes\Designer\Tools\AddOpeningHoleTool.cs" />
+    <Compile Include="Classes\Designer\Tools\AddOpeningPADoorTool.cs" />
+    <Compile Include="Classes\Designer\Tools\AddOpeningRadTool.cs" />
+    <Compile Include="Classes\Designer\Tools\AddOpeningResizableTool.cs" />
+    <Compile Include="Classes\Designer\Tools\AddOpeningSlidingGlassDoorTool.cs" />
+    <Compile Include="Classes\Designer\Tools\AddOpeningTool.cs" />
+    <Compile Include="Classes\Designer\Tools\AddOpeningWindowTool.cs" />
+    <Compile Include="Classes\Designer\Tools\AddRemoveGableInfillTool.cs" />
+    <Compile Include="Classes\Designer\Tools\FloorSectionPointerTool.cs" />
+    <Compile Include="Classes\Designer\ViewModel\ModelBox.cs" />
+    <Compile Include="Classes\Designer\ViewModel\ModelRect.cs" />
+    <Compile Include="Classes\Designer\ViewModel\ModelVerticalRect.cs" />
+    <Compile Include="Classes\Designer\WindCode\AwningColumnAndRafterProfileCondition.cs" />
+    <Compile Include="Classes\Designer\WindCode\AwningColumnAndRafterProfileDepthCondition.cs" />
+    <Compile Include="Classes\Designer\WindCode\AwningColumnAndRafterSchedule.cs" />
+    <Compile Include="Classes\Designer\WindCode\AwningFootingSchedule.cs" />
+    <Compile Include="Classes\Designer\WindCode\AwningPurlinSchedule.cs" />
+    <Compile Include="Classes\Designer\WindCode\AwningRakingBeamSchedule.cs" />
+    <Compile Include="Classes\Designer\WindCode\AwningSpanCondition.cs" />
+    <Compile Include="Classes\Designer\WindCode\AwningSpanConditionalPart.cs" />
+    <Compile Include="Classes\Designer\WindCode\BuildingApexTieSchedule.cs" />
+    <Compile Include="Classes\Designer\WindCode\BuildingBaySizeMaxSchedule.cs" />
+    <Compile Include="Classes\Designer\WindCode\BuildingBoredPierFootingSchedule.cs" />
+    <Compile Include="Classes\Designer\WindCode\BuildingColumnAndRafterSchedule.cs" />
+    <Compile Include="Classes\Designer\WindCode\BuildingColumnLateralBracingSchedule.cs" />
+    <Compile Include="Classes\Designer\WindCode\BuildingColumnProfileCondition.cs" />
+    <Compile Include="Classes\Designer\WindCode\BuildingColumnProfileDepthCondition.cs" />
+    <Compile Include="Classes\Designer\WindCode\BuildingEngineeringClassCondition.cs" />
+    <Compile Include="Classes\Designer\WindCode\BuildingGirtProfileCondition.cs" />
+    <Compile Include="Classes\Designer\WindCode\BuildingHeightCondition.cs" />
+    <Compile Include="Classes\Designer\WindCode\BuildingKneeBraceSchedule.cs" />
+    <Compile Include="Classes\Designer\WindCode\BuildingMassFootingSchedule.cs" />
+    <Compile Include="Classes\Designer\WindCode\BuildingMullionHeightMaxCondition.cs" />
+    <Compile Include="Classes\Designer\WindCode\BuildingMullionProfileCondition.cs" />
+    <Compile Include="Classes\Designer\WindCode\BuildingMullionProfileDepthCondition.cs" />
+    <Compile Include="Classes\Designer\WindCode\BuildingMullionSchedule.cs" />
+    <Compile Include="Classes\Designer\WindCode\BuildingPurlinAndGirtLateralBracingSchedule.cs" />
+    <Compile Include="Classes\Designer\WindCode\BuildingRafterLateralBracingSchedule.cs" />
+    <Compile Include="Classes\Designer\WindCode\BuildingRafterProfileCondition.cs" />
+    <Compile Include="Classes\Designer\WindCode\BuildingRafterProfileDepthCondition.cs" />
+    <Compile Include="Classes\Designer\WindCode\BuildingRakingBeamSchedule.cs" />
+    <Compile Include="Classes\Designer\WindCode\BuildingRoofPitchCondition.cs" />
+    <Compile Include="Classes\Designer\WindCode\BuildingSpanAndHeightCondition.cs" />
+    <Compile Include="Classes\Designer\WindCode\BuildingSpanAndHeightConditionalPart.cs" />
+    <Compile Include="Classes\Designer\WindCode\BuildingSpanCondition.cs" />
+    <Compile Include="Classes\Designer\WindCode\BuildingSpanConditionalPart.cs" />
+    <Compile Include="Classes\Designer\WindCode\CMFSchema.cs" />
+    <Compile Include="Classes\Designer\WindCode\BuildingVolumeCondition.cs" />
+    <Compile Include="Classes\Designer\WindCode\DesignSlabAreaCondition.cs" />
+    <Compile Include="Classes\Designer\WindCode\GirtAlignmentCondition.cs" />
+    <Compile Include="Classes\Designer\WindCode\IFootingSpecification.cs" />
+    <Compile Include="Classes\Designer\WindCode\MullionAlignmentCondition.cs" />
+    <Compile Include="Classes\Designer\WindCode\SheetMetalEngineeringProfile.cs" />
+    <Compile Include="Classes\Designer\WindCode\UprightProfileCondition.cs" />
+    <Compile Include="Classes\Designer\WindCode\UprightProfileDepthCondition.cs" />
+    <Compile Include="Classes\Designer\WindCode\WindCode.cs" />
+    <Compile Include="Classes\Designer\WindCode\WindCodeSettings.cs" />
+    <Compile Include="Classes\Presentation\Printing\FloorInfo.cs" />
+    <Compile Include="Classes\Presentation\Printing\OpeningInfo.cs" />
+    <Compile Include="Classes\Presentation\Printing\BuildingDrawings\BuildingDrawingsDocumentContext.cs" />
+    <Compile Include="Classes\Presentation\Printing\BuildingDrawings\BuildingDrawingsPrintLayout.cs" />
+    <Compile Include="Classes\Presentation\Printing\BuildingDrawings\BuildingDrawingsPrintSection.cs" />
+    <Compile Include="Classes\Presentation\Printing\BuildingDrawings\FivePagePrintLayout.cs" />
+    <Compile Include="Classes\Presentation\Printing\BuildingDrawings\OnePageLandscapePrintLayout.cs" />
+    <Compile Include="Classes\Presentation\IBuildingViewModel.cs" />
+    <Compile Include="Classes\Presentation\Printing\BuildingDrawings\TwoPageBuildingDrawingsDocumentContext.cs" />
+    <Compile Include="Classes\Presentation\Printing\BuildingDrawings\TwoPageLandscapePrintLayout.cs" />
+    <Compile Include="Classes\Presentation\Printing\BuildingDrawings\TwoPagePortraitPrintLayout.cs" />
+    <Compile Include="Classes\Presentation\Printing\BuildingInfo.cs" />
+    <Compile Include="Classes\Presentation\Printing\BuildingPrintBatch.cs" />
+    <Compile Include="Classes\Presentation\Printing\Quotation\DefaultLayout.cs" />
+    <Compile Include="Classes\Presentation\Printing\Quotation\QuotationDocumentContext.cs" />
+    <Compile Include="Classes\Presentation\Printing\Quotation\QuotationPrintLayout.cs" />
+    <Compile Include="Classes\Presentation\Printing\Quotation\QuotationPrintSection.cs" />
+    <Compile Include="Classes\Presentation\Printing\DocumentContentContext.cs" />
+    <Compile Include="Classes\Presentation\Printing\DocumentContext.cs" />
+    <Compile Include="Classes\Presentation\Printing\BuildingDocumentContext.cs" />
+    <Compile Include="Classes\Presentation\Printing\PageContext.cs" />
+    <Compile Include="Classes\Presentation\Printing\PrintBatch.cs" />
+    <Compile Include="Classes\Presentation\Printing\PrintLayout.cs" />
+    <Compile Include="Classes\Presentation\Printing\PrintOptions.cs" />
+    <Compile Include="Classes\Presentation\Printing\PrintSection.cs" />
+    <Compile Include="Classes\Presentation\Printing\PrintViewModelHelpers.cs" />
+    <Compile Include="Classes\Presentation\Printing\RoofDiagrams\DefaultLayout.cs" />
+    <Compile Include="Classes\Presentation\Printing\RoofDiagrams\RoofDiagramsDocumentContext.cs" />
+    <Compile Include="Classes\Presentation\Printing\RoofDiagrams\RoofDiagramsPageContext.cs" />
+    <Compile Include="Classes\Presentation\Printing\RoofDiagrams\RoofDiagramsPrintLayout.cs" />
+    <Compile Include="Classes\Presentation\Printing\RoofDiagrams\RoofDiagramsPrintSection.cs" />
+    <Compile Include="Classes\Presentation\Printing\WallDiagrams\WallFramingDiagrams\WallFramingDiagramsDocumentContext.cs" />
+    <Compile Include="Classes\Presentation\Printing\WallDiagrams\WallFramingDiagrams\WallFramingDiagramsPageContext.cs" />
+    <Compile Include="Classes\Presentation\Printing\WallDiagrams\WallFramingDiagrams\WallFramingDiagramsPrintSection.cs" />
+    <Compile Include="Classes\Presentation\Printing\WallDiagrams\DefaultLayout.cs" />
+    <Compile Include="Classes\Presentation\Printing\WallDiagrams\WallDiagramsDocumentContext.cs" />
+    <Compile Include="Classes\Presentation\Printing\WallDiagrams\WallDiagramsPageContext.cs" />
+    <Compile Include="Classes\Presentation\Printing\WallDiagrams\WallSheetingDiagrams\WallSheetingDiagramsDocumentContext.cs" />
+    <Compile Include="Classes\Presentation\Printing\WallDiagrams\WallDiagramsPrintLayout.cs" />
+    <Compile Include="Classes\Presentation\Printing\WallDiagrams\WallDiagramsPrintSection.cs" />
+    <Compile Include="Classes\Presentation\Printing\WallDiagrams\WallSheetingDiagrams\WallSheetingDiagramsPageContext.cs" />
+    <Compile Include="Classes\Presentation\Printing\WallDiagrams\WallSheetingDiagrams\WallSheetingDiagramsPrintSection.cs" />
+    <Compile Include="Classes\Presentation\Printing\WindowsFormsConverters.cs" />
+    <Compile Include="Presentation\Controls\AssistantOptions\ClearOpeningAddOptions.xaml.cs">
+      <DependentUpon>ClearOpeningAddOptions.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Presentation\Controls\AssistantOptions\FloorSectionOptions.xaml.cs">
+      <DependentUpon>FloorSectionOptions.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Presentation\Controls\AssistantOptions\FloorSectionOptionsViewModel.cs" />
+    <Compile Include="Presentation\Controls\AssistantOptions\OpeningAddOptions.cs" />
+    <Compile Include="Presentation\Controls\AssistantOptions\OpeningAddOptionsViewModel.cs" />
+    <Compile Include="Presentation\Controls\AssistantOptions\OpeningClearAddOptionsViewModel.cs" />
+    <Compile Include="Presentation\Controls\AssistantOptions\OpeningFixedAddOptionsViewModel.cs" />
+    <Compile Include="Presentation\Controls\AssistantOptions\OpeningResizableAddOptionsViewModel.cs" />
+    <Compile Include="Presentation\Controls\AssistantOptions\FixedOpeningAddOptions.xaml.cs">
+      <DependentUpon>FixedOpeningAddOptions.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Presentation\Controls\AssistantOptions\RadAddOptions.xaml.cs">
+      <DependentUpon>RadAddOptions.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Presentation\Controls\AssistantOptions\OpeningRadAddOptionsViewModel.cs" />
+    <Compile Include="Classes\Presentation\Printing\ShedDesignerPrintSettings.cs" />
+    <Compile Include="Classes\Presentation\Printing\PrintSettings.cs" />
+    <Compile Include="Presentation\Controls\AssistantOptions\ToolOptions.cs" />
+    <Compile Include="Presentation\Controls\AssistantOptions\ToolViewModel.cs" />
+    <Compile Include="Presentation\Controls\EntityEditors\QuotationEditor.xaml.cs">
+      <DependentUpon>QuotationEditor.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Presentation\Controls\EntityEditors\QuotationViewer.xaml.cs">
+      <DependentUpon>QuotationViewer.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Presentation\Controls\Report\BuildingAwningsSummaryBlock.xaml.cs">
+      <DependentUpon>BuildingAwningsSummaryBlock.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Presentation\Controls\Report\BuildingMaterialsSummaryBlock.xaml.cs">
+      <DependentUpon>BuildingMaterialsSummaryBlock.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Presentation\Controls\Report\BuildingOpeningsSummaryBlock.xaml.cs">
+      <DependentUpon>BuildingOpeningsSummaryBlock.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Presentation\Controls\Report\BuildingSlabSummaryBlock.xaml.cs">
+      <DependentUpon>BuildingSlabSummaryBlock.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Presentation\Controls\Report\BuildingSummaryBlock.xaml.cs">
+      <DependentUpon>BuildingSummaryBlock.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Presentation\Controls\Report\DesignSummaryBlock.xaml.cs">
+      <DependentUpon>DesignSummaryBlock.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Presentation\Controls\Report\QuoteBlock.xaml.cs">
+      <DependentUpon>QuoteBlock.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Presentation\Controls\Report\TitleBlockStacked.xaml.cs">
+      <DependentUpon>TitleBlockStacked.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Presentation\Controls\UI\BuildingDesignWallSheetingEditor.xaml.cs">
+      <DependentUpon>BuildingDesignWallSheetingEditor.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Presentation\Controls\UI\BuildingDesignWallFramingEditor.xaml.cs">
+      <DependentUpon>BuildingDesignWallFramingEditor.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Presentation\Controls\UI\BuildingDesignRoofEditor.xaml.cs">
+      <DependentUpon>BuildingDesignRoofEditor.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Presentation\Controls\UI\IZoomableDocument.cs" />
+    <Compile Include="Presentation\Controls\UI\MessagesList.xaml.cs">
+      <DependentUpon>MessagesList.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Presentation\Controls\UI\WallDiagramEditorViewModel.cs" />
+    <Compile Include="Presentation\Controls\UI\LoginBanner.xaml.cs">
+      <DependentUpon>LoginBanner.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Classes\Presentation\Printing\DrawingInfo.cs" />
+    <Compile Include="Classes\Presentation\Printing\PageInfo.cs" />
+    <Compile Include="Presentation\Wizards\SupplierPricingImportWizard\ReviewPage.xaml.cs">
+      <DependentUpon>ReviewPage.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Presentation\Wizards\SupplierPricingImportWizard\ReviewViewModel.cs" />
+    <Compile Include="Presentation\Wizards\SupplierPricingImportWizard\SummaryViewModel.cs" />
+    <Compile Include="Presentation\Wizards\SupplierPricingImportWizard\SummaryPage.xaml.cs">
+      <DependentUpon>SummaryPage.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Presentation\Wizards\SupplierPricingImportWizard\SourceSelectPage.xaml.cs">
+      <DependentUpon>SourceSelectPage.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Presentation\Wizards\SupplierPricingImportWizard\SourceSelectViewModel.cs" />
+    <Compile Include="Presentation\Wizards\SupplierPricingImportWizard\SupplierPricingImportWizardViewModel.cs" />
+    <Compile Include="SingleInstanceApplication.cs" />
+    <Compile Include="UI\Document.cs" />
+    <Compile Include="UI\DocumentControl.xaml.cs">
+      <DependentUpon>DocumentControl.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UI\InventoryUI\InventoryEditor.xaml.cs">
+      <DependentUpon>InventoryEditor.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UI\InventoryUI\InventoryManagerDocument.cs" />
+    <Compile Include="UI\IPanelsSource.cs" />
+    <Compile Include="UI\PanelMetaData.cs" />
+    <Compile Include="UI\PartScheduleUI\PartScheduleManagerDocument.cs" />
+    <Compile Include="UI\QuotationUI\QuotationDocument.cs" />
+    <Compile Include="UI\QuotationUI\QuotationLineItemEditor.xaml.cs">
+      <DependentUpon>QuotationLineItemEditor.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UI\SupplierPartsUI\SupplierPartsInventoryEditor.xaml.cs">
+      <DependentUpon>SupplierPartsInventoryEditor.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UI\SupplierPartsUI\SupplierPartsCatalogDocument.cs" />
+    <Compile Include="UI\UserUI\UserDocument.cs" />
+    <Compile Include="UI\UserUI\UserEditor.xaml.cs">
+      <DependentUpon>UserEditor.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UI\UserUI\UserManagerDocument.cs" />
+    <Compile Include="UI\UserUI\UserManagerViewer.xaml.cs">
+      <DependentUpon>UserManagerViewer.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UI\WindCodeUI\WindCodeListWindow.xaml.cs">
+      <DependentUpon>WindCodeListWindow.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UI\WindCodeUI\WindCodeManagerDocument.cs" />
+    <Compile Include="UI\WindCodeUI\WindCodeViewer.xaml.cs">
+      <DependentUpon>WindCodeViewer.xaml</DependentUpon>
+    </Compile>
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="UI\AssistantContent.cs" />
+    <Compile Include="UI\AssistantLink.cs" />
+    <Compile Include="UI\IAssistantSource.cs" />
+    <Compile Include="Classes\CMF\Entities\Projects\Project.cs" />
+    <Compile Include="Classes\CMF\FSSystem.cs" />
+    <Compile Include="Classes\CMF\Storage\FSCoreSchemaV1.cs" />
+    <Compile Include="Classes\Designer\BuildingModel\AwningColumn.cs" />
+    <Compile Include="Classes\Designer\BuildingModel\AwningRakingBeam.cs" />
+    <Compile Include="Classes\Designer\BuildingModel\BarnAwningFrame.cs" />
+    <Compile Include="Classes\Designer\BuildingModel\BoundGridline.cs" />
+    <Compile Include="Classes\Designer\BuildingModel\BuildingDesignEnvironment.cs" />
+    <Compile Include="Classes\Designer\BuildingModel\AwningSupport.cs" />
+    <Compile Include="Classes\Designer\BuildingModel\DimensionedComponent.cs" />
+    <Compile Include="Classes\Designer\BuildingModel\EndWall.cs" />
+    <Compile Include="Classes\Designer\BuildingModel\Grid.cs" />
+    <Compile Include="Classes\Designer\BuildingModel\GridAxis.cs" />
+    <Compile Include="Classes\Designer\BuildingModel\Gridline.cs" />
+    <Compile Include="Classes\Designer\BuildingModel\IDimensionSource.cs" />
+    <Compile Include="Classes\Designer\BuildingModel\IMullionParent.cs" />
+    <Compile Include="Classes\Designer\BuildingModel\IAnchor.cs" />
+    <Compile Include="Classes\Designer\BuildingModel\IWallSupport.cs" />
+    <Compile Include="Classes\Designer\BuildingModel\SectionComponent.cs" />
+    <Compile Include="Classes\Designer\BuildingModel\SideWall.cs" />
+    <Compile Include="Classes\Designer\BuildingModel\SimpleGridline.cs" />
+    <Compile Include="Classes\Designer\BuildingModel\StandardAwningFrame.cs" />
+    <Compile Include="Classes\Designer\BuildingModel\Wall.cs" />
+    <Compile Include="Classes\Designer\BuildingModel\WallCorner.cs" />
+    <Compile Include="Classes\Designer\BuildingValidation\IValidationSource.cs" />
+    <Compile Include="Classes\Designer\BuildingValidation\Solutions\CommandSolution.cs" />
+    <Compile Include="Classes\Designer\BuildingValidation\Solutions\UndoSolution.cs" />
+    <Compile Include="Classes\Designer\BuildingValidation\Solutions\InsertBaySolution.cs" />
+    <Compile Include="Classes\Designer\BuildingValidation\ValidationMessages\BayTooLargeMessage.cs" />
+    <Compile Include="Classes\Designer\BuildingValidation\ValidationMessages\AdditionalBaysRequiredMessage.cs" />
+    <Compile Include="Classes\Designer\BuildingValidation\ValidationMessages\WallDirectionWeatherSealMessage.cs" />
+    <Compile Include="Classes\Designer\BuildingValidation\Solution.cs" />
+    <Compile Include="Classes\Designer\Commanding\AwningCreateCommand.cs" />
+    <Compile Include="Classes\Designer\Commanding\AwningEnlargeCommand.cs" />
+    <Compile Include="Classes\Designer\Commanding\AwningRemoveCommand.cs" />
+    <Compile Include="Classes\Designer\Commanding\AwningShrinkCommand.cs" />
+    <Compile Include="Classes\Designer\Commanding\AwningMergeCommand.cs" />
+    <Compile Include="Classes\Designer\Commanding\AwningSeparateCommand.cs" />
+    <Compile Include="Classes\Designer\Commanding\DimensionLengthSetCommand.cs" />
+    <Compile Include="Classes\Designer\Commanding\WallCornerRelocateSequenceCommand.cs" />
+    <Compile Include="Classes\Designer\Commanding\SimpleGridlineCreateCommand.cs" />
+    <Compile Include="Classes\Designer\Commanding\WallCreateSequenceCommand.cs" />
+    <Compile Include="Classes\Designer\Commanding\WallCornerCreateCommand.cs" />
+    <Compile Include="Classes\Designer\Commanding\GridlineCoordinateSetCommand.cs" />
+    <Compile Include="Classes\Designer\Commanding\GridlineGrappleSetCommand.cs" />
+    <Compile Include="Classes\Designer\Commanding\SimpleGridlineUnregisterCommand.cs" />
+    <Compile Include="Classes\Designer\Commanding\GirtCreateCommand.cs" />
+    <Compile Include="Classes\Designer\Commanding\GirtRemoveCommand.cs" />
+    <Compile Include="Classes\Designer\Commanding\WallCornerRemoveCommand.cs" />
+    <Compile Include="Classes\Designer\Commanding\PortalFrameRemoveCommand.cs" />
+    <Compile Include="Classes\Designer\Commanding\DimensionUnLockCommand.cs" />
+    <Compile Include="Classes\Designer\Commanding\FloorSectionCreateCommand.cs" />
+    <Compile Include="Classes\Designer\Commanding\FloorSectionRemoveCommand.cs" />
+    <Compile Include="Classes\Designer\Commanding\DimensionLockCommand.cs" />
+    <Compile Include="Classes\Designer\Commanding\PortalFrameCreateCommand.cs" />
+    <Compile Include="Classes\Designer\Commanding\WallCreateCommand.cs" />
+    <Compile Include="Classes\Designer\Commanding\WallRemoveCommand.cs" />
+    <Compile Include="Classes\Designer\Commanding\WPFCommands.cs" />
+    <Compile Include="Classes\Designer\Dimensioning\Dimensioner.cs" />
+    <Compile Include="Classes\Designer\Dimensioning\KeyDimensioner.cs" />
+    <Compile Include="Classes\Designer\Dimensioning\NullDimensioner.cs" />
+    <Compile Include="Classes\Designer\Dimensioning\SelectedComponentDimensioner.cs" />
+    <Compile Include="Classes\Designer\Drawing\ActionPoint.cs" />
+    <Compile Include="Classes\Designer\BuildingModel\DimensionLock.cs" />
+    <Compile Include="Classes\Designer\Drawing\Dimension.cs" />
+    <Compile Include="Classes\Designer\Drawing\GridDimensionBase.cs" />
+    <Compile Include="Classes\Designer\Drawing\EditableComboBox.cs" />
+    <Compile Include="Classes\Designer\Drawing\GridDimension.cs" />
+    <Compile Include="Classes\Designer\Drawing\DimensionBase.cs" />
+    <Compile Include="Classes\Designer\Drawing\FacingDirectionArrowPair.cs" />
+    <Compile Include="Classes\Designer\Drawing\WallCornerVisualElement.cs" />
+    <Compile Include="Classes\Designer\Drawing\DrawingSnapGrid.cs" />
+    <Compile Include="Classes\Designer\Drawing\MarkingRectangle.cs" />
+    <Compile Include="Classes\Designer\Drawing\InsertionCircle.cs" />
+    <Compile Include="Classes\Designer\Drawing\DimensionComboBox.cs" />
+    <Compile Include="Classes\Designer\Drawing\DimensionDrawingControl.cs" />
+    <Compile Include="Classes\Designer\Drawing\DrawingMouseBoundary.cs" />
+    <Compile Include="Classes\Designer\Drawing\DrawingCanvasHitTestHelper.cs" />
+    <Compile Include="Classes\Designer\Drawing\ExteriorInsertionArrow.cs" />
+    <Compile Include="Classes\Designer\Drawing\DrawingAxisSnapOffsets.cs" />
+    <Compile Include="Classes\Designer\Drawing\RemovalCircle.cs" />
+    <Compile Include="Classes\Designer\Drawing\InteriorInsertionArrow.cs" />
+    <Compile Include="Classes\Designer\Drawing\AnnotationCollection.cs" />
+    <Compile Include="Classes\Designer\Drawing\DimensionTextbox.cs" />
+    <Compile Include="Classes\Designer\Drawing\DrawingControl.cs" />
+    <Compile Include="Classes\Designer\Drawing\DrawingElement.cs" />
+    <Compile Include="Classes\Designer\Drawing\DrawingStyles.cs" />
+    <Compile Include="Classes\Designer\Drawing\IInterativeElement.cs" />
+    <Compile Include="Classes\Designer\Drawing\PlaneStack.cs" />
+    <Compile Include="Classes\Designer\Drawing\SelectionRectangle.cs" />
+    <Compile Include="Classes\Designer\Tools\AddAwningTool.cs" />
+    <Compile Include="Classes\Designer\Tools\AddRemoveFloorSectionTool.cs" />
+    <Compile Include="Classes\Designer\Tools\AddWallTool.cs" />
+    <Compile Include="Classes\Designer\Tools\EqualiseBayTool.cs" />
+    <Compile Include="Classes\Designer\Tools\RemoveReplaceColumnTool.cs" />
+    <Compile Include="Classes\Designer\Tools\InsertPortalFrameTool.cs" />
+    <Compile Include="Classes\Designer\Tools\ISelectionSource.cs" />
+    <Compile Include="Classes\Designer\Tools\Toolbox.cs" />
+    <Compile Include="Classes\Designer\Tools\WallPointerTool.cs" />
+    <Compile Include="Classes\Designer\ViewModel\Coordinate.cs" />
+    <Compile Include="Classes\Designer\ViewModel\ModelLine.cs" />
+    <Compile Include="Classes\Designer\ViewModel\ModelShapes.cs" />
+    <Compile Include="Classes\Designer\ViewModel\ModelSpan.cs" />
+    <Compile Include="Classes\Designer\ViewModel\ModelSpanCollection.cs" />
+    <Compile Include="UI\DesignerUI\BuildingDesignDocument.cs" />
+    <Compile Include="Classes\Designer\BuildingModel\Awning.cs" />
+    <Compile Include="Classes\Designer\BuildingModel\AwningFrame.cs" />
+    <Compile Include="Classes\Designer\BuildingModel\BarnAwning.cs" />
+    <Compile Include="Classes\Designer\BuildingModel\Building.cs" />
+    <Compile Include="Classes\Designer\BuildingModel\ClearOpening.cs" />
+    <Compile Include="Classes\Designer\BuildingModel\Column.cs" />
+    <Compile Include="Classes\Designer\BuildingModel\Component.cs" />
+    <Compile Include="Classes\Designer\BuildingModel\BuildingPurlin.cs" />
+    <Compile Include="Classes\Designer\BuildingModel\FloorSection.cs" />
+    <Compile Include="Classes\Designer\BuildingModel\GableInfill.cs" />
+    <Compile Include="Classes\Designer\BuildingModel\Girt.cs" />
+    <Compile Include="Classes\Designer\BuildingModel\Mullion.cs" />
+    <Compile Include="Classes\Designer\BuildingModel\Opening.cs" />
+    <Compile Include="Classes\Designer\BuildingModel\OpeningFixed.cs" />
+    <Compile Include="Classes\Designer\BuildingModel\OpeningResizable.cs" />
+    <Compile Include="Classes\Designer\BuildingModel\PADoor.cs" />
+    <Compile Include="Classes\Designer\BuildingModel\PortalFrame.cs" />
+    <Compile Include="Classes\Designer\BuildingModel\RAD.cs" />
+    <Compile Include="Classes\Designer\BuildingModel\RakingBeam.cs" />
+    <Compile Include="Classes\Designer\BuildingModel\StandardAwning.cs" />
+    <Compile Include="Classes\Designer\BuildingModel\PortalFrameSupport.cs" />
+    <Compile Include="Classes\Designer\BuildingModel\Window.cs" />
+    <Compile Include="Classes\Designer\BuildingValidation\StandardValidator2010.cs" />
+    <Compile Include="Classes\Designer\BuildingValidation\ValidationMessage.cs" />
+    <Compile Include="Classes\Designer\BuildingValidation\ValidationMessageCollection.cs" />
+    <Compile Include="Classes\Designer\BuildingValidation\Validator.cs" />
+    <Compile Include="Classes\Designer\Commanding\DesignerCommands.cs" />
+    <Compile Include="Classes\Designer\Commanding\GridDimensionLengthSetCommand.cs" />
+    <Compile Include="Classes\Designer\Drawing\GridlineGrapple.cs" />
+    <Compile Include="Classes\Designer\Drawing\DimensionTier.cs" />
+    <Compile Include="Classes\Designer\Drawing\DrawingCanvas.cs" />
+    <Compile Include="Classes\Designer\Drawing\DrawingLayer.cs" />
+    <Compile Include="Classes\Designer\Drawing\DrawingLayerCollection.cs" />
+    <Compile Include="Classes\Designer\Drawing\Enums.cs" />
+    <Compile Include="Classes\Designer\Drawing\OrthographicDrawingController.cs" />
+    <Compile Include="Classes\Designer\Drawing\Plane.cs" />
+    <Compile Include="Classes\Designer\Drawing\DrawingController.cs" />
+    <Compile Include="Classes\Designer\Drawing\PlanDrawingController.cs" />
+    <Compile Include="Classes\Designer\Enums.cs" />
+    <Compile Include="Classes\Designer\Tools\PointerTool.cs" />
+    <Compile Include="Classes\Designer\Tools\Tool.cs" />
+    <Compile Include="Classes\Designer\ViewModel\ModelPlane.cs" />
+    <Compile Include="Classes\Designer\ViewModel\ModelPlaneCollection.cs" />
+    <Compile Include="Classes\Designer\ViewModel\ModelPoint.cs" />
+    <Compile Include="UI\ContactUI\ContactDocument.cs" />
+    <Compile Include="UI\DocumentWithAssistant.cs" />
+    <Compile Include="UI\HomeUI\HomePageDocument.cs" />
+    <Compile Include="UI\ProjectUI\NoteDocument.cs" />
+    <Compile Include="UI\ProjectUI\ProjectDocument.cs" />
+    <Compile Include="UI\WizardDocument.cs" />
+    <Compile Include="UI\SearchUI\SearchDocument.cs" />
+    <Compile Include="Classes\Presentation\SharedResourceDictionary.cs" />
+    <Compile Include="Presentation\ApplicationWindow.xaml.cs">
+      <DependentUpon>ApplicationWindow.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Presentation\Controls\AssistantOptions\AwningAddOptions.xaml.cs">
+      <DependentUpon>AwningAddOptions.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Presentation\Controls\AssistantOptions\AdditionalBaysRequiredOptions.xaml.cs">
+      <DependentUpon>AdditionalBaysRequiredOptions.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Presentation\Controls\AssistantOptions\ExtraBaysRequiredOptions.xaml.cs">
+      <DependentUpon>ExtraBaysRequiredOptions.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Presentation\Controls\AssistantOptions\DimensionSetOptions.xaml.cs">
+      <DependentUpon>DimensionSetOptions.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Presentation\Controls\AssistantOptions\AddRemoveFloorSectionOptions.xaml.cs">
+      <DependentUpon>AddRemoveFloorSectionOptions.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Presentation\Controls\AssistantOptions\PortalFrameInsertOptions.xaml.cs">
+      <DependentUpon>PortalFrameInsertOptions.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Presentation\Controls\AssistantOptions\WallAddOptions.xaml.cs">
+      <DependentUpon>WallAddOptions.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Presentation\Controls\Designer\ComponentDetails.xaml.cs">
+      <DependentUpon>ComponentDetails.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Presentation\Controls\EntityEditors\ContactDetailsEditor.xaml.cs">
+      <DependentUpon>ContactDetailsEditor.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Presentation\Controls\EntityEditors\ProjectDetailsEditorSimple.xaml.cs">
+      <DependentUpon>ProjectDetailsEditorSimple.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Presentation\Controls\Report\TitleBlockWide.xaml.cs">
+      <DependentUpon>TitleBlockWide.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Presentation\Controls\Report\TitleBlock.xaml.cs">
+      <DependentUpon>TitleBlock.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Presentation\Controls\UI\Assistant.xaml.cs">
+      <DependentUpon>Assistant.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Presentation\Controls\UI\SaveAsDialogViewModel.cs" />
+    <Compile Include="Presentation\Controls\UI\DiagnosticWindow.xaml.cs">
+      <DependentUpon>DiagnosticWindow.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Presentation\Controls\UI\ErrorContentControl.xaml.cs">
+      <DependentUpon>ErrorContentControl.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Presentation\Controls\UI\Errors.xaml.cs">
+      <DependentUpon>Errors.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Presentation\DocumentControls\BuildingDesignViewer.xaml.cs">
+      <DependentUpon>BuildingDesignViewer.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Presentation\DocumentControls\DocumentWithAssistantViewer.xaml.cs">
+      <DependentUpon>DocumentWithAssistantViewer.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Presentation\Controls\UI\SaveAsDialog.xaml.cs">
+      <DependentUpon>SaveAsDialog.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Presentation\Wizards\BuildingWizard\BuildingDetailsViewModel.cs" />
+    <Compile Include="Presentation\Wizards\BuildingWizard\BuildingWizardViewModel.cs" />
+    <Compile Include="Presentation\Wizards\Common\ContactCreatePage.xaml.cs">
+      <DependentUpon>ContactCreatePage.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Presentation\Wizards\Common\ContactCreateViewModel.cs" />
+    <Compile Include="Presentation\Wizards\Common\ContactOptionSelectPage.xaml.cs">
+      <DependentUpon>ContactOptionSelectPage.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Presentation\Wizards\Common\ContactOptionSelectViewModel.cs" />
+    <Compile Include="Presentation\Wizards\Common\ContactSelectPage.xaml.cs">
+      <DependentUpon>ContactSelectPage.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Presentation\Wizards\Common\ContactSelectViewModel.cs" />
+    <Compile Include="Presentation\Wizards\Common\BuildingDetailsPage.xaml.cs">
+      <DependentUpon>BuildingDetailsPage.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Presentation\Wizards\Common\BuildingDetailsViewModel.cs" />
+    <Compile Include="Presentation\Wizards\ProjectWizard\BuildingDetailsViewModel.cs" />
+    <Compile Include="Presentation\Wizards\ProjectWizard\ProjectDetailsPage.xaml.cs">
+      <DependentUpon>ProjectDetailsPage.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Presentation\Wizards\ProjectWizard\ProjectDetailsViewModel.cs" />
+    <Compile Include="Presentation\Wizards\ProjectWizard\ProjectWizardPageViewModels.cs" />
+    <Compile Include="Presentation\Wizards\WizardFrame.xaml.cs">
+      <DependentUpon>WizardFrame.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Presentation\Wizards\ProjectWizard\ProjectWizardViewModel.cs" />
+    <Compile Include="Presentation\Wizards\WizardViewModel.cs" />
+    <Compile Include="Presentation\Wizards\WizardPage.cs" />
+    <Compile Include="Presentation\Wizards\WizardPageViewModel.cs" />
+    <Compile Include="Presentation\DocumentControls\ContactEditor.xaml.cs">
+      <DependentUpon>ContactEditor.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Presentation\DocumentControls\ElevationViewDirectionControl.xaml.cs">
+      <DependentUpon>ElevationViewDirectionControl.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Presentation\DocumentControls\HomePageViewer.xaml.cs">
+      <DependentUpon>HomePageViewer.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Presentation\DocumentControls\NoteViewer.xaml.cs">
+      <DependentUpon>NoteViewer.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Presentation\DocumentControls\ProjectViewer.xaml.cs">
+      <DependentUpon>ProjectViewer.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Presentation\DocumentControls\SearchViewer.xaml.cs">
+      <DependentUpon>SearchViewer.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Presentation\Printing\ForesitePrintDialog.xaml.cs">
+      <DependentUpon>ForesitePrintDialog.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Presentation\Printing\PrintPreview.xaml.cs">
+      <DependentUpon>PrintPreview.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Properties\AssemblyInfo.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Properties\Resources.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Resources.resx</DependentUpon>
+    </Compile>
+    <Compile Include="Properties\Settings.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DependentUpon>Settings.settings</DependentUpon>
+      <DesignTimeSharedInput>True</DesignTimeSharedInput>
+    </Compile>
+    <EmbeddedResource Include="Properties\Resources.resx">
+      <Generator>ResXFileCodeGenerator</Generator>
+      <LastGenOutput>Resources.Designer.cs</LastGenOutput>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <None Include="app.config" />
+    <None Include="Documentation\Designer\BuildingModel_Walls.cd" />
+    <None Include="Documentation\Designer\BuildingValidation.cd" />
+    <None Include="Documentation\Designer\GridSystem.cd" />
+    <None Include="Documentation\Designer\Inventory.cd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="packages.config" />
+    <None Include="Properties\Settings.settings">
+      <Generator>SettingsSingleFileGenerator</Generator>
+      <LastGenOutput>Settings.Designer.cs</LastGenOutput>
+    </None>
+    <AppDesigner Include="Properties\" />
+    <None Include="Resources\Data\PricingLysaght201610.csv" />
+    <None Include="Resources\Data\PricingLysaght201802.csv" />
+    <None Include="Resources\Data\PricingLysaghtRads201802.csv" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\Library\Resolv.Extensions.System\Resolv.Extensions.System.csproj">
+      <Project>{E4A807C4-9B50-4B83-B310-ECA5EDF99272}</Project>
+      <Name>Resolv.Extensions.System</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\Library\Resolv.WPF\Resolv.WPF.csproj">
+      <Project>{58215C44-5C88-45D0-9E39-89C71D8D0159}</Project>
+      <Name>Resolv.WPF</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\Library\ResolvCMF.UI.WPF\ResolvCMF.UI.WPF.csproj">
+      <Project>{A075AB76-129D-4877-ABFF-DE6485C2C20A}</Project>
+      <Name>ResolvCMF.UI.WPF</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\Library\ResolvCMF\ResolvCMF.csproj">
+      <Project>{3C2475A3-A059-423D-9481-6B8CA2BE94DB}</Project>
+      <Name>ResolvCMF</Name>
+    </ProjectReference>
+  </ItemGroup>
+  <ItemGroup>
+    <Page Include="Presentation\ApplicationWindow.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="Presentation\Controls\AssistantOptions\AwningAddOptions.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="Presentation\Controls\AssistantOptions\AdditionalBaysRequiredOptions.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="Presentation\Controls\AssistantOptions\ClearOpeningAddOptions.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="Presentation\Controls\AssistantOptions\FloorSectionOptions.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="Presentation\Controls\AssistantOptions\ExtraBaysRequiredOptions.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="Presentation\Controls\AssistantOptions\DimensionSetOptions.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="Presentation\Controls\AssistantOptions\AddRemoveFloorSectionOptions.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="Presentation\Controls\AssistantOptions\FixedOpeningAddOptions.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="Presentation\Controls\AssistantOptions\PortalFrameInsertOptions.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="Presentation\Controls\AssistantOptions\RadAddOptions.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="Presentation\Controls\AssistantOptions\WallAddOptions.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="Presentation\Controls\Designer\ComponentDetails.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="Presentation\Controls\EntityEditors\ContactDetailsEditor.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="Presentation\Controls\EntityEditors\ProjectDetailsEditorSimple.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="Presentation\Controls\EntityEditors\QuotationEditor.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="Presentation\Controls\EntityEditors\QuotationViewer.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="Presentation\Controls\Report\BuildingAwningsSummaryBlock.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="Presentation\Controls\Report\BuildingMaterialsSummaryBlock.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="Presentation\Controls\Report\BuildingOpeningsSummaryBlock.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="Presentation\Controls\Report\BuildingSlabSummaryBlock.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="Presentation\Controls\Report\BuildingSummaryBlock.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="Presentation\Controls\Report\DesignSummaryBlock.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="Presentation\Controls\Report\QuoteBlock.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="Presentation\Controls\Report\TitleBlockStacked.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="Presentation\Controls\Report\TitleBlockWide.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="Presentation\Controls\Report\TitleBlock.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="Presentation\Controls\UI\Assistant.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="Presentation\Controls\UI\BuildingDesignWallSheetingEditor.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="Presentation\Controls\UI\BuildingDesignWallFramingEditor.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="Presentation\Controls\UI\BuildingDesignRoofEditor.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="Presentation\Controls\UI\DiagnosticWindow.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="Presentation\Controls\UI\ErrorContentControl.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="Presentation\Controls\UI\Errors.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="Presentation\Controls\UI\LoginBanner.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="Presentation\Controls\UI\MessagesList.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="Presentation\DocumentControls\BuildingDesignViewer.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="Presentation\DocumentControls\ContactEditor.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="Presentation\DocumentControls\DocumentWithAssistantViewer.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="Presentation\Controls\UI\SaveAsDialog.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="Presentation\Wizards\Common\ContactCreatePage.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="Presentation\Wizards\Common\ContactOptionSelectPage.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="Presentation\Wizards\Common\ContactSelectPage.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="Presentation\Wizards\Common\BuildingDetailsPage.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="Presentation\Wizards\ProjectWizard\ProjectDetailsPage.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="Presentation\Wizards\SupplierPricingImportWizard\ReviewPage.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="Presentation\Wizards\SupplierPricingImportWizard\SummaryPage.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="Presentation\Wizards\SupplierPricingImportWizard\SourceSelectPage.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="Presentation\Wizards\WizardFrame.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="Presentation\DocumentControls\ElevationViewDirectionControl.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="Presentation\DocumentControls\HomePageViewer.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="Presentation\DocumentControls\NoteViewer.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="Presentation\DocumentControls\ProjectViewer.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="Presentation\DocumentControls\SearchViewer.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="Resources\Images\SplashBanners.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Resource Include="Resources\Printing\Layout_RoofDiagram.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Resource>
+    <Resource Include="Resources\Printing\Layout_WallDiagram.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Resource>
+    <Resource Include="Resources\Printing\Layout_Quotation.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Resource>
+    <Page Include="Resources\Styles\FormDefaults.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="UI\DocumentControl.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="UI\InventoryUI\InventoryEditor.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="UI\QuotationUI\QuotationLineItemEditor.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="UI\SupplierPartsUI\SupplierPartsInventoryEditor.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="UI\UserUI\UserEditor.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="UI\UserUI\UserManagerViewer.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="UI\WindCodeUI\WindCodeListWindow.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="UI\WindCodeUI\WindCodeViewer.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Resource Include="Resources\Printing\Layout_TwoPage_Portrait.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Resource>
+    <Resource Include="Resources\Printing\Layout_FivePage.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Resource>
+    <Resource Include="Resources\Printing\Layout_TwoPage_Landscape.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Resource>
+    <Resource Include="Resources\Printing\Layout_OnePage_Landscape.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Resource>
+    <Page Include="Presentation\Printing\ForesitePrintDialog.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="Presentation\Printing\PrintPreview.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="Resources\Icons\ToolbarIcons.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="Resources\Icons\ToolboxIcons.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="Resources\Images\BuildingPreview\BuildingPreview.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="Resources\Logos\Logos.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="Resources\Styles\Form.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="Resources\Toolbars\Toolbars.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="Resources\Styles\Core.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="Resources\Styles\Toolbar.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="Resources\Styles\Toolbar_SplitButton.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Resources\Images\PrintingIcons\Icon_Print_Collate_False.bmp" />
+    <Resource Include="Resources\Images\PrintingIcons\Icon_Print_Collate_True.bmp" />
+  </ItemGroup>
+  <ItemGroup>
+    <BootstrapperPackage Include=".NETFramework,Version=v4.0">
+      <Visible>False</Visible>
+      <ProductName>Microsoft .NET Framework 4 %28x86 and x64%29</ProductName>
+      <Install>true</Install>
+    </BootstrapperPackage>
+    <BootstrapperPackage Include="Microsoft.Net.Client.3.5">
+      <Visible>False</Visible>
+      <ProductName>.NET Framework 3.5 SP1 Client Profile</ProductName>
+      <Install>false</Install>
+    </BootstrapperPackage>
+    <BootstrapperPackage Include="Microsoft.Net.Framework.3.5.SP1">
+      <Visible>False</Visible>
+      <ProductName>.NET Framework 3.5 SP1</ProductName>
+      <Install>false</Install>
+    </BootstrapperPackage>
+    <BootstrapperPackage Include="Microsoft.Windows.Installer.3.1">
+      <Visible>False</Visible>
+      <ProductName>Windows Installer 3.1</ProductName>
+      <Install>true</Install>
+    </BootstrapperPackage>
+  </ItemGroup>
+  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+  <Import Project="..\packages\Stub.System.Data.SQLite.Core.NetFramework.1.0.115.5\build\net40\Stub.System.Data.SQLite.Core.NetFramework.targets" Condition="Exists('..\packages\Stub.System.Data.SQLite.Core.NetFramework.1.0.115.5\build\net40\Stub.System.Data.SQLite.Core.NetFramework.targets')" />
+  <Target Name="EnsureNuGetPackageBuildImports" BeforeTargets="PrepareForBuild">
+    <PropertyGroup>
+      <ErrorText>This project references NuGet package(s) that are missing on this computer. Use NuGet Package Restore to download them.  For more information, see http://go.microsoft.com/fwlink/?LinkID=322105. The missing file is {0}.</ErrorText>
+    </PropertyGroup>
+    <Error Condition="!Exists('..\packages\Stub.System.Data.SQLite.Core.NetFramework.1.0.115.5\build\net40\Stub.System.Data.SQLite.Core.NetFramework.targets')" Text="$([System.String]::Format('$(ErrorText)', '..\packages\Stub.System.Data.SQLite.Core.NetFramework.1.0.115.5\build\net40\Stub.System.Data.SQLite.Core.NetFramework.targets'))" />
+  </Target>
+  <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
+       Other similar extension points exist, see Microsoft.Common.targets.
+  <Target Name="BeforeBuild">
+  </Target>
+  <Target Name="AfterBuild">
+  </Target>
+  -->
+</Project>

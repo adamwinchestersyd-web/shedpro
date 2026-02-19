@@ -1,0 +1,1256 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Globalization;
+using System.Linq;
+using System.Text;
+using Resolv.Extensions.System;
+
+namespace Resolv.CMF.Schema.DataTypes
+{
+    #region Supporting Types
+
+
+    /// <summary>
+    /// A pair of numeric range values, for use as minimum and maximum values (consider each end of the range to be 
+    /// implicitly Greater-than-or-equal and Less-than-or-equal).
+    /// </summary>
+    public struct NumericRangeValues : IComparable<NumericRangeValues>
+    {
+        public NumericRangeValues(double? lowerValue, double? upperValue) : this()
+        {
+            this.LowerValue = lowerValue;
+            this.UpperValue = upperValue;
+        }
+
+        /// <summary>
+        /// Returns TRUE if BOTH ends of the range are unbounded
+        /// </summary>
+        public bool IsOpenRange
+        {
+            get { return (this.LowerValue == null) && (this.UpperValue == null); }
+        }
+
+        /// <summary>
+        /// Returns TRUE if one or both ends of the range are unbounded
+        /// </summary>
+        public bool IsUnboundedRange
+        {
+            get { return (this.LowerValue == null) || (this.UpperValue == null); }
+        }
+
+
+        /// <summary>
+        /// Returns TRUE if the range represents a single, specific number
+        /// </summary>
+        public bool IsZeroRange
+        {
+            get 
+            {
+                if ((this.LowerValue == null) || (this.UpperValue == null))
+                    return false;
+
+                return this.LowerValue.Value.IsNear(this.UpperValue.Value);
+            }
+        }
+
+
+        /// <summary>
+        /// Returns TRUE if this range is a finite range (i.e. both bounds 
+        /// are finite numbers). It may be a zero range (a "point"), or a 
+        /// finite range between two bounds.
+        /// </summary>
+        public bool IsFiniteRange
+        {
+            get { return !this.IsNullRange && (this.IsZeroRange || !this.IsUnboundedRange); }
+        }
+
+
+
+        /// <summary>
+        /// Returns TRUE if the range represents a null or empty range. Null ranges can only come about as 
+        /// the result of an attept to intersect two non-intersecting ranges
+        /// </summary>
+        public bool IsNullRange
+        {
+            get
+            {
+                if ((this.LowerValue == null) || (this.UpperValue == null))
+                    return false;
+                
+                return (double.IsNaN(this.LowerValue.Value) && double.IsNaN(this.UpperValue.Value));
+            }
+        }
+
+
+        public double GetRangeEffective(double lowerValueConstraint = double.MinValue, double upperValueConstraint = double.MaxValue)
+        {
+            if (this.IsZeroRange)
+                return 0.0;
+
+            if (!this.IsFiniteRange && lowerValueConstraint.IsNear(double.MinValue) && upperValueConstraint.IsNear(double.MaxValue))
+                return double.PositiveInfinity;
+
+            return this.GetUpperValueEffective(upperValueConstraint) - this.GetLowerValueEffective(lowerValueConstraint);
+        }
+
+        public double GetUpperValueEffective(double constraint)
+        {
+            return Math.Min(constraint, this.UpperValueEffective);
+        }
+
+        public double GetLowerValueEffective(double constraint)
+        {
+            return Math.Max(constraint, this.LowerValueEffective);
+        }
+
+        public double LowerValueEffective
+        {
+            get { return this.LowerValue ?? double.MinValue; }
+        }
+
+        public double UpperValueEffective
+        {
+            get { return this.UpperValue ?? double.MaxValue; }
+        }
+
+        public double? LowerValue { get; private set; }
+        public double? UpperValue { get; private set; }
+
+        /// <summary>
+        /// Returns TRUE if the specified value falls between the two bounds, or 
+        /// is AT one of the two bounds.
+        /// </summary>
+        /// <param name="value"></param>
+        /// <returns></returns>
+        public bool Contains(double value)
+        {
+            return (this.LowerValueEffective <= value) && (this.UpperValueEffective >= value);
+        }
+
+        /// <summary>
+        /// Returns TRUE if the specified second value pair overlaps this one
+        /// </summary>
+        /// <param name="range"></param>
+        /// <returns></returns>
+        public bool Overlaps(NumericRangeValues range)
+        {
+            return (this.UpperValueEffective > range.LowerValueEffective) && (this.LowerValueEffective < range.UpperValueEffective);
+        }
+
+        /// <summary>
+        /// Returns TRUE if the specified second value pair overlaps this one, or touches it
+        /// </summary>
+        /// <param name="range"></param>
+        /// <returns></returns>
+        public bool OverlapsOrAbuts(NumericRangeValues range)
+        {
+            return (this.UpperValueEffective >= range.LowerValueEffective) && (this.LowerValueEffective <= range.UpperValueEffective);
+        }
+
+        /// <summary>
+        /// Returns TRUE only if the specified value falls between the two 
+        /// bounds. If the specified value is equal to one of the bounds 
+        /// then FALSE will be returned.
+        /// </summary>
+        /// <param name="value"></param>
+        /// <returns></returns>
+        public bool Encloses(double value)
+        {
+            return (this.LowerValueEffective < value) && (this.UpperValueEffective > value);
+        }
+
+        public int CompareTo(NumericRangeValues other)
+        {
+            int result = this.LowerValueEffective.CompareTo(other.LowerValueEffective);
+            if (result != 0)
+                return result;
+
+            return this.UpperValueEffective.CompareTo(other.UpperValueEffective);
+        }
+
+
+        public NumericRange ToNumericRange()
+        {
+            if (this.LowerValue == null && this.UpperValue == null)
+                return new NumericRange(ComparisonOperator.NONE, 0.0, ComparisonOperator.NONE, 0.0);
+
+            if (this.LowerValue == null)
+                return new NumericRange(ComparisonOperator.NONE, 0.0, ComparisonOperator.LTE, this.UpperValueEffective);
+
+            if (this.UpperValue == null)
+                return new NumericRange(ComparisonOperator.GTE, this.LowerValueEffective, ComparisonOperator.NONE, 0.0);
+
+            return new NumericRange(ComparisonOperator.GTE, this.LowerValueEffective, ComparisonOperator.LTE, this.UpperValueEffective);
+        }
+
+    }
+
+    public enum NumericRangeBoundType : int
+    {
+        UNDEFINED = 0,
+        LowerBound = 1,
+        UpperBound = 2
+    }
+
+    public struct NumericRangeBound : IComparable<NumericRangeBound>, IEquatable<NumericRangeBound>
+    {
+        private const double C_TOLERANCE = 0.0000001;
+
+        public NumericRangeBound(ComparisonOperator boundOperator, double boundValue) 
+            : this()
+        {
+            this.Value = boundValue;
+            this.Operator = boundOperator;
+        }
+
+        public ComparisonOperator Operator { get; set; }
+        public double Value { get; set; }
+
+        /// <summary>
+        /// Tests a value and returns TRUE if the condition of the bound is satisfied
+        /// </summary>
+        /// <param name="value"></param>
+        /// <param name="precision"></param>
+        /// <returns></returns>
+        public bool Test(double value, double precision = C_TOLERANCE)
+        {
+            switch (this.Operator)
+            {
+                case ComparisonOperator.EQ:
+                    return Math.Abs(value - this.Value) < precision;
+
+                case ComparisonOperator.GT:
+                    return (value > this.Value);
+
+                case ComparisonOperator.GTE:
+                    return (value >= this.Value);
+
+                case ComparisonOperator.LT:
+                    return (value < this.Value);
+
+                case ComparisonOperator.LTE:
+                    return (value <= this.Value);
+
+                default:
+                    throw new InvalidOperationException(String.Format("Cannot perform a test with the \"{0}\" operator", this.Operator.ToString()));
+            }
+        }
+
+
+    
+        public int CompareTo(NumericRangeBound other)
+        {
+            return this.CompareTo(other, C_TOLERANCE, false);
+        }
+
+
+        /// <summary>
+        /// Returns the direction that the operator "faces". GT/GTE return 1 (test value 
+        /// must be higher than our value), while LT/LTE retun -1 (test value must be 
+        /// less than our value). Operators of NONE or EQ return 0.
+        /// </summary>
+        public int OperatorDirection
+        {
+            get
+            {
+                if ((this.Operator == ComparisonOperator.NONE) || (this.Operator == ComparisonOperator.EQ))
+                    return 0;
+
+                return (((int) this.Operator) < ((int) ComparisonOperator.EQ)) ? 1 : -1;
+            }
+        }
+
+
+        public int CompareTo(NumericRangeBound other, double tolerance, bool returnError)
+        {
+            // STEP 1: Handle common errors
+                // 1a) If either of the bounds has a NONE operator then treat it as the minimum, or 
+                //     maximum bound value possible (depending on direction)
+                if (this.Operator == ComparisonOperator.NONE)
+                {
+                    if (other.Operator == ComparisonOperator.NONE)
+                        return 0;
+
+                    // If the other operator is LT/LTE then a NONE operator will represent MinValue 
+                    // (and therefore be less than the other operator). Conversely, if the other 
+                    // operator is GT/GTE then a NONE operator will be considered MaxValue.
+                    return (other.OperatorDirection > 0) ? -1 : 1;
+                }
+
+                if (other.Operator == ComparisonOperator.NONE)
+                {
+                    // If this operator is LT/LTE then a NONE operator will represent MinValue 
+                    // (and therefore be less than this operator). Conversely, if the other 
+                    // operator is GT/GTE then a NONE operator will be considered MaxValue.
+                    return (this.OperatorDirection > 0) ? 1 : -1;
+                }
+
+
+ 	        // STEP 2: Determine which value is greater or less, and handle "Equal" values
+                int valueResult = 0;     // Initialise result to "Equal"
+
+                if (this.Value.IsEqualWithin(other.Value, tolerance))
+                {
+                    if (this.Operator == other.Operator) 
+                        return 0;
+                } 
+                else
+                {
+                    valueResult = this.Value < other.Value ? -1 : 1;
+                }
+
+            // STEP 3: Take operator into account
+                int operatorResult = CompareOperators(this.Operator, other.Operator, returnError);
+                if (operatorResult == -2)
+                {
+                    if ((valueResult == 0) || !returnError)
+                    {
+                        // If values are the same, then we can use operator comparisson from "opposite sides of equals" 
+                        // to determine which bound is greater or less. We will also do this if we have been instructed 
+                        // not to return errors.
+                        return CompareOperators(this.Operator, other.Operator, false);
+                    } 
+                    
+                    // Operators cannot be compared and we have been instructed to return errors
+                    return -2;
+                }
+
+            // STEP 4: If values are the same, then use operator result to determine "order"
+                if (valueResult == 0)
+                    return operatorResult;
+
+            // STEP 5: Values are different and operators are both on the "same side of equals" 
+            //         (i.e are both GT/GTE/EQ or both LT/LTE/EQ). We can return operator "value" as order here.
+                return valueResult;
+
+        }
+
+        public static int CompareOperators(ComparisonOperator operator1, ComparisonOperator operator2, bool returnError)
+        {
+            const int C_UBOUND = (int) ComparisonOperator.GT;
+            const int C_LBOUND = (int) ComparisonOperator.NONE;
+            const int C_VALUE_EQ = (int) ComparisonOperator.EQ;
+
+            // STEP 1: Validate input
+                var op1Value = (int) operator1;
+                var op2Value = (int) operator2;
+
+                if (op1Value < C_LBOUND || op1Value > C_UBOUND)
+                    throw new ArgumentOutOfRangeException("operator1");
+                if (op2Value < C_LBOUND || op2Value > C_UBOUND)
+                    throw new ArgumentOutOfRangeException("operator2");
+
+            // STEP 2: Handle equality
+                if (operator1 == operator2)
+                    return 0;
+
+            // STEP 3: Handle error situations (can't compare GT with LT, or operators in "different directions")
+                // 3a) Cannot always compare LT/LTE with GT/GTE. If forced to decide one way or the other we will say LTE/LT are less than GT/GTE
+                if ((op1Value < C_VALUE_EQ) && (op2Value > C_VALUE_EQ))
+                {
+                    return (returnError) ? -2 : -1;
+                }
+
+                // 3b) Cannot always compare LT/LTE with GT/GTE. If forced to decide one way or the other we will say GT/GTE are more than LTE/LT
+                if ((op1Value > C_VALUE_EQ) && (op2Value < C_VALUE_EQ))
+                {
+                    return (returnError) ? -2 : 1;
+                }
+
+            // STEP 4: Operators are both on the "same side" of equals. Integer values have been arranged in 
+            //         order of "operator value" so simply do a < test on these values.
+                return (op1Value > op2Value) ? 1 : -1;
+        }
+
+
+        public bool Equals(NumericRangeBound other)
+        {
+            return this.Equals(other, C_TOLERANCE);
+        }
+
+        public bool Equals(NumericRangeBound other, double tolerance)
+        {
+ 	        if (!this.Value.IsEqualWithin(other.Value, tolerance))
+ 	            return false;
+
+            if (this.Operator != other.Operator)
+                return false;
+
+            return true;
+        }
+
+        public double ValueEffective(int direction)
+        {
+            if (direction == 0)
+                throw new ArgumentOutOfRangeException("direction");
+
+            if (this.Operator == ComparisonOperator.NONE)
+                return (direction > 0) ? double.MaxValue : double.MinValue;
+
+            return this.Value;
+        }
+
+
+        /// <summary>
+        /// Returns a value that represents the (smallest or largest) value that this bound 
+        /// refers to. Where either of the operators are Greater-than or less-than a 
+        /// maximum value at a specified precision will be returned. For example, if the 
+        /// lower bound specifies "greater than 1.5" and a precision of 1.0 is used, then 
+        /// the lower value returned will be 2.5 (the next number up at an increment of 1.0).
+        /// </summary>
+        /// <returns></returns>
+        public double? GetBoundValue(double precision = 1.0)
+        {
+            switch (this.Operator)
+            {
+                case ComparisonOperator.NONE:
+                    return null;
+
+                case ComparisonOperator.LT:
+                    return this.Value - precision;
+
+                case ComparisonOperator.GT:
+                    return this.Value + precision;
+
+                case ComparisonOperator.LTE:
+                case ComparisonOperator.GTE:
+                    return this.Value;
+
+                default:
+                    throw new InvalidOperationException("Unrecognised operator in NumericRangeBound");
+            }
+        }
+
+
+        /// <summary>
+        /// Returns the greater of two bounds. a NONE bound is considered infinite (and 
+        /// therefore greater than a finite bound)
+        /// </summary>
+        /// <param name="bound1"></param>
+        /// <param name="bound2"></param>
+        /// <returns></returns>
+        public static NumericRangeBound Max(NumericRangeBound bound1, NumericRangeBound bound2)
+        {
+            return MinMax(bound1, bound2, 1);
+        }
+
+        /// <summary>
+        /// Returns the smaller of two bounds. a NONE bound is considered infinite (in 
+        /// the negative direction) and therefore smaller than a finite bound.
+        /// </summary>
+        /// <param name="bound1"></param>
+        /// <param name="bound2"></param>
+        /// <returns></returns>
+        public static NumericRangeBound Min(NumericRangeBound bound1, NumericRangeBound bound2)
+        {
+            return MinMax(bound1, bound2, -1);
+        }
+
+        private static NumericRangeBound MinMax(NumericRangeBound bound1, NumericRangeBound bound2, int direction)
+        {
+            if (direction == 0)
+                throw new ArgumentOutOfRangeException("direction");
+
+            // STEP 1: a NONE is considered infinite in whatever direction was specified.  
+            //         Thus a NONE item will always be the min or max.
+                if (bound1.Operator == ComparisonOperator.NONE)
+                    return bound1;
+
+                if (bound2.Operator == ComparisonOperator.NONE)
+                    return bound2;
+
+            // STEP 2: Compare bounds
+                if (bound1.CompareTo(bound2) > 0)
+                {
+                    // Bound1 is greater than bound 2. Return Bound1 if we wanted 
+                    // the maximumm, or bound2 if we wanted the minimum
+                    return (direction > 0) ? bound1 : bound2;
+                }
+
+            // STEP 3: Bound1 is less than, or equal to, bound 2
+            return (direction > 0) ? bound2 : bound1;
+        }
+
+
+        public override string ToString()
+        {
+            return string.Format("{0} {1:#,##0.##}", this.Operator.ToStringOperatorSymbol(), this.Value);
+        }
+
+
+        public string ToStringDescriptive(string format = "G", string numberFormat = "G", IFormatProvider formatProvider = null)
+        {
+            const string C_FORMAT_GENERAL = "G";
+            const string C_FORMAT_VALIDATION = "V";
+
+            if (formatProvider == null)
+            {
+                formatProvider = CultureInfo.CurrentUICulture;
+            }
+
+            switch (this.Operator)
+            {
+                case ComparisonOperator.NONE:
+                    return "any number";
+
+                case ComparisonOperator.LTE:
+                    return string.Format(formatProvider, String.Concat("{0:", numberFormat, "} or less"), this.Value);
+                    break;
+
+                case ComparisonOperator.LT:
+                    return string.Format(formatProvider, String.Concat("less than {0:", numberFormat, "}"), this.Value);
+                    break;
+
+                case ComparisonOperator.GTE:
+                    return string.Format(formatProvider, String.Concat("{0:", numberFormat, "} or more"), this.Value);
+                    break;
+
+                case ComparisonOperator.GT:
+                    return string.Format(formatProvider, String.Concat("more than {0:", numberFormat, "}"), this.Value);
+                    break;
+
+                default:
+                    throw new InvalidOperationException("Numeric range bound contains invalid operator");
+
+            }
+        }
+    }
+
+    #endregion Supporting Types
+
+
+    /// <summary>
+    /// A Numeric range represents a pair of numbers and associated conditions 
+    /// (GT/GTE or LT/LTE), with an optional label
+    /// </summary>
+    public struct NumericRange : INamedValue, IComparable<NumericRange>
+    {
+        private const double C_TOLERANCE = 0.0000001;
+
+        #region Instance Members
+
+        #region Field Declarations
+
+        private NumericRangeBound _lowerBound;
+        private NumericRangeBound _upperBound;
+
+        private string _label;
+        private string _description;
+
+        private bool _isValid;
+
+        #endregion
+
+
+
+
+        #region Constructors
+
+        #region Internal Constructors
+
+        private NumericRange(NumericRangeBound bound1, NumericRangeBound bound2, string label, bool validateProperties) 
+            : this()
+        {
+            // STEP 1: Ensure bounds are in the correct order
+                SanitizeBounds(ref bound1, ref bound2);
+
+            // STEP 2: Assign properties
+                _lowerBound = bound1;
+                _upperBound = bound2;
+                _label = label;
+
+            // STEP 3: Validate properties
+                if (validateProperties)
+                    _validateProperties();
+        }
+
+        /// <summary>
+        /// Constructs a new "Null-Range"
+        /// </summary>
+        /// <param name="label"></param>
+        /// <param name="validateProperties"></param>
+        private NumericRange(string label, bool validateProperties) 
+            : this(new NumericRangeBound(ComparisonOperator.GTE, double.NaN), new NumericRangeBound(ComparisonOperator.LTE, double.NaN), label, validateProperties)
+        {
+        }
+
+        #endregion
+
+        #region Public Constructors
+
+        public NumericRange(ComparisonOperator lowerBoundOperator, double lowerBound, ComparisonOperator upperBoundOperator, double upperBound, string label = "")
+            : this(new NumericRangeBound(lowerBoundOperator, lowerBound), new NumericRangeBound(upperBoundOperator, upperBound), label, true)
+        {
+        }
+
+        public NumericRange(double value, string label = "") 
+            : this(ComparisonOperator.GTE, value, ComparisonOperator.LTE, value, label)
+        {
+        }
+
+        public NumericRange(NumericRangeBound bound1, NumericRangeBound bound2, string label = "") 
+            : this(bound1, bound2, label, true)
+        {
+        }
+
+        /// <summary>
+        /// Constructs a new "Null" range, which will not match any values
+        /// </summary>
+        /// <param name="label"></param>
+        public NumericRange(string label) 
+            : this(label:label, validateProperties:false)
+        {
+            
+        }
+
+        #endregion // Public Constructors
+
+        #endregion
+
+
+
+
+
+
+        #region Public Properties
+
+        /// <summary>
+        /// Returns TRUE if the range represents an open range (encompassing all possible values).
+        /// </summary>
+        public bool IsOpenRange
+        {
+            get
+            {
+                return this.LowerBoundOperator == ComparisonOperator.NONE &&
+                       this.UpperBoundOperator == ComparisonOperator.NONE;
+            }
+        }
+
+        /// <summary>
+        /// Returns TRUE if the range represents a null or empty range. Null ranges can only come about as 
+        /// the result of an attept to intersect two non-intersecting ranges
+        /// </summary>
+        public bool IsNullRange
+        {
+            get { return (double.IsNaN(this.LowerBound.Value) && double.IsNaN(this.UpperBound.Value)); }
+        }
+
+
+        /// <summary>
+        /// Returns TRUE if this range represents a single number (i.e. the "Range" is zero)
+        /// </summary>
+        public bool IsZeroRange
+        {
+            get
+            {
+                return (this.LowerBoundOperator == ComparisonOperator.GTE
+                        && this.UpperBoundOperator == ComparisonOperator.LTE
+                        && (Math.Abs(this.UpperBoundValue - this.LowerBoundValue) < 0.0000001));
+            }
+        }
+
+        /// <summary>
+        /// Returns TRUE if the range is a valid range. This does not take any value policies into 
+        /// account, but merely checks that the "syntax" of the range is correct (i.e. lower bound 
+        /// is less than upper bound and operators for lower/upper bound are correct).
+        /// </summary>
+        public bool IsValid
+        {
+            get { return this._isValid; }
+        }
+
+        /// <summary>
+        /// <para>
+        /// Specifies how a valud should be compared to the lower bound. Set to NONE in order to use 
+        /// only the lower bound.
+        /// </para>
+        /// <para>
+        /// To define a range that specifies a single number set this operator to EQ and 
+        /// set the upper bound operator to NONE.
+        /// </para>
+        /// </summary>
+        public ComparisonOperator LowerBoundOperator
+        {
+            get { return _lowerBound.Operator; }
+            set 
+            {
+                _lowerBound.Operator = value;
+                _validateProperties();
+            }
+        }
+
+
+        /// <summary>
+        /// Specifies the lower bound or the range. In the case of a range that names a single 
+        /// value this property specifies the (one) value to test equality with.
+        /// </summary>
+        public double LowerBoundValue
+        {
+            get { return _lowerBound.Value; }
+            set
+            {
+                _lowerBound.Value = value;
+                _validateProperties();
+            }
+        }
+
+        public NumericRangeBound LowerBound
+        {
+            get { return this._lowerBound; }
+            set
+            {
+                _lowerBound = value;
+                _validateProperties();
+            }
+        }
+
+
+
+        /// <summary>
+        /// Specifies how a value should be compared to the upper bound. Set to NONE in order to use only the lower bound
+        /// </summary>
+        public ComparisonOperator UpperBoundOperator
+        {
+            get { return _upperBound.Operator; }
+            set 
+            {
+                _upperBound.Operator = value;
+                _validateProperties();
+            }
+        }
+
+
+        /// <summary>
+        /// Specifies the upper bound of the range
+        /// </summary>
+        public double UpperBoundValue
+        {
+            get { return _upperBound.Value; }
+            set
+            {
+                _upperBound.Value = value;
+                _validateProperties();
+            }
+        }
+
+        public NumericRangeBound UpperBound
+        {
+            get { return this._upperBound; }
+            set
+            {
+                _upperBound = value;
+                _validateProperties();
+            }
+        }
+
+
+        /// <summary>
+        /// Returns a pair of numeric bounds that represent the minimum and maximum values 
+        /// in the range. Where either of the operators are Greater-than or less-than a 
+        /// maximum value at a specified precision will be returned. For example, if the 
+        /// lower bound specifies "greater than 1.5" and a precision of 1.0 is used, then 
+        /// the lower value returned will be 2.5 (the next number up at an increment of 1.0).
+        /// </summary>
+        /// <returns></returns>
+        public NumericRangeValues GetBoundValues(double precision = 1.0)
+        {
+            return new NumericRangeValues(this.LowerBound.GetBoundValue(precision), this.UpperBound.GetBoundValue(1.0));
+        }
+
+
+        /// <summary>
+        /// Gets the difference between upper and lower bound (without regard to whether operators in use are LT, or LTE / GT or GTE
+        /// </summary>
+        public double GetRange(double precision = C_TOLERANCE)
+        {
+            var uBound = (this.UpperBoundOperator == ComparisonOperator.NONE)
+                             ? double.MaxValue
+                             : this.UpperBoundValue;
+
+            if (this.UpperBoundOperator == ComparisonOperator.LT)
+                uBound -= precision;
+
+            var lBound = (this.LowerBoundOperator == ComparisonOperator.NONE)
+                             ? double.MaxValue
+                             : this.LowerBoundValue;
+
+            if (this.LowerBoundOperator == ComparisonOperator.LT)
+                lBound += precision;
+
+            var result = uBound - lBound;
+            if (Math.Abs(result) < precision)
+                result = 0.0;
+
+            return result;            
+        }
+
+        /// <summary>
+        /// Returns TRUE if this range contains the specified value. Will optionally populate 
+        /// the specified messages collection with descriptive errors if it is initialised 
+        /// (i.e. not null)
+        /// </summary>
+        /// <param name="value"></param>
+        /// <param name="precision">A tolerance to account for rounding errors in double precision 
+        /// numbers. It will also be used as a "step" for the purposes of differentiating between 
+        /// a number that is equal or greater than / less than another number.</param>
+        /// <param name="toleranceMode"></param>
+        /// <param name="messages"> </param>
+        /// <returns></returns>
+        public bool Contains(double value, double precision = C_TOLERANCE, ToleranceMode toleranceMode = ToleranceMode.Inclusive, MessageCollection messages = null)
+        {
+            return this.Contains(value, ref messages, false, precision, toleranceMode);
+        }
+
+
+        /// <summary>
+        /// Returns TRUE if this range contains the specified value. Will ALWAYS populate 
+        /// the specified messages collection with descriptive errors even if it is not 
+        /// yet initialised (i.e. is null).
+        /// </summary>
+        /// <param name="value"></param>
+        /// <param name="precision">A tolerance to account for rounding errors in double precision 
+        /// numbers. It will also be used as a "step" for the purposes of differentiating between 
+        /// a number that is equal or greater than / less than another number.</param>
+        /// <param name="toleranceMode"></param>
+        /// <param name="messages"> </param>
+        /// <returns></returns>
+        public bool Contains(double value, ref MessageCollection messages, double precision = C_TOLERANCE, ToleranceMode toleranceMode = ToleranceMode.Inclusive)
+        {
+            return this.Contains(value, ref messages, true, precision, toleranceMode);
+        }
+
+
+        // Implementation
+        private bool Contains(double value, ref MessageCollection messages, bool autoCreateMessages = false, double precision = C_TOLERANCE, ToleranceMode toleranceMode = ToleranceMode.Inclusive)
+        {
+            // Open Range
+            if ((this.LowerBoundOperator == ComparisonOperator.NONE) && (this.UpperBoundOperator == ComparisonOperator.NONE))
+            {
+                return true;
+            }
+
+
+            double lowerBound = (this.LowerBoundOperator == ComparisonOperator.NONE) ?
+                                    double.MinValue :
+                                    (this.LowerBoundOperator == ComparisonOperator.GT)
+                                        ? this.LowerBoundValue + (precision * 2.0)
+                                        : this.LowerBoundValue
+                                ;
+
+            double upperBound = (this.UpperBoundOperator == ComparisonOperator.NONE) ?
+                                    double.MaxValue
+                                    : (this.UpperBoundOperator == ComparisonOperator.LT)
+                                        ? this.UpperBoundValue - (precision * 2.0)
+                                        : this.UpperBoundValue
+                                 ;
+
+            if (!value.IsBetween(lowerBound, upperBound, precision, toleranceMode))
+            {
+                if (autoCreateMessages && messages == null)
+                    messages = new MessageCollection();
+
+                if (messages != null)
+                {
+                    messages.Add(MessageType.ValidationError, String.Concat("You must enter a value ", this.ToStringDescriptive(format: "V")), "", "ERR.OutOfRange");
+                }
+
+                return false;
+            }
+
+
+            return true;
+        }
+
+
+
+        public NumericRangeBound GetBound(NumericRangeBoundType boundType)
+        {
+            switch (boundType)
+            {
+                case NumericRangeBoundType.LowerBound:
+                    return this.LowerBound;
+                case NumericRangeBoundType.UpperBound:
+                    return this.UpperBound;
+                default:
+                    throw new ArgumentOutOfRangeException("boundType");
+            }
+        }
+
+
+
+        #region INamedValue Members
+
+        /// <summary>
+        /// Gets or sets a textual label that can be used to describe the range. Some user interface 
+        /// controls will use these values
+        /// </summary>
+        public string Label
+        {
+            get { return _label; }
+            set
+            {
+                _label = value;
+                _validateProperties();
+            }
+        }
+
+
+        /// <summary>
+        /// Gets or sets a textual description that can be used to further describe the 
+        /// range (beyond what is offered in the short label). Some user interface 
+        /// controls will use these values as tooltips or help-text in some form.
+        /// </summary>
+        public string Description
+        {
+            get { return _description; }
+            set
+            {
+                _description = value;
+            }
+        }
+
+        public object Value
+        {
+            get { return this; }
+        }
+
+        public Type ValueType
+        {
+            get { return typeof(NumericRange); }
+        }
+
+        #endregion // INamedValue Members
+
+        #endregion // Public Properties
+
+
+
+        #region Public Methods
+
+        public bool Equals(NumericRange other)
+        {
+            return this.Equals(other, C_TOLERANCE);
+        }
+
+        public bool Equals(NumericRange other, double tolerance)
+        {
+            if (!this.LowerBound.Equals(other.LowerBound))
+                return false;
+
+            if (!this.UpperBound.Equals(other.UpperBound))
+                return false;
+
+            return true;
+        }
+
+
+        public int CompareTo(NumericRange other)
+        {
+            var lowerBoundComparison = this.LowerBound.CompareTo(other.LowerBound);
+
+            if (lowerBoundComparison != 0)
+                return lowerBoundComparison;
+
+            var upperBoundComparison = this.UpperBound.CompareTo(other.UpperBound);
+            if (upperBoundComparison != 0)
+                return upperBoundComparison;
+
+            return 0;
+        }
+
+        public override string ToString()
+        {
+            var result = new StringBuilder();
+            if (this.LowerBoundOperator != ComparisonOperator.NONE)
+            {
+                result.Append(this.LowerBound.ToString());
+            }
+
+            if (this.UpperBoundOperator != ComparisonOperator.NONE)
+            {
+                if (result.Length > 0)
+                    result.Append(" ... ");
+
+                result.Append(this.UpperBound.ToString());
+            }
+
+            return result.ToString();
+        }
+
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="format">G: General format, V: Validation format (produce string representation suitable for numeric ranges being used to validate numbers)</param>
+        /// <param name="numberFormat"></param>
+        /// <returns></returns>
+        public string ToStringDescriptive(string format = "G", string numberFormat = "G", IFormatProvider formatProvider = null)
+        {
+            const string C_FORMAT_GENERAL = "G";
+            const string C_FORMAT_VALIDATION = "V";
+
+            if (formatProvider == null)
+            {
+                formatProvider = CultureInfo.CurrentUICulture;
+            }
+
+
+            // OPTION 1: Range is open (matches any number)
+                if (this.IsOpenRange)
+                    return "any number";
+
+            // OPTION 2: Range is zero (refers to one specific value)
+                if (this.IsZeroRange)
+                {
+                    switch (format)
+                    {
+                        case C_FORMAT_VALIDATION:
+                            return string.Format(formatProvider, String.Concat("equal to {0:", numberFormat, "}"), this.LowerBoundValue);
+
+                        default:
+                            return string.Format(formatProvider, String.Concat("{0:", numberFormat, "} exactly"), this.LowerBoundValue);
+                    }
+                }
+
+            // OPTION 3: Range has upper and lower bounds
+                if (this.LowerBoundOperator != ComparisonOperator.NONE && this.UpperBoundOperator != ComparisonOperator.NONE)
+                {
+                    return string.Concat(
+                        "between ",
+                        this.LowerBound.ToStringDescriptive(format, numberFormat, formatProvider),
+                        " and ",
+                        this.UpperBound.ToStringDescriptive(format, numberFormat, formatProvider)
+                        );
+                }
+
+            // OPTION 4: Range has lower bound only
+                if (this.LowerBoundOperator != ComparisonOperator.NONE)
+                {
+                    return this.LowerBound.ToStringDescriptive(format, numberFormat, formatProvider);
+                }
+
+            // OPTION 5: Range has upper bound only
+                if (this.UpperBoundOperator != ComparisonOperator.NONE)
+                {
+                    return this.UpperBound.ToStringDescriptive(format, numberFormat, formatProvider);
+                }
+
+            throw new InvalidOperationException("NumericRange in invalid state. Cannot convert to descriptive string representation");
+        }
+
+
+
+        public NumericRange Intersect(NumericRange range)
+        {
+            // STEP 1: Determine "innermost" lower and upper bounds
+                var uBound = NumericRangeBound.Min(this.UpperBound, range.UpperBound);
+                var lBound = NumericRangeBound.Max(this.LowerBound, range.LowerBound);
+
+            // STEP 2: RETURN: Either the intersection of the two ranges, or a non-range if the ranges do not intersect
+            return (uBound.CompareTo(lBound) >= 0)
+                ? new NumericRange(lBound, uBound)      // Ranges intersect. RETURN the intersection
+                : new NumericRange("", false)           // Ranges do not intersect. RETURN a Null range
+            ;
+        }
+
+
+
+
+
+        
+
+
+
+        #endregion // Public Methods
+
+
+        #region Private Methods
+
+        private void _validateProperties()
+        {
+            this._isValid = ValidateProperties(_lowerBound.Operator, _lowerBound.Value, _upperBound.Operator, _upperBound.Value, _label, null);
+
+
+            //if (_lowerBound.CompareTo(_upperBound, C_TOLERANCE, false) > 0)
+            //    throw new ArgumentException("The upper bound of a range must be greater than, or equal to, the lower bound.");
+
+            //if ((_lowerBound.Operator != ComparisonOperator.GT) && (_lowerBound.Operator != ComparisonOperator.GTE))
+            //    throw new ArgumentOutOfRangeException("lowerBoundOperator", "Lower Bound Operator must be either: GT or GTE");
+
+            //if ((_upperBound.Operator != ComparisonOperator.LT) && (_upperBound.Operator != ComparisonOperator.LTE))
+            //    throw new ArgumentOutOfRangeException("upperBoundOperator", "Upper Bound Operator must be either: LT or LTE");
+
+            ////if ((_lowerBound.Operator == ComparisonOperator.NONE) && (_upperBound.Operator == ComparisonOperator.NONE))
+            ////    throw new Exception("Internal error. Both bounds are NONE");
+
+            //if ((_lowerBound.Operator == ComparisonOperator.EQ) || (_upperBound.Operator == ComparisonOperator.EQ))
+            //    throw new Exception("Internal error. Bounds cannot use Equals operator");
+        }
+
+
+        public static bool ValidateProperties(NumericRange range, ref MessageCollection messages)
+        {
+            int count = 0;
+            while (count < 2)
+            {
+                // Validate properties
+                if (ValidateProperties(range.LowerBoundOperator, range.LowerBoundValue, range.UpperBoundOperator, range.UpperBoundValue, "", messages, throwExceptions: false))
+                    return true;
+
+                // Validation failed, and we have descriptive messages to return to the UI
+                if (messages != null)
+                    return false;
+
+                // Validation failed, and we have no messages to return. Instantiate a new 
+                // message collection and call validation one more time to fill messages with descriptive errors.
+                messages = new MessageCollection();
+                count++;
+            }
+
+            throw new Exception("Error during Numeric Range validation. Validation returned FALSE, and failed to create MessagesCollection with descriptive errors");
+        }
+
+        private static bool ValidateProperties(ComparisonOperator lowerBoundOperator, double lowerBound, ComparisonOperator upperBoundOperator, double upperBound, string label = "", MessageCollection messages = null, bool throwExceptions = false)
+        {
+            bool result = true;
+
+            if (lowerBoundOperator != ComparisonOperator.NONE && upperBoundOperator != ComparisonOperator.NONE)
+            {
+                if ((lowerBound.CompareTo(upperBound) > 0) || (lowerBound.CompareTo(upperBound) == 0 && lowerBoundOperator != ComparisonOperator.GTE && upperBoundOperator != ComparisonOperator.LTE))
+                {
+                    const string C_ERR_DESCRIPTION =
+                        "The upper bound of a range must be greater than, or equal to, the lower bound";
+
+                    result = false;
+                    if (throwExceptions)
+                        throw new ArgumentException(C_ERR_DESCRIPTION, "upperBound");
+
+                    if (messages != null)
+                        messages.Add(MessageType.ValidationError, "Invalid Bounds", C_ERR_DESCRIPTION, "ERR_BOUNDSMISMATCH");
+                }
+            }
+
+
+            if ((lowerBoundOperator != ComparisonOperator.GT) && (lowerBoundOperator != ComparisonOperator.GTE) && (lowerBoundOperator != ComparisonOperator.NONE))
+            {
+                const string C_ERR_DESCRIPTION = "The comparison operator for the lower bound can only be Greater-Than (>), Greater-Than-or-Equal (>=)  or NONE.";
+
+                result = false;
+
+                if (throwExceptions)
+                    throw new ArgumentException(C_ERR_DESCRIPTION, "lowerBoundOperator");
+
+                if (messages != null)
+                    messages.Add(MessageType.ValidationError, "Invalid Lower Bound Operator", C_ERR_DESCRIPTION, "ERR_LOWERBOUNDOPERATOR_INVALID");
+            }
+
+            if ((upperBoundOperator != ComparisonOperator.LT) && (upperBoundOperator != ComparisonOperator.LTE) && (upperBoundOperator != ComparisonOperator.NONE))
+            {
+                const string C_ERR_DESCRIPTION =
+                    "The comparison operator for the upper bound can only be Less-Than (<), Less-Than-or-Equal (<=) or NONE.";
+
+                result = false;
+
+                if (throwExceptions)
+                    throw new ArgumentException(C_ERR_DESCRIPTION, "upperBoundOperator");
+
+                if (messages != null)
+                    messages.Add(MessageType.ValidationError, "Invalid Upper Bound Operator", C_ERR_DESCRIPTION, "ERR_UPPERBOUNDOPERATOR_INVALID");
+            }
+
+            //if ((_lowerBound.Operator == ComparisonOperator.NONE) && (_upperBound.Operator == ComparisonOperator.NONE))
+            //    throw new Exception("Internal error. Both bounds are NONE");
+
+            if ((lowerBoundOperator == ComparisonOperator.EQ) || (upperBoundOperator == ComparisonOperator.EQ))
+            {
+                const string C_ERR_DESCRIPTION = "Neither bound can use the equals operator (=)";
+
+                result = false;
+
+                if (throwExceptions)
+                    throw new ArgumentException(C_ERR_DESCRIPTION);
+
+                if (messages != null)
+                    messages.Add(MessageType.ValidationError, "Invalid Bound Operator", C_ERR_DESCRIPTION, "ERR_BOUNDOPERATOR_INVALID");
+            }
+
+            // RETURN: TRUE if all properties passed validation
+            return result;
+        }
+
+
+        private void SanitizeBounds(ref NumericRangeBound lowerBound, ref NumericRangeBound upperBound)
+        {
+            // STEP 1: Validate bounds and ensure upper and lower bounds are in correct order
+            if (lowerBound.CompareTo(upperBound, C_TOLERANCE, false) > 0)
+            {
+                if ((lowerBound.OperatorDirection >= 0) && (upperBound.OperatorDirection <= 0))
+                {
+                    // Swap bounds (user has put them around the wrong way, but they will be valid if swapped)
+                    var temp = upperBound;
+                    upperBound = lowerBound;
+                    lowerBound = temp;
+                }
+            }
+
+            // STEP 2: If an "open range" has been declared then construct upper and lower bounds to take in all possible values
+            //if ((lowerBound.Operator == ComparisonOperator.NONE) && (upperBound.Operator == ComparisonOperator.NONE))
+            //{
+            //    lowerBound = new NumericRangeBound(ComparisonOperator.GTE, double.MinValue);
+            //    upperBound = new NumericRangeBound(ComparisonOperator.GTE, double.MaxValue);
+            //}
+        }
+
+
+
+        #endregion // Private Methods
+
+        #endregion // Instance Members
+
+        #region Static Members
+
+
+        /// <summary>
+        /// Returns a list of numeric ranges that represent the intersection (common ranges) from two 
+        /// collections of ranges.
+        /// </summary>
+        /// <param name="set1"></param>
+        /// <param name="set2"></param>
+        /// <returns></returns>
+        public static List<NumericRange> Intersect(IEnumerable<NumericRange> set1, IEnumerable<NumericRange> set2)
+        {
+            if (set1 == null || set2 == null)
+                return new List<NumericRange>(0);
+
+            var result = new List<NumericRange>();
+
+            foreach(var item1 in set1)
+            {
+                foreach (var item2 in set2)
+                {
+                    var resultItem = item1.Intersect(item2);
+                    if (!resultItem.IsNullRange)
+                        result.Add(resultItem);
+                }
+            }
+
+            return result;
+        }
+
+
+        public static bool TryParse(ComparisonOperator lowerBoundOperator, double lowerBound, ComparisonOperator upperBoundOperator, double upperBound, out NumericRange result, string label = "", MessageCollection messages = null)
+        {
+            bool returnValue = ValidateProperties(lowerBoundOperator, lowerBound, upperBoundOperator, upperBound, "", messages, false);
+
+            result = (returnValue) 
+                ? new NumericRange(lowerBoundOperator, lowerBound, upperBoundOperator, upperBound, label) 
+                : new NumericRange();
+
+            return returnValue;
+        }
+
+        #endregion // Static Members
+    }
+}
+
+

@@ -1,0 +1,111 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<ClassDiagram MajorVersion="1" MinorVersion="1">
+  <Class Name="Resolv.CMF.AccessControl.ACL">
+    <Position X="0.5" Y="19.25" Width="2.75" />
+    <Compartments>
+      <Compartment Name="Fields" Collapsed="true" />
+    </Compartments>
+    <TypeIdentifier>
+      <HashCode>AQAAAAAAAgBAAGEAAAAAABkEAABCACEAAAAEQBAgAAA=</HashCode>
+      <FileName>Classes\AccessControl\ACL.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="Resolv.CMF.AccessControl.ACLEntry">
+    <Position X="3.5" Y="19.25" Width="3" />
+    <Compartments>
+      <Compartment Name="Fields" Collapsed="true" />
+    </Compartments>
+    <TypeIdentifier>
+      <HashCode>AQEAAQAAAgBAAEAAAAAAABgEBABiACEUAEAEQBAAQAA=</HashCode>
+      <FileName>Classes\AccessControl\ACLEntry.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="Resolv.CMF.Schema.Class">
+    <Position X="15" Y="10.5" Width="3.25" />
+    <Compartments>
+      <Compartment Name="Fields" Collapsed="true" />
+      <Compartment Name="Nested Types" Collapsed="false" />
+    </Compartments>
+    <NestedTypes>
+      <Class Name="Resolv.CMF.Schema.Class.CMFType" Collapsed="true">
+        <TypeIdentifier>
+          <NewMemberFileName>Classes\Schema\Class.cs</NewMemberFileName>
+        </TypeIdentifier>
+      </Class>
+    </NestedTypes>
+    <TypeIdentifier>
+      <HashCode>AAQCEAAIEIAkEEAAAAIIgAAkAIAAJwBKAKAAAhAiQAQ=</HashCode>
+      <FileName>Classes\Schema\Class.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="Resolv.CMF.Schema.Property">
+    <Position X="7.75" Y="10.5" Width="3.25" />
+    <Compartments>
+      <Compartment Name="Fields" Collapsed="true" />
+      <Compartment Name="Nested Types" Collapsed="false" />
+    </Compartments>
+    <NestedTypes>
+      <Class Name="Resolv.CMF.Schema.Property.CMFType" Collapsed="true">
+        <TypeIdentifier>
+          <NewMemberFileName>Classes\Schema\Property.cs</NewMemberFileName>
+        </TypeIdentifier>
+      </Class>
+    </NestedTypes>
+    <TypeIdentifier>
+      <HashCode>AwEAAAAAQAgAAEAIgIAAgBAEAABBIABAgQACABAAEAQ=</HashCode>
+      <FileName>Classes\Schema\Property.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="Resolv.CMF.Schema.Schema">
+    <Position X="11.5" Y="10.5" Width="3" />
+    <Compartments>
+      <Compartment Name="Fields" Collapsed="true" />
+      <Compartment Name="Nested Types" Collapsed="false" />
+    </Compartments>
+    <NestedTypes>
+      <Class Name="Resolv.CMF.Schema.Schema.CMFType" Collapsed="true">
+        <TypeIdentifier>
+          <NewMemberFileName>Classes\Schema\Schema.cs</NewMemberFileName>
+        </TypeIdentifier>
+      </Class>
+    </NestedTypes>
+    <TypeIdentifier>
+      <HashCode>AAQBIBEIEAAiEEAUABAAAAAEAACAKCACAgAQABQCAAQ=</HashCode>
+      <FileName>Classes\Schema\Schema.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="Resolv.CMF.CMFObject">
+    <Position X="0.5" Y="0.5" Width="3.5" />
+    <TypeIdentifier>
+      <HashCode>AgAAAJgRAoDAIUQEgACAOBq0DjFKCGMDmHMEVREAgbA=</HashCode>
+      <FileName>Classes\CMFObject.cs</FileName>
+    </TypeIdentifier>
+    <Lollipop Position="0.2" />
+  </Class>
+  <Class Name="Resolv.CMF.NamedCMFObject">
+    <Position X="9.75" Y="0.5" Width="3" />
+    <Compartments>
+      <Compartment Name="Fields" Collapsed="true" />
+      <Compartment Name="Nested Types" Collapsed="false" />
+    </Compartments>
+    <NestedTypes>
+      <Class Name="Resolv.CMF.NamedCMFObject.CMFType">
+        <TypeIdentifier>
+          <NewMemberFileName>Classes\NamedCMFObject.cs</NewMemberFileName>
+        </TypeIdentifier>
+      </Class>
+    </NestedTypes>
+    <TypeIdentifier>
+      <HashCode>AAACIIAAAgBAAAAAAAJAABwEAgBCICEAAAAAQAAAQAA=</HashCode>
+      <FileName>Classes\NamedCMFObject.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="Resolv.CMF.CMFType">
+    <Position X="4.5" Y="0.5" Width="2.25" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAIAAACQAAAAAAAQAAAAAAAAAAAAAAAAAAAA=</HashCode>
+      <FileName>Classes\CMFType.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Font Name="Segoe UI" Size="9" />
+</ClassDiagram>

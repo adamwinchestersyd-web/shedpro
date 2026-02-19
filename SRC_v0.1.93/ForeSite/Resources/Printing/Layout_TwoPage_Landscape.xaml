@@ -1,0 +1,362 @@
+﻿<FixedDocument
+   xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+   xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+   xmlns:fsd="clr-namespace:ForeSite.Designer.Drawing;assembly=ShedPro"
+   xmlns:fspcr="clr-namespace:ForeSite.Presentation.Controls.Report;assembly=ShedPro"
+   >
+
+
+    <PageContent>
+        <FixedPage>
+            <Border BorderBrush="Black" BorderThickness="2" Tag="PageSize">
+                <Grid Margin="5">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="*" />
+                        <RowDefinition Height="Auto" />
+                    </Grid.RowDefinitions>
+
+                    <!-- Plan Label -->
+                    <TextBlock 
+                            x:Name="PlanViewCanvasTitle"
+                            Grid.Row="0" Height="20" Foreground="Black" Margin="20 5 5 5"
+                            FontFamily="Segoe UI, Verdana, Arial" FontWeight="Normal"
+                            Text="Plan View"
+                    />
+
+                    <!-- Plan -->
+                    <fsd:DrawingCanvas x:Name="PlanViewCanvas" Grid.Row="1" Margin="5,10,5,10" HorizontalAlignment="Center"></fsd:DrawingCanvas>
+
+                    <!-- Title Block -->
+                    <fspcr:TitleBlockWide Grid.Row="2" Grid.Column="0" Margin="-6 0 -6 -6" DataContext="{Binding Path=PlanViewInfo}"></fspcr:TitleBlockWide>
+                </Grid>
+            </Border>
+        </FixedPage>
+    </PageContent>
+
+
+    <PageContent>
+        <FixedPage>
+            <Border BorderBrush="Black" BorderThickness="2" Width="{Binding Path=PrintableWidth}" Height="{Binding Path=PrintableHeight}">
+                <Grid Margin="5">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="{Binding Path=ElevationsRowHeight, FallbackValue='50*'}" />
+                        <RowDefinition Height="{Binding Path=ElevationsRowHeight, FallbackValue='50*'}" />
+                        <RowDefinition Height="Auto" />
+                    </Grid.RowDefinitions>
+
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="{Binding Path=EndElevationsColumnWidth, FallbackValue='40*'}" />
+                        <ColumnDefinition Width="{Binding Path=SideElevationsColumnWidth, FallbackValue='60*'}" />
+                    </Grid.ColumnDefinitions>
+
+                    <!-- Top "Row" of Drawings -->
+                    <!-- Left Elevation -->
+                    <Grid Grid.Column="0" Grid.Row="0">
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="*" />
+                        </Grid.RowDefinitions>
+
+                        <TextBlock 
+                            x:Name="LeftViewCanvasTitle"
+                            Grid.Row="0" Height="20" Foreground="Black" Margin="15 5 5 5"
+                            FontFamily="Segoe UI, Verdana, Arial" FontWeight="Normal"
+                            Text="Left Elevation"
+                        />
+                        <fsd:DrawingCanvas x:Name="LeftViewCanvas" Grid.Row="1"></fsd:DrawingCanvas>
+                    </Grid>
+
+                    <!-- Front Elevation -->
+                    <Grid Grid.Column="1" Grid.Row="0">
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="*" />
+                        </Grid.RowDefinitions>
+
+                        <TextBlock 
+                            x:Name="FrontViewCanvasTitle"
+                            Grid.Row="0" Height="20" Foreground="Black" Margin="15 5 5 5"
+                            FontFamily="Segoe UI, Verdana, Arial" FontWeight="Normal"
+                            Text="Front Elevation"
+                        />
+                        <fsd:DrawingCanvas x:Name="FrontViewCanvas" Grid.Row="1"></fsd:DrawingCanvas>
+                    </Grid>
+
+                    <!-- Right Elevation -->
+                    <Grid Grid.Column="0" Grid.Row="1">
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="*" />
+                        </Grid.RowDefinitions>
+
+                        <TextBlock 
+                                x:Name="RightViewCanvasTitle"
+                                Grid.Row="0" Height="20" Foreground="Black" Margin="15 5 5 5"
+                                FontFamily="Segoe UI, Verdana, Arial" FontWeight="Normal"
+                                Text="Right Elevation"
+                            />
+                        <fsd:DrawingCanvas x:Name="RightViewCanvas" Grid.Row="1"></fsd:DrawingCanvas>
+                    </Grid>
+
+                    <!-- Rear Elevation -->
+                    <Grid Grid.Column="1" Grid.Row="1">
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="*" />
+                        </Grid.RowDefinitions>
+
+                        <!-- Drawing Title (Scale 1:{0:G}) -->
+                        <!-- This TextBlock will have its DataContext set to the drawing controller -->
+                        <TextBlock 
+                                x:Name="RearViewCanvasTitle"
+                                Grid.Row="0" Height="20" Foreground="Black" Margin="15 5 5 5"
+                                FontFamily="Segoe UI, Verdana, Arial" FontWeight="Normal"
+                                Text="Rear Elevation"
+                            />
+                        <fsd:DrawingCanvas x:Name="RearViewCanvas" Grid.Row="1"></fsd:DrawingCanvas>
+                    </Grid>
+
+                    <!-- Title Block -->
+                    <fspcr:TitleBlockWide Grid.Row="2" Grid.Column="0" Grid.ColumnSpan="2" Margin="-6 0 -6 -6" DataContext="{Binding Path=FrontViewInfo}"></fspcr:TitleBlockWide>
+                </Grid>
+            </Border>
+        </FixedPage>
+    </PageContent>
+
+
+    <FixedDocument.Resources>
+        <!-- Template Icon -->
+        <ControlTemplate x:Key="Icon">
+            <Viewbox Stretch="Uniform">
+
+                <Canvas Width="352.402" Height="190.195">
+
+                    <Canvas>
+
+                        <Canvas>
+
+                            <!-- BG - Pages/<Group>/<Path> -->
+                            <Path Data="F1 M 199.695,23.724 L 199.695,151.543 L 1.000,151.543 L 1.000,1.000 L 176.970,1.000 L 199.695,23.724 Z">
+                                <Path.Fill>
+                                    <RadialGradientBrush MappingMode="Absolute" GradientOrigin="758.309,-259.932" Center="758.309,-259.932" RadiusX="286.091" RadiusY="286.091">
+                                        <RadialGradientBrush.GradientStops>
+                                            <GradientStop Offset="0.38" Color="#ffffffff"/>
+                                            <GradientStop Offset="0.58" Color="#fff7f7f7"/>
+                                            <GradientStop Offset="0.82" Color="#ffefeff0"/>
+                                            <GradientStop Offset="1.00" Color="#ffc8c9cb"/>
+                                        </RadialGradientBrush.GradientStops>
+                                        <RadialGradientBrush.Transform>
+                                            <MatrixTransform Matrix="0.000,-1.000,1.000,0.000,262.500,754.962" />
+                                        </RadialGradientBrush.Transform>
+                                    </RadialGradientBrush>
+                                </Path.Fill>
+                            </Path>
+
+                            <!-- BG - Pages/<Group>/<Path> -->
+                            <Path StrokeThickness="1.0" Stroke="#ff221e1f" StrokeMiterLimit="1.0" Fill="#ffffffff" Data="F1 M 176.970,1.000 L 176.970,23.724 L 199.695,23.724"/>
+
+                            <!-- BG - Pages/<Group>/<Path> -->
+                            <Path StrokeThickness="2.0" Stroke="#ff221e1f" StrokeMiterLimit="1.0" Data="F1 M 199.695,23.724 L 199.695,151.543 L 1.000,151.543 L 1.000,1.000 L 176.970,1.000 L 199.695,23.724 Z"/>
+
+                        </Canvas>
+
+                        <Canvas>
+
+                            <!-- BG - Pages/<Group>/<Path> -->
+                            <Path StrokeThickness="1.0" Stroke="#ffb2b2b2" StrokeMiterLimit="1.0" Data="F1 M 176.970,7.653 L 7.653,7.653 L 7.653,144.890 L 193.042,144.890 L 193.042,23.724"/>
+
+                            <!-- BG - Pages/<Group>/<Path> -->
+                            <Path StrokeThickness="1.0" Stroke="#ffb2b2b2" StrokeMiterLimit="1.0" Data="F1 M 7.653,123.728 L 193.042,123.728"/>
+
+                            <!-- BG - Pages/<Group>/<Path> -->
+                            <Path StrokeThickness="1.0" Stroke="#ffb2b2b2" StrokeMiterLimit="1.0" Data="F1 M 135.639,123.728 L 135.639,144.890"/>
+
+                            <!-- BG - Pages/<Group>/<Path> -->
+                            <Path StrokeThickness="1.0" Stroke="#ffb2b2b2" StrokeMiterLimit="1.0" Data="F1 M 135.639,129.715 L 193.042,129.715"/>
+
+                            <!-- BG - Pages/<Group>/<Path> -->
+                            <Path StrokeThickness="1.0" Stroke="#ffb2b2b2" StrokeMiterLimit="1.0" Data="F1 M 135.639,134.309 L 193.042,134.309"/>
+
+                            <!-- BG - Pages/<Group>/<Path> -->
+                            <Path StrokeThickness="1.0" Stroke="#ffb2b2b2" StrokeMiterLimit="1.0" Data="F1 M 48.260,141.691 L 11.858,141.691 L 11.858,126.156 L 48.260,126.156 L 48.260,141.691 Z"/>
+
+                            <!-- BG - Pages/<Group>/<Path> -->
+                            <Path StrokeThickness="1.0" Stroke="#ffb2b2b2" StrokeMiterLimit="1.0" Data="F1 M 11.858,126.156 L 48.260,141.691"/>
+
+                            <!-- BG - Pages/<Group>/<Path> -->
+                            <Path StrokeThickness="1.0" Stroke="#ffb2b2b2" StrokeMiterLimit="1.0" Data="F1 M 48.260,126.156 L 11.858,141.691"/>
+
+                        </Canvas>
+
+                    </Canvas>
+
+                    <Canvas>
+
+                        <Canvas>
+
+                            <!-- FG - Drawings/<Group>/<Path> -->
+                            <Path StrokeThickness="1.0" Stroke="#ff221e1f" StrokeMiterLimit="1.0" Data="F1 M 67.527,27.252 L 39.900,15.968 L 12.274,27.252 L 11.858,27.252 L 11.858,28.678 L 13.241,28.678 L 13.241,52.699 L 66.560,52.699 L 66.560,28.678 L 67.943,28.678 L 67.943,27.252 L 67.527,27.252 Z"/>
+
+                            <!-- FG - Drawings/<Group>/left -->
+                            <TextBlock Foreground="#ff221e1f" Canvas.Left="16.796" Canvas.Top="40.608" FontSize="8.34" FontFamily="Myriad Pro">le</TextBlock>
+                            <TextBlock Foreground="#ff221e1f" Canvas.Left="22.946" Canvas.Top="40.608" FontSize="8.34" FontFamily="Myriad Pro">f</TextBlock>
+                            <TextBlock Foreground="#ff221e1f" Canvas.Left="25.474" Canvas.Top="40.608" FontSize="8.34" FontFamily="Myriad Pro">t</TextBlock>
+
+                        </Canvas>
+
+                    </Canvas>
+
+                    <Canvas>
+
+                        <Canvas>
+
+                            <!-- Secondary Pages/<Group>/<Path> -->
+                            <Path StrokeThickness="1.0" Stroke="#ff221e1f" StrokeMiterLimit="1.0" Data="F1 M 169.832,82.546 L 142.205,71.262 L 114.579,82.546 L 114.163,82.546 L 114.163,83.971 L 115.546,83.971 L 115.546,107.992 L 168.865,107.992 L 168.865,83.971 L 170.249,83.971 L 170.249,82.546 L 169.832,82.546 Z"/>
+
+                            <!-- Secondary Pages/<Group>/right -->
+                            <TextBlock Foreground="#ff221e1f" Canvas.Left="119.102" Canvas.Top="95.903" FontSize="8.34" FontFamily="Myriad Pro">r</TextBlock>
+                            <TextBlock Foreground="#ff221e1f" Canvas.Left="121.864" Canvas.Top="95.903" FontSize="8.34" FontFamily="Myriad Pro">ig</TextBlock>
+                            <TextBlock Foreground="#ff221e1f" Canvas.Left="128.481" Canvas.Top="95.903" FontSize="8.34" FontFamily="Myriad Pro">h</TextBlock>
+                            <TextBlock Foreground="#ff221e1f" Canvas.Left="133.079" Canvas.Top="95.903" FontSize="8.34" FontFamily="Myriad Pro">t</TextBlock>
+
+                        </Canvas>
+
+                        <Canvas>
+
+                            <!-- Secondary Pages/<Group>/<Path> -->
+                            <Path StrokeThickness="1.0" Stroke="#ff221e1f" StrokeMiterLimit="1.0" Data="F1 M 171.265,28.625 L 81.393,28.625 L 81.393,15.968 L 171.265,15.968 L 171.265,28.625 Z"/>
+
+                            <!-- Secondary Pages/<Group>/<Path> -->
+                            <Path StrokeThickness="1.0" Stroke="#ff221e1f" StrokeMiterLimit="1.0" Data="F1 M 81.393,27.205 L 171.265,27.205"/>
+
+                            <!-- Secondary Pages/<Group>/<Path> -->
+                            <Path StrokeThickness="1.0" Stroke="#ff221e1f" StrokeMiterLimit="1.0" Data="F1 M 170.478,28.625 L 170.478,52.547 L 82.179,52.547 L 82.179,28.625"/>
+
+                            <!-- Secondary Pages/<Group>/front -->
+                            <TextBlock Foreground="#ff221e1f" Canvas.Left="85.917" Canvas.Top="40.474" FontSize="8.34" FontFamily="Myriad Pro">f</TextBlock>
+                            <TextBlock Foreground="#ff221e1f" Canvas.Left="88.353" Canvas.Top="40.474" FontSize="8.34" FontFamily="Myriad Pro">r</TextBlock>
+                            <TextBlock Foreground="#ff221e1f" Canvas.Left="90.999" Canvas.Top="40.474" FontSize="8.34" FontFamily="Myriad Pro">o</TextBlock>
+                            <TextBlock Foreground="#ff221e1f" Canvas.Left="95.580" Canvas.Top="40.474" FontSize="8.34" FontFamily="Myriad Pro">n</TextBlock>
+                            <TextBlock Foreground="#ff221e1f" Canvas.Left="100.178" Canvas.Top="40.474" FontSize="8.34" FontFamily="Myriad Pro">t</TextBlock>
+
+                        </Canvas>
+
+                        <Canvas>
+
+                            <!-- Secondary Pages/<Group>/<Path> -->
+                            <Path StrokeThickness="1.0" Stroke="#ff221e1f" StrokeMiterLimit="1.0" Data="F1 M 101.730,83.918 L 11.858,83.918 L 11.858,71.261 L 101.730,71.261 L 101.730,83.918 Z"/>
+
+                            <!-- Secondary Pages/<Group>/<Path> -->
+                            <Path StrokeThickness="1.0" Stroke="#ff221e1f" StrokeMiterLimit="1.0" Data="F1 M 11.858,82.499 L 101.730,82.499"/>
+
+                            <!-- Secondary Pages/<Group>/<Path> -->
+                            <Path StrokeThickness="1.0" Stroke="#ff221e1f" StrokeMiterLimit="1.0" Data="F1 M 100.944,83.918 L 100.944,107.840 L 12.645,107.840 L 12.645,83.918"/>
+
+                            <!-- Secondary Pages/<Group>/rear -->
+                            <TextBlock Foreground="#ff221e1f" Canvas.Left="16.382" Canvas.Top="95.767" FontSize="8.34" FontFamily="Myriad Pro">r</TextBlock>
+                            <TextBlock Foreground="#ff221e1f" Canvas.Left="19.027" Canvas.Top="95.767" FontSize="8.34" FontFamily="Myriad Pro">ear</TextBlock>
+
+                        </Canvas>
+
+                        <Canvas>
+
+                            <!-- Secondary Pages/<Group>/<Path> -->
+                            <Path Data="F1 M 351.402,61.376 L 351.402,189.195 L 152.707,189.195 L 152.707,38.652 L 328.677,38.652 L 351.402,61.376 Z">
+                                <Path.Fill>
+                                    <RadialGradientBrush MappingMode="Absolute" GradientOrigin="720.656,-108.225" Center="720.656,-108.225" RadiusX="286.091" RadiusY="286.091">
+                                        <RadialGradientBrush.GradientStops>
+                                            <GradientStop Offset="0.38" Color="#ffffffff"/>
+                                            <GradientStop Offset="0.58" Color="#fff7f7f7"/>
+                                            <GradientStop Offset="0.82" Color="#ffefeff0"/>
+                                            <GradientStop Offset="1.00" Color="#ffc8c9cb"/>
+                                        </RadialGradientBrush.GradientStops>
+                                        <RadialGradientBrush.Transform>
+                                            <MatrixTransform Matrix="0.000,-1.000,1.000,0.000,262.500,754.962" />
+                                        </RadialGradientBrush.Transform>
+                                    </RadialGradientBrush>
+                                </Path.Fill>
+                            </Path>
+
+                            <!-- Secondary Pages/<Group>/<Path> -->
+                            <Path StrokeThickness="1.0" Stroke="#ff221e1f" StrokeMiterLimit="1.0" Fill="#ffffffff" Data="F1 M 328.677,38.652 L 328.677,61.376 L 351.402,61.376"/>
+
+                            <!-- Secondary Pages/<Group>/<Path> -->
+                            <Path StrokeThickness="2.0" Stroke="#ff221e1f" StrokeMiterLimit="1.0" Data="F1 M 351.402,61.376 L 351.402,189.195 L 152.707,189.195 L 152.707,38.652 L 328.677,38.652 L 351.402,61.376 Z"/>
+
+                        </Canvas>
+
+                        <Canvas>
+
+                            <!-- Secondary Pages/<Group>/<Path> -->
+                            <Path StrokeThickness="1.0" Stroke="#ffb2b2b2" StrokeMiterLimit="1.0" Data="F1 M 328.677,45.306 L 159.360,45.306 L 159.360,182.542 L 344.749,182.542 L 344.749,61.376"/>
+
+                            <!-- Secondary Pages/<Group>/<Path> -->
+                            <Path StrokeThickness="1.0" Stroke="#ffb2b2b2" StrokeMiterLimit="1.0" Data="F1 M 159.360,161.380 L 344.749,161.380"/>
+
+                            <!-- Secondary Pages/<Group>/<Path> -->
+                            <Path StrokeThickness="1.0" Stroke="#ffb2b2b2" StrokeMiterLimit="1.0" Data="F1 M 287.346,161.380 L 287.346,182.542"/>
+
+                            <!-- Secondary Pages/<Group>/<Path> -->
+                            <Path StrokeThickness="1.0" Stroke="#ffb2b2b2" StrokeMiterLimit="1.0" Data="F1 M 287.346,167.368 L 344.749,167.368"/>
+
+                            <!-- Secondary Pages/<Group>/<Path> -->
+                            <Path StrokeThickness="1.0" Stroke="#ffb2b2b2" StrokeMiterLimit="1.0" Data="F1 M 287.346,171.961 L 344.749,171.961"/>
+
+                            <!-- Secondary Pages/<Group>/<Path> -->
+                            <Path StrokeThickness="1.0" Stroke="#ffb2b2b2" StrokeMiterLimit="1.0" Data="F1 M 199.967,179.344 L 163.565,179.344 L 163.565,163.809 L 199.967,163.809 L 199.967,179.344 Z"/>
+
+                            <!-- Secondary Pages/<Group>/<Path> -->
+                            <Path StrokeThickness="1.0" Stroke="#ffb2b2b2" StrokeMiterLimit="1.0" Data="F1 M 163.565,163.809 L 199.967,179.344"/>
+
+                            <!-- Secondary Pages/<Group>/<Path> -->
+                            <Path StrokeThickness="1.0" Stroke="#ffb2b2b2" StrokeMiterLimit="1.0" Data="F1 M 199.967,163.809 L 163.565,179.344"/>
+
+                        </Canvas>
+
+                        <Canvas>
+
+                            <!-- Secondary Pages/<Group>/<Path> -->
+                            <Path StrokeThickness="1.0" Stroke="#ff221e1f" StrokeMiterLimit="1.0" Data="F1 M 175.627,76.729 L 175.627,65.352 L 304.299,65.352 L 304.299,66.774"/>
+
+                            <!-- Secondary Pages/<Group>/<Path> -->
+                            <Path StrokeThickness="1.0" Stroke="#ff221e1f" StrokeMiterLimit="1.0" Data="F1 M 229.170,143.150 L 223.146,143.150"/>
+
+                            <!-- Secondary Pages/<Group>/<Path> -->
+                            <Path StrokeThickness="1.0" Stroke="#ff221e1f" StrokeMiterLimit="1.0" Data="F1 M 315.678,66.774 L 324.461,66.774 L 324.461,143.150 L 272.340,143.150"/>
+
+                            <!-- Secondary Pages/<Group>/<Path> -->
+                            <Path StrokeThickness="1.0" Stroke="#ff221e1f" StrokeMiterLimit="1.0" Data="F1 M 177.049,76.729 L 177.049,66.774 L 304.299,66.774"/>
+
+                            <!-- Secondary Pages/<Group>/<Path> -->
+                            <Path StrokeThickness="1.0" Stroke="#ff221e1f" StrokeMiterLimit="1.0" Data="F1 M 179.976,143.150 L 177.049,143.150 L 177.049,95.471"/>
+
+                            <!-- Secondary Pages/<Group>/<Path> -->
+                            <Path StrokeThickness="1.0" Stroke="#ff221e1f" StrokeMiterLimit="1.0" StrokeDashArray="9.00,3.00" Data="F1 M 175.627,104.964 L 325.885,104.964"/>
+
+                            <!-- Secondary Pages/<Group>/<Path> -->
+                            <Path StrokeThickness="1.0" Stroke="#ff221e1f" StrokeMiterLimit="1.0" Data="F1 M 223.146,139.979 L 179.976,139.979 L 179.976,144.574 L 223.146,144.574 L 223.146,139.979 Z"/>
+
+                            <!-- Secondary Pages/<Group>/<Path> -->
+                            <Path StrokeThickness="1.0" Stroke="#ff221e1f" StrokeMiterLimit="1.0" Data="F1 M 272.340,143.150 L 272.340,139.979 L 229.170,139.979 L 229.170,144.574 L 272.340,144.574 L 272.340,143.150"/>
+
+                            <!-- Secondary Pages/<Group>/<Path> -->
+                            <Path StrokeThickness="1.0" Stroke="#ff221e1f" StrokeMiterLimit="1.0" Data="F1 M 177.881,95.471 L 174.622,95.471 L 174.622,76.729 L 177.881,76.729 L 177.881,95.471 Z"/>
+
+                            <!-- Secondary Pages/<Group>/plan -->
+                            <TextBlock Foreground="#ff221e1f" Canvas.Left="181.984" Canvas.Top="116.831" FontSize="15.00" FontFamily="Myriad Pro">plan</TextBlock>
+
+                            <!-- Secondary Pages/<Group>/<Path> -->
+                            <Path StrokeThickness="1.0" Stroke="#ff221e1f" StrokeMiterLimit="1.0" Data="F1 M 304.299,65.352 C 304.299,71.637 309.393,76.730 315.678,76.730 L 315.678,65.352 L 325.885,65.352 L 325.885,144.574 L 175.627,144.574 L 175.627,95.471"/>
+
+                        </Canvas>
+
+                    </Canvas>
+                </Canvas>
+
+            </Viewbox>
+        </ControlTemplate>
+    </FixedDocument.Resources>
+
+
+</FixedDocument>

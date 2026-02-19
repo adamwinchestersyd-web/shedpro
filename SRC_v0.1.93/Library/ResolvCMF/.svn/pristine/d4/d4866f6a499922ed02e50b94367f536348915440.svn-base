@@ -1,0 +1,299 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="4.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProductVersion>9.0.30729</ProductVersion>
+    <SchemaVersion>2.0</SchemaVersion>
+    <ProjectGuid>{3C2475A3-A059-423D-9481-6B8CA2BE94DB}</ProjectGuid>
+    <OutputType>Library</OutputType>
+    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <RootNamespace>Resolv.CMF</RootNamespace>
+    <AssemblyName>Resolv.CMF</AssemblyName>
+    <TargetFrameworkVersion>v4.0</TargetFrameworkVersion>
+    <FileAlignment>512</FileAlignment>
+    <FileUpgradeFlags>
+    </FileUpgradeFlags>
+    <OldToolsVersion>3.5</OldToolsVersion>
+    <UpgradeBackupLocation />
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\Debug\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\Release\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="CsvHelper, Version=2.0.0.0, Culture=neutral, PublicKeyToken=8c4959082be5c823, processorArchitecture=MSIL">
+      <HintPath>..\..\packages\CsvHelper.2.16.3.0\lib\net40\CsvHelper.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="Microsoft.CSharp" />
+    <Reference Include="Microsoft.VisualBasic" />
+    <Reference Include="System" />
+    <Reference Include="System.Core">
+      <RequiredTargetFramework>3.5</RequiredTargetFramework>
+    </Reference>
+    <Reference Include="System.Data.SQLite">
+      <HintPath>.\System.Data.SQLite.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Drawing" />
+    <Reference Include="System.Windows.Forms" />
+    <Reference Include="System.Xml.Linq">
+      <RequiredTargetFramework>3.5</RequiredTargetFramework>
+    </Reference>
+    <Reference Include="System.Data.DataSetExtensions">
+      <RequiredTargetFramework>3.5</RequiredTargetFramework>
+    </Reference>
+    <Reference Include="System.Data" />
+    <Reference Include="System.Xml" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="Classes\AccessControl\Acl.cs" />
+    <Compile Include="Classes\AccessControl\AclEntry.cs" />
+    <Compile Include="Classes\AccessControl\AclLibrary.cs" />
+    <Compile Include="Classes\AccessControl\AclParentLink.cs" />
+    <Compile Include="Classes\AccessControl\AclPath.cs" />
+    <Compile Include="Classes\AccessControl\AclPathLibrary.cs" />
+    <Compile Include="Classes\AccessControl\EffectivePermissionsLibrary.cs" />
+    <Compile Include="Classes\AccessControl\PermissionSet.cs" />
+    <Compile Include="Classes\AccessControl\Role.cs" />
+    <Compile Include="Classes\AccessControl\IAclSubject.cs" />
+    <Compile Include="Classes\AccessControl\ISecurableObject.cs" />
+    <Compile Include="Classes\AccessControl\Password.cs" />
+    <Compile Include="Classes\AccessControl\Permission.cs" />
+    <Compile Include="Classes\AccessControl\PermissionLibrary.cs" />
+    <Compile Include="Classes\AccessControl\Schema\SubjectParentsSchema.cs" />
+    <Compile Include="Classes\AccessControl\Subject.cs" />
+    <Compile Include="Classes\AccessControl\User.cs" />
+    <Compile Include="Classes\CMFEnvironment.cs" />
+    <Compile Include="Classes\CMFEventArgs.cs" />
+    <Compile Include="Classes\CMFIdentifier.cs" />
+    <Compile Include="Classes\CMFUserSession.cs" />
+    <Compile Include="Classes\Entities\Conditions\BooleanCondition.cs" />
+    <Compile Include="Classes\Entities\Conditions\Condition.cs" />
+    <Compile Include="Classes\Entities\Conditions\EntityCondition.cs" />
+    <Compile Include="Classes\Entities\Conditions\EnumCondition.cs" />
+    <Compile Include="Classes\Entities\Conditions\NumericCondition.cs" />
+    <Compile Include="Classes\Entities\IEntity.cs" />
+    <Compile Include="Classes\Entities\IExpressionElement.cs" />
+    <Compile Include="Classes\Entities\IOrderedCollectionPropertyValue.cs" />
+    <Compile Include="Classes\ICMFUserSessonRestoreProvider.cs" />
+    <Compile Include="Classes\INamedCMFObject.cs" />
+    <Compile Include="Classes\NamedCMFObjectKeyedSingleReferenceCollection.cs" />
+    <Compile Include="Classes\CMFName.cs" />
+    <Compile Include="Classes\CMFObjectBase.cs" />
+    <Compile Include="Classes\CMFObjectChildCollection.cs" />
+    <Compile Include="Classes\CMFObjectInitArgs.cs" />
+    <Compile Include="Classes\CMFObjectLibrary.cs" />
+    <Compile Include="Classes\CMFObjectList.cs" />
+    <Compile Include="Classes\CMFObjectReadArgs.cs" />
+    <Compile Include="Classes\CMFObjectReference.cs" />
+    <Compile Include="Classes\Commanding\CMFCollectionPropertySetCommand.cs" />
+    <Compile Include="Classes\Commanding\CMFPropertySetCommand.cs" />
+    <Compile Include="Classes\Entities\EntityInitArgs.cs" />
+    <Compile Include="Classes\Entities\EntityReadArgs.cs" />
+    <Compile Include="Classes\Entities\Enums.cs" />
+    <Compile Include="Classes\Entities\InheritedPropertyValue.cs" />
+    <Compile Include="Classes\Entities\ISimplePropertyValue.cs" />
+    <Compile Include="Classes\Entities\TitledEntity.cs" />
+    <Compile Include="Classes\Entities\UnloadedPropertyValue.cs" />
+    <Compile Include="Classes\ICMFCopyable.cs" />
+    <Compile Include="Classes\ICMFCopyableChild.cs" />
+    <Compile Include="Classes\ICMFObject.cs" />
+    <Compile Include="Classes\ITitledObject.cs" />
+    <Compile Include="Classes\NamedCMFObjectInitArgs.cs" />
+    <Compile Include="Classes\NamedCMFObjectLibrary.cs" />
+    <Compile Include="Classes\CMFOrderedSingleReferenceCollection.cs" />
+    <Compile Include="Classes\CMFSerial.cs" />
+    <Compile Include="Classes\CMFSystem.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Classes\Commanding\CMFOrderedCollectionPropertyItemSetCommand.cs" />
+    <Compile Include="Classes\Commanding\CMFSimplePropertySetCommand.cs" />
+    <Compile Include="Classes\Commanding\Command.cs" />
+    <Compile Include="Classes\Commanding\CommandQueue.cs" />
+    <Compile Include="Classes\Commanding\CMFSimplePropertySetViaNameSpaceCommand.cs" />
+    <Compile Include="Classes\Commanding\SequenceCommand.cs" />
+    <Compile Include="Classes\Commanding\SequenceUndoCommand.cs" />
+    <Compile Include="Classes\Entities\AssociativeCollectionPropertyValue.cs" />
+    <Compile Include="Classes\Entities\CollectionPropertyValue.cs" />
+    <Compile Include="Classes\Entities\Container.cs" />
+    <Compile Include="Classes\Entities\Contact\Contact.cs" />
+    <Compile Include="Classes\Entities\AssociativeChildEntityPropertyValue.cs" />
+    <Compile Include="Classes\Entities\Domain.cs" />
+    <Compile Include="Classes\Entities\EntityLibrary.cs" />
+    <Compile Include="Classes\Entities\EntityReferenceInfo.cs" />
+    <Compile Include="Classes\Entities\EntityReferenceInfoCollection.cs" />
+    <Compile Include="Classes\Entities\EntityType.cs" />
+    <Compile Include="Classes\Entities\IEntityNamespace.cs" />
+    <Compile Include="Classes\Entities\IndeterminatePropertyValue.cs" />
+    <Compile Include="Classes\Entities\Location\Address.cs" />
+    <Compile Include="Classes\Entities\Location\Country.cs" />
+    <Compile Include="Classes\Entities\OrderedChildEntityPropertyValue.cs" />
+    <Compile Include="Classes\Entities\OrderedCollectionPropertyValue.cs" />
+    <Compile Include="Classes\Entities\PropertySetResult.cs" />
+    <Compile Include="Classes\Entities\PropertyValueCollection.cs" />
+    <Compile Include="Classes\Entities\PropertyValue.cs" />
+    <Compile Include="Classes\Entities\SimplePropertyValue.cs" />
+    <Compile Include="Classes\Message.cs" />
+    <Compile Include="Classes\Schema\CMFType.cs" />
+    <Compile Include="Classes\MessageCollection.cs" />
+    <Compile Include="Classes\NamedCMFObject.cs" />
+    <Compile Include="Classes\RegistryCMFUserSessionRestoreProvider.cs" />
+    <Compile Include="Classes\Result.cs" />
+    <Compile Include="Classes\Schema\EntityPropertyValueFilterCondition.cs" />
+    <Compile Include="Classes\Schema\EntityFilterExpression.cs" />
+    <Compile Include="Classes\Schema\IEntityFilterExpression.cs" />
+    <Compile Include="Classes\Schema\PropertySettings\CollectionPropertySettings.cs" />
+    <Compile Include="Classes\Schema\PropertySettings\CollectionPropertyValuePolicy.cs" />
+    <Compile Include="Classes\Schema\PropertyTypes\AssociativeCollectionPropertyType.cs" />
+    <Compile Include="Classes\Schema\PropertyTypes\CollectionPropertyType.cs" />
+    <Compile Include="Classes\Schema\PropertyTypes\AssociativeChildEntityPropertyType.cs" />
+    <Compile Include="Classes\Schema\RSCMFV1\PropertyTypes.cs" />
+    <Compile Include="Classes\Schema\RSCMFV1\ValueTypes.cs" />
+    <Compile Include="Classes\Schema\ValueSettings\BooleanValuePolicy.cs" />
+    <Compile Include="Classes\Schema\ValueSettings\BooleanValueSettings.cs" />
+    <Compile Include="Classes\Schema\ValueSettings\EntityValuePolicy.cs" />
+    <Compile Include="Classes\Schema\ValueSettings\EntityValueSettings.cs" />
+    <Compile Include="Classes\Schema\ValueSettings\EnumValuePolicy.cs" />
+    <Compile Include="Classes\Schema\ValueSettings\EnumValueSettings.cs" />
+    <Compile Include="Classes\Schema\ValueSettings\NumericRangeValuePolicy.cs" />
+    <Compile Include="Classes\Schema\ValueSettings\NumericRangeValueSettings.cs" />
+    <Compile Include="Classes\Schema\ValueSettings\NumericValuePolicy.cs" />
+    <Compile Include="Classes\Schema\ValueSettings\NumericValueSettings.cs" />
+    <Compile Include="Classes\Schema\ValueSettings\StringValuePolicy.cs" />
+    <Compile Include="Classes\Schema\ValueSettings\StringValueSettings.cs" />
+    <Compile Include="Classes\Schema\ValueSettings\ValuePolicy.cs" />
+    <Compile Include="Classes\Schema\ValueSettings\ValueSettings.cs" />
+    <Compile Include="Classes\Schema\ValueTypes\BooleanValueType.cs" />
+    <Compile Include="Classes\Schema\Class.cs" />
+    <Compile Include="Classes\Schema\ClassLibrary.cs" />
+    <Compile Include="Classes\Schema\CMFTypeCollection.cs" />
+    <Compile Include="Classes\Schema\DataTypes\INamedValue.cs" />
+    <Compile Include="Classes\Schema\DataTypes\NamedValue.cs" />
+    <Compile Include="Classes\Schema\DataTypes\NumericRange.cs" />
+    <Compile Include="Classes\Schema\ValueTypes\EntityBackpointerValueType.cs" />
+    <Compile Include="Classes\Schema\ValueTypes\EntityChildValueType.cs" />
+    <Compile Include="Classes\Schema\ValueTypes\EntityDependentLinkValueType.cs" />
+    <Compile Include="Classes\Schema\ValueTypes\EntityLinkValueType.cs" />
+    <Compile Include="Classes\Schema\ValueTypes\EnumValueType.cs" />
+    <Compile Include="Classes\Schema\ValueTypes\EntityValueType.cs" />
+    <Compile Include="Classes\Schema\Enums.cs" />
+    <Compile Include="Classes\Schema\ValueTypes\FloatValueType.cs" />
+    <Compile Include="Classes\Schema\ValueTypes\IntegerValueType.cs" />
+    <Compile Include="Classes\Schema\PropertySettings\IValueOptionsList.cs" />
+    <Compile Include="Classes\Schema\ValueTypes\NumericRangeValueType.cs" />
+    <Compile Include="Classes\Schema\PropertyTypes\OrderedChildEntityPropertyType.cs" />
+    <Compile Include="Classes\Schema\PropertyTypes\OrderedCollectionPropertyType.cs" />
+    <Compile Include="Classes\Enums.cs" />
+    <Compile Include="Classes\Entities\Entity.cs" />
+    <Compile Include="Classes\CMFObject.cs" />
+    <Compile Include="Classes\Schema\Property.cs" />
+    <Compile Include="Classes\Schema\PropertyLibrary.cs" />
+    <Compile Include="Classes\Schema\PropertySettings\PropertySettings.cs" />
+    <Compile Include="Classes\Schema\PropertySettings\PropertySettingsNamedValue.cs" />
+    <Compile Include="Classes\Schema\PropertyTypes\PropertyType.cs" />
+    <Compile Include="Classes\Schema\PropertyTypes\PropertyTypeCollection.cs" />
+    <Compile Include="Classes\Schema\PropertySettings\PropertyValuePolicy.cs" />
+    <Compile Include="Classes\Schema\ValueTypes\ValueType.cs" />
+    <Compile Include="Classes\Schema\ValueTypes\PropertyValueTypeCollection.cs" />
+    <Compile Include="Classes\Schema\Schema.cs" />
+    <Compile Include="Classes\Schema\SchemaLibrary.cs" />
+    <Compile Include="Classes\Schema\PropertySettings\SimplePropertySettings.cs" />
+    <Compile Include="Classes\Schema\PropertyTypes\SimplePropertyType.cs" />
+    <Compile Include="Classes\Schema\PropertySettings\SimplePropertyValuePolicy.cs" />
+    <Compile Include="Classes\Schema\ValueTypes\StringValueType.cs" />
+    <Compile Include="Classes\Schema\ValueTypes\ValueValueType.cs" />
+    <Compile Include="Classes\Storage\CsvPropertyMap.cs" />
+    <Compile Include="Classes\Storage\Data\FieldValue.cs" />
+    <Compile Include="Classes\Storage\Data\FieldValueCollection.cs" />
+    <Compile Include="Classes\Storage\Data\FieldValueCriteria.cs" />
+    <Compile Include="Classes\Storage\Data\Row.cs" />
+    <Compile Include="Classes\Storage\Data\RowCreateArgs.cs" />
+    <Compile Include="Classes\Storage\Data\RowDeleteArgs.cs" />
+    <Compile Include="Classes\Storage\Data\RowOperationArgs.cs" />
+    <Compile Include="Classes\Storage\Data\ReadArgs.cs" />
+    <Compile Include="Classes\Storage\Data\RowUpdateArgs.cs" />
+    <Compile Include="Classes\Storage\Exporters\CsvExporter.cs" />
+    <Compile Include="Classes\Storage\Importers\CSVImporter.cs" />
+    <Compile Include="Classes\Storage\IStorageInitializer.cs" />
+    <Compile Include="Classes\Storage\RSCMFConditionsSchemaV1.cs" />
+    <Compile Include="Classes\Storage\RSCMFContactSchemaV1.cs" />
+    <Compile Include="Classes\Storage\RSCMFLocationSchemaV1.cs" />
+    <Compile Include="Classes\Storage\RSCMFSchemaV1.cs" />
+    <Compile Include="Classes\Storage\SchemaStorageInfo.cs" />
+    <Compile Include="Classes\Storage\SQLite.cs" />
+    <Compile Include="Classes\Storage\SQLStorageDevice.cs" />
+    <Compile Include="Classes\Storage\StorageDevice.cs" />
+    <Compile Include="Classes\Storage\StorageFieldInfo.cs" />
+    <Compile Include="Classes\Storage\StorageFieldInfoCollection.cs" />
+    <Compile Include="Classes\Storage\StorageIndexInfo.cs" />
+    <Compile Include="Classes\Storage\PropertyStorageInfo.cs" />
+    <Compile Include="Classes\Storage\StorageInfoCollection.cs" />
+    <Compile Include="Classes\Storage\StorageInitializer.cs" />
+    <Compile Include="Classes\Storage\StorageSchemaInfo.cs" />
+    <Compile Include="Classes\Storage\StorageSchemaInfoCollection.cs" />
+    <Compile Include="Classes\Storage\StorageTableData.cs" />
+    <Compile Include="Classes\Storage\StorageTableInfo.cs" />
+    <Compile Include="Classes\Storage\StorageTableInfoCollection.cs" />
+    <Compile Include="Classes\Storage\StorageTableRelationship.cs" />
+    <Compile Include="Classes\Storage\StorageTableRelationshipCollection.cs" />
+    <Compile Include="Classes\Storage\StorageTransactionInfo.cs" />
+    <Compile Include="Classes\Text\CMFObjectFormatter.cs" />
+    <Compile Include="Classes\Text\ExpandedDisplayObjectFormatter.cs" />
+    <Compile Include="Classes\Text\SummaryDisplayObjectFormatter.cs" />
+    <Compile Include="Classes\UI\CollectionPropertyValueEditorEntityBinding.cs" />
+    <Compile Include="Classes\UI\EntityOptionWrapper.cs" />
+    <Compile Include="Classes\Entities\EntitySelection.cs" />
+    <Compile Include="Classes\UI\ICMFObjectEditor.cs" />
+    <Compile Include="Classes\UI\ICMFObjectEditorController.cs" />
+    <Compile Include="Classes\UI\ICMFViewer.cs" />
+    <Compile Include="Classes\UI\IEntityEditor.cs" />
+    <Compile Include="Classes\UI\IPropertyValueEditor.cs" />
+    <Compile Include="Classes\UI\IValueEditorErrorDisplay.cs" />
+    <Compile Include="Classes\UI\LinkedSimplePropertyValueEditorEntityBinding.cs" />
+    <Compile Include="Classes\UI\PropertyValueEditorEntityBinding.cs" />
+    <Compile Include="Classes\UI\SimplePropertyValueEditorEntityBinding.cs" />
+    <Compile Include="Classes\CMFObjectSecurableBase.cs" />
+    <Compile Include="Properties\AssemblyInfo.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="System.Data.SQLite.dll">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Documentation\Entities-and-Validation.cd" />
+    <None Include="Documentation\Schema.cd" />
+    <None Include="packages.config" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\Resolv.Extensions.System\Resolv.Extensions.System.csproj">
+      <Project>{E4A807C4-9B50-4B83-B310-ECA5EDF99272}</Project>
+      <Name>Resolv.Extensions.System</Name>
+    </ProjectReference>
+  </ItemGroup>
+  <ItemGroup>
+    <Folder Include="Classes\Expressions\" />
+  </ItemGroup>
+  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+  <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
+       Other similar extension points exist, see Microsoft.Common.targets.
+  <Target Name="BeforeBuild">
+  </Target>
+  <Target Name="AfterBuild">
+  </Target>
+  -->
+</Project>

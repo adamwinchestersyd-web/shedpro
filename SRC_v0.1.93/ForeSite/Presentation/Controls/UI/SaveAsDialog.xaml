@@ -1,0 +1,31 @@
+﻿<Window x:Class="ForeSite.Presentation.Controls.UI.SaveAsDialog"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        WindowStartupLocation="CenterOwner"
+        Title="Save As..." MaxWidth="400" MinWidth="300"
+        SizeToContent="WidthAndHeight">
+
+    <StackPanel Background="{StaticResource Gradient_DocumentBackground}">
+
+        <Border Margin="5" BorderThickness="1" BorderBrush="DarkGray">
+            <TextBlock Margin="5" Text="{Binding Path=Prompt}" TextWrapping="Wrap" FontWeight="DemiBold"/>
+        </Border>
+
+        <Label>Name:</Label>
+        <TextBox x:Name="txtNewName" Margin="5 0 5 5" BorderBrush="Black" BorderThickness="1" Text="{Binding Path=NewName}"/>
+
+        <Label>Description:</Label>
+        <TextBox x:Name="txtDescription" Height="50" TextWrapping="Wrap" AcceptsReturn="True" Margin="5 0" BorderBrush="Black" BorderThickness="1" Text="{Binding Path=Description}"/>
+
+        <Grid Margin="5" HorizontalAlignment="Stretch">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="Auto" />
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="Auto" />
+            </Grid.ColumnDefinitions>
+            <Button Grid.Column ="0" Padding ="15 0" HorizontalAlignment="Left" Content="Cancel" Click="cancelButtonClicked"/>
+            <Button Grid.Column ="2" Padding ="25 0" HorizontalAlignment="Right" Content="OK" Click="okButtonClicked"/>
+        </Grid>
+
+    </StackPanel>
+</Window>

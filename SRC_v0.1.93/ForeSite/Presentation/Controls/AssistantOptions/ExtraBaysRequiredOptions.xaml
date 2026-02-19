@@ -1,0 +1,20 @@
+﻿<UserControl x:Class="ForeSite.Presentation.Controls.AssistantOptions.ExtraBaysRequiredOptions"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:fpca="clr-namespace:ForeSite.Presentation.Controls.AssistantOptions"
+             DataContext="{Binding RelativeSource={RelativeSource Self}}">
+
+
+
+        <StackPanel>
+            <TextBlock Text="Extra Bay(s) required" TextWrapping="Wrap" FontWeight="ExtraBold" Padding="5 2 5 0"/>
+
+            <TextBlock Padding="5 5 0 0" FontWeight="Normal" TextWrapping="Wrap">All of the unlocked bays are already as large as the current wind code allows.</TextBlock>
+            <TextBlock Padding="5 5 0 0" FontWeight="Normal" TextWrapping="Wrap">In order to enlarge the shed you will need to insert extra bay(s).</TextBlock>
+            <TextBlock Padding="5 5 0 0" FontWeight="Normal" TextWrapping="Wrap">Extra bays required:</TextBlock>
+            <TextBlock Padding="5 5 0 0" FontWeight="Normal" TextWrapping="Wrap">Select where you would like to insert the bay by clicking on the plan.</TextBlock>
+
+
+    </StackPanel>
+    
+</UserControl>

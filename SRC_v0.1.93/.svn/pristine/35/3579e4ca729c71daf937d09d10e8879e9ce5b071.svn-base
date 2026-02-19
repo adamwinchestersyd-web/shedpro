@@ -1,0 +1,65 @@
+﻿<wizards:WizardPage
+    x:Class="ForeSite.Presentation.Wizards.Common.ContactOptionSelectPage"
+    
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:sys="clr-namespace:System;assembly=mscorlib"
+    xmlns:wizards="clr-namespace:ForeSite.Presentation.Wizards"
+    xmlns:wizardsCommon="clr-namespace:ForeSite.Presentation.Wizards.Common"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:fsp="clr-namespace:ForeSite.Presentation" 
+    xmlns:Common="clr-namespace:ForeSite.Presentation.Wizards.Common"
+    xmlns:rscmf="clr-namespace:Resolv.CMF.UI.WPF;assembly=ResolvCMF.UI.WPF"
+    xmlns:rsvc="clr-namespace:Resolv.WPF.DataBinding.Conversion;assembly=Resolv.WPF" 
+    mc:Ignorable="d"
+    d:DesignHeight="500" d:DesignWidth="700"
+
+    Title="Create or Select Contact"
+    >
+    <Page.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <!-- Use this if it's possible to fix designer support. Much more memory efficient! -->
+                <!-- <Presentation:SharedResourceDictionary Source="pack://application:,,,/ForeSite;component/Resources/Styles/Form.xaml" /> -->
+
+                <ResourceDictionary Source="/Resources/Styles/Form.xaml"/>
+            </ResourceDictionary.MergedDictionaries>
+
+            <Style TargetType="{x:Type ToggleButton}" BasedOn="{StaticResource {x:Type ToggleButton}}">
+                <Setter Property="Margin" Value="5,5,0,0" />
+                <Setter Property="Padding" Value="50,8" />
+            </Style>
+
+            <rscmf:ContactOptionToBooleanConverter x:Key="converterSelectionToRadioChecked" />
+            <rsvc:BooleanToVisibilityConverter x:Key="booleanToVisibilityConverter" />
+        </ResourceDictionary>
+    </Page.Resources>
+
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="Auto" />
+            <ColumnDefinition Width="*" />
+        </Grid.ColumnDefinitions>
+
+        <StackPanel ButtonBase.Click="RadioButton_Click">
+            <RadioButton x:Name="rdoLink" Style="{StaticResource {x:Type ToggleButton}}"
+                Content="{Binding Path=LinkLabel, FallbackValue='Reuse Previous Contact &gt;&gt;'}"
+                IsChecked="{Binding Path=Option, Converter={StaticResource converterSelectionToRadioChecked}, ConverterParameter='Linked', Mode=TwoWay}"
+                Visibility="{Binding Path=LinkEnabled, Converter={StaticResource booleanToVisibilityConverter}}"
+            />
+
+            <RadioButton x:Name="rdoCreate" Style="{StaticResource {x:Type ToggleButton}}" 
+                Content="{Binding Path=CreateLabel, FallbackValue='Create New Contact &gt;&gt;'}"
+                IsChecked="{Binding Path=Option, Converter={StaticResource converterSelectionToRadioChecked}, ConverterParameter='New', Mode=TwoWay}"
+                Visibility="{Binding Path=CreateEnabled, Converter={StaticResource booleanToVisibilityConverter}}"
+            />
+            <RadioButton x:Name="rdoSelect" Style="{StaticResource {x:Type ToggleButton}}"
+                Content="{Binding Path=SelectLabel, FallbackValue='Select Existing Contact &gt;&gt;'}"
+                IsChecked="{Binding Path=Option, Converter={StaticResource converterSelectionToRadioChecked}, ConverterParameter='Existing', Mode=TwoWay}"
+                Visibility="{Binding Path=SelectEnabled, Converter={StaticResource booleanToVisibilityConverter}}"
+            />
+        </StackPanel>
+
+    </Grid>
+</wizards:WizardPage>

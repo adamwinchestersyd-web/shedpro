@@ -1,0 +1,133 @@
+﻿<assistantoptions:ToolOptions x:Class="ForeSite.Presentation.Controls.AssistantOptions.FloorSectionOptions"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:rscmf="clr-namespace:Resolv.CMF.UI.WPF;assembly=ResolvCMF.UI.WPF"
+             xmlns:assistantoptions="clr-namespace:ForeSite.Presentation.Controls.AssistantOptions"
+             xmlns:converters="clr-namespace:Resolv.WPF.DataBinding.Conversion;assembly=Resolv.WPF" 
+             xmlns:validators="clr-namespace:Resolv.WPF.DataBinding.Validation;assembly=Resolv.WPF" 
+             xmlns:behaviors="clr-namespace:Resolv.WPF.Styles.Behaviors;assembly=Resolv.WPF" 
+             mc:Ignorable="d" 
+             d:DesignHeight="480" d:DesignWidth="282"
+             >
+
+    <UserControl.Resources>
+        <!-- TODO: Move this to a XAML library -->
+        <ControlTemplate x:Key="ValidationTemplate">
+            <DockPanel LastChildFill="true">
+                <Border Background="Red" DockPanel.Dock="right" Margin="-25,5,0,0" Width="16" Height="16" CornerRadius="8" VerticalAlignment="Top"
+                    ToolTip="{Binding ElementName=customAdorner, Path=AdornedElement.(Validation.Errors)[0].ErrorContent}">
+                    <TextBlock Text="!" VerticalAlignment="center" HorizontalAlignment="center" FontWeight="Bold" Foreground="white">
+                    </TextBlock>
+                </Border>
+                <AdornedElementPlaceholder Name="customAdorner" VerticalAlignment="Center" >
+                    <Border BorderBrush="red" BorderThickness="2" />
+                </AdornedElementPlaceholder>
+            </DockPanel>
+        </ControlTemplate>
+
+        <!-- TODO: Move this to a XAML library -->
+        <Style x:Key="ValidationErrorStyleTextBox" TargetType="TextBox">
+            <Setter Property="Foreground" Value="#333333" />
+            <Setter Property="MaxLength" Value="40" />
+            <Setter Property="MinWidth" Value="90" />
+            <Style.Triggers>
+                <Trigger Property="Validation.HasError" Value="true">
+                    <Setter Property="ToolTip"
+                            Value="{Binding RelativeSource={RelativeSource Self},
+                                    Path=(Validation.Errors)[0].ErrorContent}"/>
+                </Trigger>
+            </Style.Triggers>
+        </Style>
+        <Style x:Key="ValidationErrorStyleListBox" TargetType="ListBox">
+            <Setter Property="Foreground" Value="#333333" />
+            <Setter Property="MinWidth" Value="90" />
+            <Style.Triggers>
+                <Trigger Property="Validation.HasError" Value="true">
+                    <Setter Property="ToolTip"
+                            Value="{Binding RelativeSource={RelativeSource Self},
+                                    Path=(Validation.Errors)[0].ErrorContent}"/>
+                </Trigger>
+            </Style.Triggers>
+        </Style>
+
+    </UserControl.Resources>
+
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" MinHeight="50" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+
+
+        <!-- Row 0+1: Opening Definitions -->
+        <Label Grid.Row="0" x:Name="lblDefinition" FontWeight="Bold" Padding="0 10 0 0" Content="Floor Type"></Label>
+        <ListBox Name="lstDefinitions" Background="#A09999" HorizontalContentAlignment="Stretch" BorderThickness="1" MinHeight="50" 
+                    ListBox.ItemsSource="{Binding FloorDefinitionsAvailable}"
+                    SelectedItem="{Binding FloorDefinition, Mode=TwoWay, ValidatesOnExceptions=True,ValidatesOnDataErrors=True, NotifyOnValidationError=True}"
+                    Validation.ErrorTemplate="{StaticResource ValidationTemplate}" 
+                    Style="{StaticResource ValidationErrorStyleListBox}"
+                    Grid.Row="1"
+                    >
+            <ListBox.ItemTemplate>
+                <DataTemplate>
+                    <Border x:Name="itemBorder" Background="White" BorderBrush="#666666" BorderThickness="0,0,0,1">
+                        <StackPanel Orientation="Vertical">
+                            <TextBlock Text="{Binding PartNumber}" Grid.Column="0" Margin="5,0,5,0" FontWeight="DemiBold" />
+                            <TextBlock Text="{Binding PartTitle}" Grid.Column="1" Margin="5,0,5,5" FontWeight="Normal" />
+                        </StackPanel>
+                    </Border>
+                    <DataTemplate.Triggers>
+                        <DataTrigger Binding="{Binding RelativeSource=
+                        {RelativeSource 
+                            Mode=FindAncestor, 
+                            AncestorType={x:Type ListBoxItem}
+                        },
+                        Path=IsSelected}" 
+                        Value="True">
+                            <Setter TargetName="itemBorder" Property="Background" Value="#55AAFF"/>
+                        </DataTrigger>
+                    </DataTemplate.Triggers>
+                </DataTemplate>
+            </ListBox.ItemTemplate>
+        </ListBox>
+
+        <!-- Row 2+3+4: Step Down -->
+        <Label Grid.Row="2" x:Name="lblStepDown" FontWeight="Bold" Padding="0 10 0 0" Content="Step Down"></Label>
+        <TextBlock Grid.Row="4" TextWrapping="Wrap" FontWeight="Normal">The floor in open (non-enclosed) parts of the building should step down from the enclosed area floor. This creates a lip to keep rainwater out of the main building.</TextBlock>
+        <ComboBox 
+                x:Name="cboStepDown" 
+                Grid.Row="3"
+                BorderBrush="#333" BorderThickness="1" FontWeight="Normal" 
+                ItemsSource="{Binding StepDownOptionsAvailable}" 
+                SelectedValuePath="Value" 
+                SelectedValue="{
+                            Binding StepDown, 
+                            Mode=TwoWay, 
+                            ValidatesOnExceptions=True, 
+                            UpdateSourceTrigger=PropertyChanged, 
+                            ValidatesOnDataErrors=True, NotifyOnValidationError=True
+                         }"
+                >
+        </ComboBox>
+
+
+        <!-- Row 8: Action Buttons -->
+        <Button Grid.Row="8" Padding="0 8 0 8 " Grid.Column="0" Margin="0 15 0 0" MinWidth="70" x:Name="btApply" Click="OnApplyClick" IsEnabled="{Binding Path=CanApplySettings}">&lt;&lt; Apply to Selected Areas</Button>
+        
+
+
+
+
+    </Grid>
+</assistantoptions:ToolOptions>
+

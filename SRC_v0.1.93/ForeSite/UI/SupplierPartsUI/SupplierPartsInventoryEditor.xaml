@@ -1,0 +1,137 @@
+﻿<UserControl x:Class="ForeSite.UI.SupplierPartsUI.SupplierPartsInventoryEditor"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:rscmf="clr-namespace:Resolv.CMF.UI.WPF;assembly=ResolvCMF.UI.WPF"
+             xmlns:rscmfWpfEditors="clr-namespace:Resolv.CMF.UI.WPF.EntityEditors;assembly=ResolvCMF.UI.WPF"
+             xmlns:Diagnostic="clr-namespace:Resolv.CMF.UI.WPF.Diagnostic;assembly=ResolvCMF.UI.WPF"
+             DataContext="{Binding RelativeSource={RelativeSource Self}}"
+             
+             mc:Ignorable="d" 
+             d:DesignHeight="500" d:DesignWidth="800">
+    <Grid Background="{StaticResource Gradient_DocumentBackground}">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"></RowDefinition>
+            <RowDefinition Height="*"></RowDefinition>
+        </Grid.RowDefinitions>
+
+        <rscmf:ValueEditorController x:Name="controller"/>
+
+        <Border Grid.Row="0" Background="White" BorderThickness="0 0 0 1" BorderBrush="#999999">
+            <TextBlock VerticalAlignment="Bottom" FontFamily="AvantGarde Bk BT,Arial" FontSize="24pt" Foreground="Gray" Margin="10,10,10,2">supplier parts and pricing</TextBlock>
+        </Border>
+
+        <!-- <rscmfWpfEditors:EntityDirectoryControl Grid.Row="1" x:Name="CSectionDirectory" FilterClassName="ForeSite.Inventory.CSectionSteel" EntityEditorControlType="{x:Type rscmfWpfEditors:EntityEditorControl}"  /> -->
+
+        <Grid Grid.Row="1" Margin="10">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="30*" />
+                <ColumnDefinition Width="5" />
+                <ColumnDefinition Width="70*" />
+            </Grid.ColumnDefinitions>
+            
+            <Grid.RowDefinitions>
+                <RowDefinition Height="*" />
+                <RowDefinition Height="Auto" />
+            </Grid.RowDefinitions>
+
+            <Diagnostic:SystemTreeView x:Name="tvwDomain" SelectedItemChanged="tvwDomain_SelectedItemChanged">
+                <Diagnostic:SystemTreeView.ModelProvider>
+                    <Diagnostic:DefaultSystemTreeViewModelProvider ShowDomainClasses="False" ShowDomainSchemata="False" ShowDomainProperties="False" ShowDomainUsers="False" ShowDomainRoles="False" />
+                </Diagnostic:SystemTreeView.ModelProvider>
+            </Diagnostic:SystemTreeView>
+            
+            <GridSplitter ResizeDirection="Columns" ResizeBehavior="PreviousAndNext" Grid.Column="1" Grid.Row="0" Width="5" />
+
+            <TabControl Grid.Row="0"  Grid.Column="2">
+                <TabItem Header="Master Catalogues">
+                    <Grid Margin="5">
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="*" />
+                            <RowDefinition Height="Auto" />
+                        </Grid.RowDefinitions>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="Auto" />
+                        </Grid.ColumnDefinitions>
+
+                        <rscmf:EntitySelectorBasic x:Name="lstDomainCatalogs" Grid.Row="0"  Grid.Column="0" Grid.ColumnSpan="1" Grid.RowSpan="2" FilterClassName="ForeSite.Inventory.DomainPartsCatalog" FilterIncludeSubDomainLevels="0" FilterIncludeParentDomainLevels="0"  SelectedEntityChanged="lstDomainCatalogs_SelectedEntityChanged" />
+
+                        <StackPanel Orientation="Vertical" HorizontalAlignment="Stretch" Grid.Column="1" Grid.Row="0" Margin="5 0 0 5">
+                            <Button x:Name="btDomainCatalogEdit" Padding="10 3" Margin="0 0 0 5" Click="btDomainCatalogEdit_Click" MinWidth="80">Edit</Button>
+                            <Button x:Name="btDomainCatalogDuplicate" Padding="10 3" Margin="0 0 0 5" MinWidth="80" Click="btDomainCatalogDuplicate_Click">Duplicate</Button>
+                            <Button x:Name="btDomainCatalogDelete" Padding="10 3" Margin="0 0 0 30" MinWidth="80" Click="btDomainCatalogDelete_Click">Delete</Button>
+                            <Button x:Name="btDomainCatalogPermissions" Padding="10 3" Margin="0 0 0 5" MinWidth="80" Click="btDomainCatalogPermissions_Click">Permissions</Button>
+                        </StackPanel>
+                        <StackPanel Orientation="Vertical" HorizontalAlignment="Stretch" VerticalAlignment="Bottom" Grid.Column="1" Grid.Row="1" Margin="5 5 0 0">
+                            <Button x:Name="btDomainCatalogAdd" Padding="10 3" Margin="0 0 0 0" Click="btDomainCatalogAdd_Click">New Master Catalogue ...</Button>
+                        </StackPanel>
+                    </Grid>
+                </TabItem>
+                <TabItem Header="Supplier Catalogues">
+                    <Grid Margin="5">
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="*" />
+                            <RowDefinition Height="Auto" />
+                        </Grid.RowDefinitions>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="Auto" />
+                        </Grid.ColumnDefinitions>
+
+                        <rscmf:EntitySelectorBasic x:Name="lstSupplierCatalogs" Grid.Row="0"  Grid.Column="0" Grid.ColumnSpan="1" Grid.RowSpan="2" FilterClassName="ForeSite.Inventory.SupplierPartsCatalog" FilterIncludeSubDomainLevels="0" FilterIncludeParentDomainLevels="0" SelectedEntityChanged="lstSupplierCatalogs_SelectedEntityChanged" />
+
+                        <StackPanel Orientation="Vertical" HorizontalAlignment="Stretch" Grid.Column="1" Grid.Row="0" Margin="5 0 0 5">
+                            <Button x:Name="btSupplierCatalogEdit" Padding="10 3" Margin="0 0 0 5" Click="btSupplierCatalogEdit_Click" MinWidth="80">Edit</Button>
+                            <Button x:Name="btSupplierCatalogDuplicate" Padding="10 3" Margin="0 0 0 5" MinWidth="80" Click="btSupplierCatalogDuplicate_Click">Duplicate</Button>
+                            <Button x:Name="btSupplierCatalogDelete" Padding="10 3" Margin="0 0 0 30" MinWidth="80" Click="btSupplierCatalogDelete_Click">Delete</Button>
+                            <Button x:Name="btSupplierCatalogPermissions" Padding="10 3" Margin="0 0 0 5" MinWidth="80" Click="btSupplierCatalogPermissions_Click">Permissions</Button>
+                        </StackPanel>
+                        <StackPanel Orientation="Vertical" HorizontalAlignment="Stretch" VerticalAlignment="Bottom" Grid.Column="1" Grid.Row="1" Margin="5 5 0 0">
+                            <Button x:Name="btSupplierCatalogPricingUpdate" Padding="10 3" Margin="0 0 0 40" Click="btSupplierCatalogPricingUpdate_Click">Update Catalog Pricing ...</Button>
+                            
+                            <Button x:Name="btSupplierCatalogAdd" Padding="10 3" Margin="0 0 0 0" Click="btSupplierCatalogAdd_Click">New Supplier Catalogue ...</Button>
+                        </StackPanel>
+                    </Grid>
+                </TabItem>
+                <TabItem Header="Suppliers">
+                    <Grid Margin="5">
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="*" />
+                            <RowDefinition Height="Auto" />
+                        </Grid.RowDefinitions>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="Auto" />
+                        </Grid.ColumnDefinitions>
+
+                        <rscmf:EntitySelectorBasic x:Name="lstSuppliers" Grid.Row="0"  Grid.Column="0" Grid.ColumnSpan="1" Grid.RowSpan="2" FilterClassName="ForeSite.Supplier" FilterIncludeSubDomainLevels="0" FilterIncludeParentDomainLevels="0" SelectedEntityChanged="lstSuppliers_SelectedEntityChanged" />
+
+                        <StackPanel Orientation="Vertical" HorizontalAlignment="Stretch" Grid.Column="1" Grid.Row="0" Margin="5 0 0 5">
+                            <Button x:Name="btSupplierEdit" Padding="10 3" Margin="0 0 0 5" Click="btSupplierEdit_Click" MinWidth="80">Edit</Button>
+                            <Button x:Name="btSupplierDuplicate" Padding="10 3" Margin="0 0 0 5" MinWidth="80" Click="btSupplierDuplicate_Click">Duplicate</Button>
+                            <Button x:Name="btSupplierDelete" Padding="10 3" Margin="0 0 0 30" MinWidth="80" Click="btSupplierDelete_Click">Delete</Button>
+                            <Button x:Name="btSupplierPermissions" Padding="10 3" Margin="0 0 0 5" MinWidth="80" Click="btSupplierPermissions_Click">Permissions</Button>
+                        </StackPanel>
+                        <StackPanel Orientation="Vertical" HorizontalAlignment="Stretch" VerticalAlignment="Bottom" Grid.Column="1" Grid.Row="1" Margin="5 5 0 0">
+                            <Button x:Name="btSupplierAdd" Padding="10 3" Margin="0 0 0 0" Click="btSupplierAdd_Click">New Supplier ...</Button>
+                        </StackPanel>
+                    </Grid>
+                </TabItem>
+
+                
+            </TabControl>
+
+            
+           
+            
+
+            
+            
+            
+        </Grid>
+        
+        
+    </Grid>
+</UserControl>

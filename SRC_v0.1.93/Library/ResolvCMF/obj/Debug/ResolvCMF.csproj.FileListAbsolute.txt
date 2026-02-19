@@ -1,0 +1,12 @@
+C:\Working\YLSM-FS\SRC_v0.1.93\Library\ResolvCMF\bin\Debug\System.Data.SQLite.dll
+C:\Working\YLSM-FS\SRC_v0.1.93\Library\ResolvCMF\bin\Debug\Resolv.CMF.dll
+C:\Working\YLSM-FS\SRC_v0.1.93\Library\ResolvCMF\bin\Debug\Resolv.CMF.pdb
+C:\Working\YLSM-FS\SRC_v0.1.93\Library\ResolvCMF\bin\Debug\CsvHelper.dll
+C:\Working\YLSM-FS\SRC_v0.1.93\Library\ResolvCMF\bin\Debug\Resolv.Extensions.System.dll
+C:\Working\YLSM-FS\SRC_v0.1.93\Library\ResolvCMF\bin\Debug\Resolv.Extensions.System.pdb
+C:\Working\YLSM-FS\SRC_v0.1.93\Library\ResolvCMF\bin\Debug\CsvHelper.xml
+C:\Working\YLSM-FS\SRC_v0.1.93\Library\ResolvCMF\obj\Debug\ResolvCMF.csprojAssemblyReference.cache
+C:\Working\YLSM-FS\SRC_v0.1.93\Library\ResolvCMF\obj\Debug\ResolvCMF.csproj.CoreCompileInputs.cache
+C:\Working\YLSM-FS\SRC_v0.1.93\Library\ResolvCMF\obj\Debug\ResolvCMF.csproj.CopyComplete
+C:\Working\YLSM-FS\SRC_v0.1.93\Library\ResolvCMF\obj\Debug\Resolv.CMF.dll
+C:\Working\YLSM-FS\SRC_v0.1.93\Library\ResolvCMF\obj\Debug\Resolv.CMF.pdb

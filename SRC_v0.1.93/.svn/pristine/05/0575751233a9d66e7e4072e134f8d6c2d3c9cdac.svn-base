@@ -1,0 +1,51 @@
+﻿<wizards:WizardPage
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:sys="clr-namespace:System;assembly=mscorlib" 
+    xmlns:local="clr-namespace:ForeSite.Presentation.Wizards.Common"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:fee="clr-namespace:ForeSite.Presentation.Controls.EntityEditors"
+    xmlns:rscmf="clr-namespace:Resolv.CMF.UI.WPF;assembly=ResolvCMF.UI.WPF"
+    xmlns:wizards="clr-namespace:ForeSite.Presentation.Wizards"
+    xmlns:ui="clr-namespace:ForeSite.Presentation.Controls.UI"
+    x:Class="ForeSite.Presentation.Wizards.SupplierPricingImportWizard.SummaryPage"
+
+    mc:Ignorable="d"
+    d:DesignHeight="550" d:DesignWidth="700"
+    Title="Select Existing Contact"
+    >
+
+    <Page.Resources>
+        <Style TargetType="ui:MessagesList">
+            <Setter Property="BorderThickness" Value="1" />
+            <Setter Property="BorderBrush" Value="#666" />
+        </Style>
+    </Page.Resources>
+    
+    
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+        
+        <TextBlock Grid.Row="0" Padding="0,5" Text="The pricing update is complete. The following actions were performed" Margin="0 0 0 10"/>
+
+        <TabControl Grid.Row="1">
+            <TabControl.Items>
+                <TabItem Header="{Binding Path=OperationUpdatedResultsLabel, FallbackValue='Items Updated'}">
+                    <Grid Margin="5">
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="*" />
+                        </Grid.RowDefinitions>
+
+                        <TextBlock Grid.Row="0" Padding="0,5" TextWrapping="Wrap" Text="The following items in the supplier catalogue were updated" Margin="0 0 0 5"/>
+                        <ui:MessagesList Messages="{Binding Path=OperationUpdatedResults, Mode=OneWay}" Grid.Row="1"></ui:MessagesList>
+                    </Grid>
+                </TabItem>
+            </TabControl.Items>
+        </TabControl>
+    </Grid>
+</wizards:WizardPage>

@@ -1,0 +1,11 @@
+﻿<Window x:Class="Resolv.CMF.UI.WPF.EnvironmentWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="" 
+        
+        Background="{DynamicResource {x:Static SystemColors.ControlBrushKey}}"
+        DataContext="{Binding RelativeSource={RelativeSource Mode=Self}}"
+        
+        Height="500" Width="800">
+    <ContentPresenter x:Name="content" Margin="{Binding Path=Margin}"></ContentPresenter>
+</Window>

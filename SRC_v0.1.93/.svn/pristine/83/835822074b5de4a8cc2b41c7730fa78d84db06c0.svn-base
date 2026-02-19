@@ -1,0 +1,173 @@
+﻿<UserControl x:Class="ForeSite.Presentation.Controls.AssistantOptions.DimensionSetOptions"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:fpca="clr-namespace:ForeSite.Presentation.Controls.AssistantOptions"
+             DataContext="{Binding RelativeSource={RelativeSource Self}}">
+
+    <UserControl.Resources>
+        <fpca:DimensionSetOptionElementVisibilityConverter x:Key="DimensionSetOptionElementVisibilityConverter" />
+        <fpca:DimensionSetOptionPanelVisibilityConverter x:Key="DimensionSetOptionPanelVisibilityConverter" />
+    </UserControl.Resources>
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+
+        <StackPanel x:Name="presetsListPanel">
+            <StackPanel.Visibility>
+                <Binding Path="DisplayPresetsPanel" Converter="{StaticResource DimensionSetOptionPanelVisibilityConverter}"/>
+            </StackPanel.Visibility>
+
+
+            <ItemsControl x:Name="presetsPanel" Padding="5 8 5 5">
+                <ItemsControl.ItemTemplate>
+                    <DataTemplate>
+                        <TextBlock Padding="0" Margin="0 0 0 5" TextWrapping="Wrap">
+                            <Hyperlink PreviewMouseDown="PreviewSolutionClicked" NavigateUri="SOLUTION" Tag="{Binding Path=.}" Hyperlink.RequestNavigate="Hyperlink_RequestNavigate">
+                                <TextBlock Text="{Binding Path=Label}" />
+                            </Hyperlink>
+                        </TextBlock>
+                    </DataTemplate>
+                </ItemsControl.ItemTemplate>
+
+                <ItemsControl.ItemsPanel>
+                    <ItemsPanelTemplate>
+                        <StackPanel Orientation="Vertical" />
+                    </ItemsPanelTemplate>
+                </ItemsControl.ItemsPanel>
+            </ItemsControl>
+            
+        </StackPanel>
+
+
+            <Grid x:Name="minMaxPanel">
+                <Grid.Visibility>
+                    <Binding Path="DisplayMinMaxPanel" Converter="{StaticResource DimensionSetOptionPanelVisibilityConverter}"/>
+                </Grid.Visibility>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                </Grid.RowDefinitions>
+
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+
+
+                <Label Grid.Row="0" Grid.Column="0" FontWeight="Bold" Padding="0 5 0 0" Content="Minimum:" VerticalAlignment="Top">
+                    <Label.Visibility>
+                        <Binding Path="DisplayMinSafe" Converter="{StaticResource DimensionSetOptionElementVisibilityConverter}"/>
+                    </Label.Visibility>
+                </Label>
+
+                <!-- Minimum Sizes -->
+                <Grid Grid.Row="0" Grid.Column="1" HorizontalAlignment="Right" Margin="0 5 0 0">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="Auto" />
+                    </Grid.RowDefinitions>
+
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto" />
+                        <ColumnDefinition Width="20px" />
+                    </Grid.ColumnDefinitions>
+
+
+
+                    <TextBlock Grid.Row="0" Grid.Column="0" Padding="0" Margin="0 0 0 3" TextWrapping="Wrap" HorizontalAlignment="Right">
+                        <TextBlock.Visibility>
+                            <Binding Path="DisplayMinUnsafe" Converter="{StaticResource DimensionSetOptionElementVisibilityConverter}"/>
+                        </TextBlock.Visibility>
+                        <Hyperlink x:Name="minUnsafeLink" PreviewMouseDown="PreviewSolutionClicked" NavigateUri="SOLUTION" Tag="{Binding Path=.}" RequestNavigate="Hyperlink_RequestNavigate" Foreground="Orange">
+                            <TextBlock Text="{Binding Path=Label}" HorizontalAlignment="Right" Foreground="Orange"/>
+                        </Hyperlink>                
+                    </TextBlock>
+
+                    <Label Grid.Row="0" Grid.Column="1" FontWeight="Bold" Padding="0 0 0 3" Content="(*)" HorizontalAlignment="Right">
+                        <Label.Visibility>
+                            <Binding Path="DisplayMinUnsafe" Converter="{StaticResource DimensionSetOptionElementVisibilityConverter}"/>
+                        </Label.Visibility>
+                    </Label>
+
+
+                    <TextBlock Grid.Row="1" Grid.Column="0" Padding="0" Margin="0 0 0 0" TextWrapping="Wrap" HorizontalAlignment="Right">
+                        <TextBlock.Visibility>
+                            <Binding Path="DisplayMinSafe" Converter="{StaticResource DimensionSetOptionElementVisibilityConverter}"/>
+                        </TextBlock.Visibility>
+                        <Hyperlink x:Name="minSafeLink" PreviewMouseDown="PreviewSolutionClicked" NavigateUri="SOLUTION" Tag="{Binding Path=.}" RequestNavigate="Hyperlink_RequestNavigate">
+                            <TextBlock Text="{Binding Path=Label}" HorizontalAlignment="Right"/>
+                        </Hyperlink>
+                    </TextBlock>
+
+                </Grid>
+
+
+
+                <Label Grid.Row="1" Grid.Column="0" FontWeight="Bold" Padding="0 15 0 0" Content ="Maximum:" VerticalAlignment="Top">
+                    <Label.Visibility>
+                        <Binding Path="DisplayMaxSafe" Converter="{StaticResource DimensionSetOptionElementVisibilityConverter}"/>
+                    </Label.Visibility>
+                </Label>
+
+                <!-- Maximum Sizes -->
+                <Grid Grid.Row="1" Grid.Column="1" HorizontalAlignment="Right" Margin="0 15 0 0">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="Auto" />
+                    </Grid.RowDefinitions>
+
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto" />
+                        <ColumnDefinition Width="20px" />
+                    </Grid.ColumnDefinitions>
+
+
+                    <TextBlock Grid.Row="0" Grid.Column="0" Padding="0" Margin="0 0 0 3" TextWrapping="Wrap" HorizontalAlignment="Right">
+                        <TextBlock.Visibility>
+                            <Binding Path="DisplayMaxSafe" Converter="{StaticResource DimensionSetOptionElementVisibilityConverter}"/>
+                        </TextBlock.Visibility>
+                        <Hyperlink x:Name="maxSafeLink" PreviewMouseDown="PreviewSolutionClicked" NavigateUri="SOLUTION" Tag="{Binding Path=.}" RequestNavigate="Hyperlink_RequestNavigate">
+                            <TextBlock Text="{Binding Path=Label}" HorizontalAlignment="Right"/>
+                        </Hyperlink>
+                    </TextBlock>
+
+
+                    <TextBlock Grid.Row="1" Grid.Column="0" Padding="0" Margin="0 0 0 0" TextWrapping="Wrap" HorizontalAlignment="Right">
+                        <TextBlock.Visibility>
+                            <Binding Path="DisplayMaxUnsafe" Converter="{StaticResource DimensionSetOptionElementVisibilityConverter}"/>
+                        </TextBlock.Visibility>
+                        <Hyperlink x:Name="maxUnsafeLink" PreviewMouseDown="PreviewSolutionClicked" NavigateUri="SOLUTION" Tag="{Binding Path=.}" RequestNavigate="Hyperlink_RequestNavigate" Foreground="Orange">
+                            <TextBlock Text="{Binding Path=Label}" HorizontalAlignment="Right" Foreground="Orange"/>
+                        </Hyperlink>
+                    </TextBlock>
+
+                    <Label Grid.Row="1" Grid.Column="1" FontWeight="Bold" Padding="0 0 0 0" Content="(*)" HorizontalAlignment="Right">
+                        <Label.Visibility>
+                            <Binding Path="DisplayMaxUnsafe" Converter="{StaticResource DimensionSetOptionElementVisibilityConverter}"/>
+                        </Label.Visibility>
+                    </Label>
+                </Grid>
+
+
+
+                <StackPanel Grid.Row="4" Grid.ColumnSpan="2" >
+                    <StackPanel.Visibility>
+                        <Binding Path="DisplayUnsafeTip" Converter="{StaticResource DimensionSetOptionElementVisibilityConverter}"/>
+                    </StackPanel.Visibility>
+                    <Separator Margin="-6 15 -6 0" Foreground="#33000000" />
+                    <TextBlock Padding="0 5 0 0" FontWeight="Bold" TextWrapping="Wrap">(*) Note on highlighted size</TextBlock>
+                    <TextBlock Padding="0 2 0 0" FontWeight="Normal" TextWrapping="Wrap">Sizes shown in orange indicate that other components in the shed will need to be moved in order to accomodate the resized dimension.</TextBlock>
+                    <TextBlock Padding="0 10 0 0" FontWeight="Normal" TextWrapping="Wrap">There maybe validation issues caused by such a move, which will need to be addressed after you resize the dimension.</TextBlock>
+                    <TextBlock Padding="0 10 0 0" FontWeight="Normal" TextWrapping="Wrap">Sizes in blue show the minimum and maximum value you can specify without causing validation issues.</TextBlock>
+                </StackPanel>
+
+            </Grid>
+
+    </Grid>    
+    
+</UserControl>

@@ -1,0 +1,72 @@
+﻿<UserControl x:Class="Resolv.CMF.UI.WPF.AccessControl.LoginForm"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:cmfwpf="clr-namespace:Resolv.CMF.UI.WPF" 
+
+             DataContext="{Binding RelativeSource={RelativeSource Self}}"
+             
+             mc:Ignorable="d" d:DesignHeight="250" d:DesignWidth="350">
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+
+        <TabControl Height="140" x:Name="tcLoginType">
+            <TabItem x:Name="tabSavedUserLogin" Tag="SavedUserLogin">
+                <TabItem.Header>Last Login</TabItem.Header>
+                <TextBlock VerticalAlignment="Center" HorizontalAlignment="Center" TextWrapping="Wrap" x:Name="txtSavedUserLoginDescription">
+                    There are no saved login details
+                </TextBlock>
+                
+                
+            </TabItem>
+            <TabItem x:Name="tabUserLogin" Tag="UserLogin">
+                <TabItem.Header>Sign in with Account</TabItem.Header>
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="3" />
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="3" />
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="3" />
+                        <RowDefinition Height="Auto" />
+                    </Grid.RowDefinitions>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto" />
+                        <ColumnDefinition Width="*" />
+                    </Grid.ColumnDefinitions>
+
+
+                    <Label Grid.Row="0" Grid.Column="0" HorizontalAlignment="Right">Domain</Label>
+                    <cmfwpf:EntitySelectorComboBox x:Name="cboDomain" Grid.Row="0" Grid.Column="1" FilterClassName="Domain" SelectedEntityChanged="cboDomain_SelectedEntityChanged"></cmfwpf:EntitySelectorComboBox>
+
+                    <Label Grid.Row="2" Grid.Column="0" HorizontalAlignment="Right">Username</Label>
+                    <TextBox Grid.Row="2" Grid.Column="1" x:Name="txtUserIdentifier"></TextBox>
+
+                    <Label Grid.Row="4" Grid.Column="0" HorizontalAlignment="Right">Password</Label>
+                    <PasswordBox Grid.Row="4" Grid.Column="1" x:Name="txtPassword"></PasswordBox>
+                    
+                    <CheckBox Grid.Row="6" Grid.Column="1" x:Name="chkRememberMe" Content="Remember me on this PC" />
+
+                </Grid>
+            </TabItem>
+            <TabItem x:Name="tabAnonymousLogin" Tag="AnonymousLogin">
+                <TabItem.Header>Sign in Anonymously</TabItem.Header>
+                <TextBlock VerticalAlignment="Center" HorizontalAlignment="Center">Click Continue below to sign in anonymously</TextBlock>
+            </TabItem>
+        </TabControl>
+        
+        <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Bottom" Grid.Row="1">
+            <Button x:Name="btCancel" Margin="0,0,5,0" Padding="15,5" Click="btCancel_Click" IsCancel="True">Cancel</Button>
+            <Button x:Name="btContinue" Margin="0,0,0,0" Padding="15,5" Click="btContinue_Click" IsDefault="true">Continue &gt;&gt;</Button>
+        </StackPanel>
+    </Grid>
+
+
+
+    
+</UserControl>

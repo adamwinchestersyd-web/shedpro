@@ -1,0 +1,930 @@
+﻿<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+
+
+    <!-- Common: Button: Elevation View Colour Mode Toggle -->
+    <DrawingImage x:Key="icon_toolbox_common_button_colormode">
+        <DrawingImage.Drawing>
+
+            <DrawingGroup>
+                <DrawingGroup.Children>
+
+                    <DrawingGroup>
+                        <DrawingGroup.Children>
+
+                            <!-- Layer 1/<Group>/<Path> -->
+                            <GeometryDrawing Geometry="F1 M 24.500,24.500 L 0.500,24.500 L 0.500,0.500 L 24.500,0.500 L 24.500,24.500 Z" Brush="Transparent">
+                            </GeometryDrawing>
+
+                            <!-- Layer 1/<Group>/<Path> -->
+                            <GeometryDrawing Brush="#ffc6b198" Geometry=" M 21.965,21.236 L 3.035,21.236 L 3.035,3.763 L 21.965,3.763 L 21.965,21.236 Z"/>
+
+                            <!-- Layer 1/<Group>/<Path> -->
+                            <GeometryDrawing Brush="#ff008400" Geometry=" M 21.965,8.859 L 3.035,8.859 L 3.035,3.763 L 21.965,3.763 L 21.965,8.859 Z"/>
+
+                            <!-- Layer 1/<Group>/<Path> -->
+                            <GeometryDrawing Geometry=" M 3.035,8.859 L 21.965,8.859 L 21.965,21.236 L 3.035,21.236 L 3.035,8.859 Z">
+                                <GeometryDrawing.Pen>
+                                    <Pen DashCap="Flat" Thickness="1.0" Brush="#ff41200a" MiterLimit="1.0"/>
+                                </GeometryDrawing.Pen>
+                            </GeometryDrawing>
+
+                            <!-- Layer 1/<Group>/<Path> -->
+                            <GeometryDrawing Brush="#ff726256" Geometry=" M 5.947,20.690 L 5.947,11.043 L 11.771,11.043 L 11.771,20.690">
+                                <GeometryDrawing.Pen>
+                                    <Pen DashCap="Flat" Thickness="1.0" Brush="#ff41200a" MiterLimit="1.0"/>
+                                </GeometryDrawing.Pen>
+                            </GeometryDrawing>
+
+                            <!-- Layer 1/<Group>/<Path> -->
+                            <GeometryDrawing Brush="#ff28aae1" Geometry=" M 14.684,11.043 L 19.053,11.043 L 19.053,15.412 L 14.684,15.412 L 14.684,11.043 Z">
+                                <GeometryDrawing.Pen>
+                                    <Pen DashCap="Flat" Thickness="1.0" Brush="#ff41200a" MiterLimit="1.0"/>
+                                </GeometryDrawing.Pen>
+                            </GeometryDrawing>
+
+                            <DrawingGroup>
+                                <DrawingGroup.Children>
+
+                                    <!-- Layer 1/<Group>/<Group>/<Path> -->
+                                    <GeometryDrawing Geometry=" M 4.035,8.859 L 4.035,3.763">
+                                        <GeometryDrawing.Pen>
+                                            <Pen DashCap="Flat" Thickness="1.0" Brush="#ff00be00" MiterLimit="1.0"/>
+                                        </GeometryDrawing.Pen>
+                                    </GeometryDrawing>
+
+                                    <!-- Layer 1/<Group>/<Group>/<Path> -->
+                                    <GeometryDrawing Geometry=" M 6.035,8.859 L 6.035,3.763">
+                                        <GeometryDrawing.Pen>
+                                            <Pen DashCap="Flat" Thickness="1.0" Brush="#ff00be00" MiterLimit="1.0"/>
+                                        </GeometryDrawing.Pen>
+                                    </GeometryDrawing>
+
+                                    <!-- Layer 1/<Group>/<Group>/<Path> -->
+                                    <GeometryDrawing Geometry=" M 8.035,8.859 L 8.035,3.763">
+                                        <GeometryDrawing.Pen>
+                                            <Pen DashCap="Flat" Thickness="1.0" Brush="#ff00be00" MiterLimit="1.0"/>
+                                        </GeometryDrawing.Pen>
+                                    </GeometryDrawing>
+
+                                    <!-- Layer 1/<Group>/<Group>/<Path> -->
+                                    <GeometryDrawing Geometry=" M 10.035,8.859 L 10.035,3.763">
+                                        <GeometryDrawing.Pen>
+                                            <Pen DashCap="Flat" Thickness="1.0" Brush="#ff00be00" MiterLimit="1.0"/>
+                                        </GeometryDrawing.Pen>
+                                    </GeometryDrawing>
+
+                                    <!-- Layer 1/<Group>/<Group>/<Path> -->
+                                    <GeometryDrawing Geometry=" M 12.035,8.859 L 12.035,3.763">
+                                        <GeometryDrawing.Pen>
+                                            <Pen DashCap="Flat" Thickness="1.0" Brush="#ff00be00" MiterLimit="1.0"/>
+                                        </GeometryDrawing.Pen>
+                                    </GeometryDrawing>
+
+                                    <!-- Layer 1/<Group>/<Group>/<Path> -->
+                                    <GeometryDrawing Geometry=" M 14.036,8.859 L 14.036,3.763">
+                                        <GeometryDrawing.Pen>
+                                            <Pen DashCap="Flat" Thickness="1.0" Brush="#ff00be00" MiterLimit="1.0"/>
+                                        </GeometryDrawing.Pen>
+                                    </GeometryDrawing>
+
+                                    <!-- Layer 1/<Group>/<Group>/<Path> -->
+                                    <GeometryDrawing Geometry=" M 16.036,8.859 L 16.036,3.763">
+                                        <GeometryDrawing.Pen>
+                                            <Pen DashCap="Flat" Thickness="1.0" Brush="#ff00be00" MiterLimit="1.0"/>
+                                        </GeometryDrawing.Pen>
+                                    </GeometryDrawing>
+
+                                    <!-- Layer 1/<Group>/<Group>/<Path> -->
+                                    <GeometryDrawing Geometry=" M 18.036,8.859 L 18.036,3.763">
+                                        <GeometryDrawing.Pen>
+                                            <Pen DashCap="Flat" Thickness="1.0" Brush="#ff00be00" MiterLimit="1.0"/>
+                                        </GeometryDrawing.Pen>
+                                    </GeometryDrawing>
+
+                                    <!-- Layer 1/<Group>/<Group>/<Path> -->
+                                    <GeometryDrawing Geometry=" M 20.036,8.859 L 20.036,3.763">
+                                        <GeometryDrawing.Pen>
+                                            <Pen DashCap="Flat" Thickness="1.0" Brush="#ff00be00" MiterLimit="1.0"/>
+                                        </GeometryDrawing.Pen>
+                                    </GeometryDrawing>
+
+                                </DrawingGroup.Children>
+                            </DrawingGroup>
+
+                            <!-- Layer 1/<Group>/<Path> -->
+                            <GeometryDrawing Geometry=" M 3.035,3.763 L 21.965,3.763 L 21.965,8.859 L 3.035,8.859 L 3.035,3.763 Z">
+                                <GeometryDrawing.Pen>
+                                    <Pen DashCap="Flat" Thickness="1.0" Brush="#ff005b00" MiterLimit="1.0"/>
+                                </GeometryDrawing.Pen>
+                            </GeometryDrawing>
+
+                            <!-- Layer 1/<Group>/<Path> -->
+                            <GeometryDrawing Brush="#ffffffff" Geometry="F1 M 3.604,9.859 L 21.458,9.859">
+                                <GeometryDrawing.Pen>
+                                    <Pen DashCap="Flat" Thickness="1.0" Brush="#ff897a69" MiterLimit="1.0"/>
+                                </GeometryDrawing.Pen>
+                            </GeometryDrawing>
+
+                        </DrawingGroup.Children>
+                    </DrawingGroup>
+
+                </DrawingGroup.Children>
+            </DrawingGroup>
+
+        </DrawingImage.Drawing>
+    </DrawingImage>
+
+    <!-- Common: Pointer Tool -->
+    <DrawingImage x:Key="icon_toolbox_common_pointertool">
+        <DrawingImage.Drawing>
+
+            <DrawingGroup>
+                <DrawingGroup.Children>
+
+                    <!-- Layer 1/<Group>/<Path> -->
+                    <GeometryDrawing Geometry="F1 M 24.500,24.500 L 0.500,24.500 L 0.500,0.500 L 24.500,0.500 L 24.500,24.500 Z" Brush="Transparent">
+                    </GeometryDrawing>
+
+                    <!-- Layer 1/<Group>/<Path> -->
+                    <GeometryDrawing Brush="#ffcbcbcb" Geometry="F1 M 16.097,21.155 L 12.827,13.467 L 16.877,13.467 L 7.041,3.995 L 7.041,17.651 L 9.849,14.735 L 13.119,22.423 L 16.097,21.155 Z"/>
+
+                    <!-- Layer 1/<Group>/<Path> -->
+                    <GeometryDrawing Brush="#ff989898" Geometry="F1 M 16.877,13.467 L 11.621,11.625 L 12.292,13.467 L 16.877,13.467 Z"/>
+
+                    <!-- Layer 1/<Group>/<Path> -->
+                    <GeometryDrawing Brush="#ffffffff" Geometry="F1 M 7.041,3.995 L 14.611,21.788 L 13.119,22.423 L 9.849,14.735 L 7.041,17.651 L 7.041,3.995 Z"/>
+
+                    <!-- Layer 1/<Group>/<Path> -->
+                    <GeometryDrawing Brush="#ffcbcbcb" Geometry="F1 M 7.041,17.651 L 9.457,12.633 L 10.284,14.409 L 7.041,17.651 Z"/>
+
+                    <!-- Layer 1/<Group>/<Path> -->
+                    <GeometryDrawing Geometry="F1 M 16.097,21.155 L 12.827,13.467 L 16.877,13.467 L 7.041,3.995 L 7.041,17.651 L 9.849,14.735 L 13.119,22.423 L 16.097,21.155 Z">
+                        <GeometryDrawing.Pen>
+                            <Pen DashCap="Flat" Thickness="1.0" Brush="#ff000000" MiterLimit="1.0"/>
+                        </GeometryDrawing.Pen>
+                    </GeometryDrawing>
+
+                </DrawingGroup.Children>
+            </DrawingGroup>
+
+
+
+        </DrawingImage.Drawing>
+    </DrawingImage>
+
+    <!-- Common: Button: Delete -->
+    <DrawingImage x:Key="icon_toolbox_common_button_delete">
+        <DrawingImage.Drawing>
+
+            <DrawingGroup>
+                <DrawingGroup.Children>
+
+                    <!-- Layer 1/<Group>/<Path> -->
+                    <GeometryDrawing Geometry="F1 M 24.500,24.500 L 0.500,24.500 L 0.500,0.500 L 24.500,0.500 L 24.500,24.500 Z" Brush="Transparent">
+                    </GeometryDrawing>
+
+                    <!-- Layer 1/<Group>/<Path> -->
+                    <GeometryDrawing Brush="#fff6921d" Geometry="F1 M 16.909,5.429 L 11.958,10.379 L 7.009,5.429 L 4.888,7.551 L 9.837,12.500 L 4.888,17.451 L 7.009,19.572 L 11.958,14.622 L 16.909,19.572 L 19.030,17.451 L 14.081,12.500 L 19.030,7.551 L 16.909,5.429 Z">
+                        <GeometryDrawing.Pen>
+                            <Pen DashCap="Flat" Thickness="1.0" Brush="#ff000000" MiterLimit="1.0"/>
+                        </GeometryDrawing.Pen>
+                    </GeometryDrawing>
+
+                </DrawingGroup.Children>
+            </DrawingGroup>
+
+        </DrawingImage.Drawing>
+    </DrawingImage>
+
+
+    <!-- Building Layer: Awning Tool -->
+    <DrawingImage x:Key="icon_toolbox_building_awningtool">
+        <DrawingImage.Drawing>
+
+            <DrawingGroup>
+                <DrawingGroup.Children>
+
+                    <!-- Layer 1/<Group>/<Path> -->
+                    <GeometryDrawing Geometry="F1 M 24.500,24.500 L 0.500,24.500 L 0.500,0.500 L 24.500,0.500 L 24.500,24.500 Z" Brush="Transparent">
+                    </GeometryDrawing>
+
+                    <!-- Layer 1/<Group>/<Path> -->
+                    <GeometryDrawing Geometry=" M 0.748,17.901 L 0.748,7.285 L 7.983,4.198 L 15.218,7.285 L 15.218,17.901 L 0.748,17.901 Z">
+                        <GeometryDrawing.Brush>
+                            <RadialGradientBrush MappingMode="Absolute" GradientOrigin="2.125,594.416" Center="2.815,593.784" RadiusX="17.107" RadiusY="17.107">
+                                <RadialGradientBrush.GradientStops>
+                                    <GradientStop Offset="0.00" Color="#ffffffff"/>
+                                    <GradientStop Offset="1.00" Color="#ffc6c6c6"/>
+                                </RadialGradientBrush.GradientStops>
+                                <RadialGradientBrush.Transform>
+                                    <MatrixTransform Matrix="1.000,0.000,-0.000,-1.000,0.500,600.500" />
+                                </RadialGradientBrush.Transform>
+                            </RadialGradientBrush>
+                        </GeometryDrawing.Brush>
+                        <GeometryDrawing.Pen>
+                            <Pen DashCap="Flat" Thickness="1.0" Brush="#ff000000" MiterLimit="1.0"/>
+                        </GeometryDrawing.Pen>
+                    </GeometryDrawing>
+
+                    <!-- Layer 1/<Group>/<Path> -->
+                    <GeometryDrawing Brush="#ffffff00" Geometry=" M 14.147,13.366 L 14.147,16.418 L 11.093,16.418 L 11.093,19.472 L 14.147,19.472 L 14.147,22.526 L 17.200,22.526 L 17.200,19.472 L 20.253,19.472 L 20.253,16.418 L 17.200,16.418 L 17.200,13.366 L 14.147,13.366 Z">
+                        <GeometryDrawing.Pen>
+                            <Pen DashCap="Flat" Thickness="1.0" Brush="#ff000000" MiterLimit="1.0"/>
+                        </GeometryDrawing.Pen>
+                    </GeometryDrawing>
+
+                    <!-- Layer 1/<Group>/<Path> -->
+                    <GeometryDrawing Brush="#ffffffff" Geometry=" M 15.218,7.285 L 15.218,9.315 L 22.421,10.554 L 22.421,17.901 L 24.421,17.901 L 24.421,8.869 L 15.218,7.285 Z">
+                        <GeometryDrawing.Pen>
+                            <Pen DashCap="Flat" Thickness="1.0" Brush="#ff000000" MiterLimit="1.0"/>
+                        </GeometryDrawing.Pen>
+                    </GeometryDrawing>
+
+                </DrawingGroup.Children>
+            </DrawingGroup>
+
+        </DrawingImage.Drawing>
+    </DrawingImage>
+    
+    
+    <!-- Building Layer: Insert Portal Frame Tool -->
+    <DrawingImage x:Key="icon_toolbox_building_insertportalframetool">
+        <DrawingImage.Drawing>
+
+            <DrawingGroup>
+                <DrawingGroup.Children>
+
+                    <!-- Layer 1/<Path> Bounding Box -->
+                    <GeometryDrawing Geometry="F1 M 24.500,24.500 L 0.500,24.500 L 0.500,0.500 L 24.500,0.500 L 24.500,24.500 Z" Brush="Transparent">
+                    </GeometryDrawing>
+
+                    <!-- Layer 1/<Path> -->
+                    <GeometryDrawing Brush="#ffffffff" Geometry=" M 22.148,18.084 L 22.148,8.404 L 12.500,2.834 L 2.852,8.404 L 2.852,18.084 L 5.686,18.084 L 5.686,10.041 L 12.500,6.107 L 19.314,10.041 L 19.314,18.084 L 22.148,18.084 Z">
+                        <GeometryDrawing.Pen>
+                            <Pen DashCap="Flat" Thickness="1.0" Brush="#ff000000" MiterLimit="1.0"/>
+                        </GeometryDrawing.Pen>
+                    </GeometryDrawing>
+
+                    <!-- Layer 1/<Path> -->
+                    <GeometryDrawing Brush="#ffffff00" Geometry=" M 14.727,13.504 L 14.727,16.556 L 11.673,16.556 L 11.673,19.609 L 14.727,19.609 L 14.727,22.664 L 17.780,22.664 L 17.780,19.609 L 20.833,19.609 L 20.833,16.556 L 17.780,16.556 L 17.780,13.504 L 14.727,13.504 Z">
+                        <GeometryDrawing.Pen>
+                            <Pen DashCap="Flat" Thickness="1.0" Brush="#ff000000" MiterLimit="1.0"/>
+                        </GeometryDrawing.Pen>
+                    </GeometryDrawing>
+
+                </DrawingGroup.Children>
+            </DrawingGroup>
+
+        </DrawingImage.Drawing>
+    </DrawingImage>
+
+    
+    <!-- Building Layer: Remove/Replace Column Tool -->
+    <DrawingImage x:Key="icon_toolbox_building_removereplacecolumntool">
+        <DrawingImage.Drawing>
+
+
+            <DrawingGroup>
+                <DrawingGroup.Children>
+
+                    <!-- Layer 1/<Path> Bounding Box -->
+                    <GeometryDrawing Geometry="F1 M 24.500,24.500 L 0.500,24.500 L 0.500,0.500 L 24.500,0.500 L 24.500,24.500 Z" Brush="Transparent">
+                    </GeometryDrawing>
+
+                    <!-- Layer 1/<Path> -->
+                    <GeometryDrawing Brush="#ffffffff" Geometry=" M 22.148,10.165 L 22.148,8.528 L 12.500,2.958 L 2.852,8.528 L 2.852,18.208 L 5.686,18.208 L 5.686,10.165 L 12.500,6.231 L 19.314,10.165 L 22.148,10.165 Z">
+                        <GeometryDrawing.Pen>
+                            <Pen DashCap="Flat" Thickness="1.0" Brush="#ff000000" MiterLimit="1.0"/>
+                        </GeometryDrawing.Pen>
+                    </GeometryDrawing>
+
+                    <!-- Layer 1/<Path> -->
+                    <GeometryDrawing Brush="#fff6921d" Geometry="F1 M 21.625,12.500 L 19.985,14.141 L 18.345,12.500 L 17.167,13.680 L 18.806,15.319 L 17.167,16.959 L 18.345,18.138 L 19.985,16.498 L 21.625,18.138 L 22.804,16.959 L 21.164,15.319 L 22.804,13.680 L 21.625,12.500 Z">
+                        <GeometryDrawing.Pen>
+                            <Pen DashCap="Flat" Thickness="1.0" Brush="#ff000000" MiterLimit="1.0"/>
+                        </GeometryDrawing.Pen>
+                    </GeometryDrawing>
+
+                </DrawingGroup.Children>
+            </DrawingGroup>
+
+        </DrawingImage.Drawing>
+    </DrawingImage>
+
+
+    <!-- Building Layer: Equalize Bays Tool -->
+    <DrawingImage x:Key="icon_toolbox_building_equalizebaystool">
+        <DrawingImage.Drawing>
+
+            <DrawingGroup>
+                <DrawingGroup.Children>
+
+                    <!-- Layer 1/<Path> Bounding Box -->
+                    <GeometryDrawing Geometry="F1 M 24.500,24.500 L 0.500,24.500 L 0.500,0.500 L 24.500,0.500 L 24.500,24.500 Z" Brush="Transparent">
+                    </GeometryDrawing>
+
+                    <DrawingGroup>
+                        <DrawingGroup.Children>
+
+                            <!-- Layer 1/<Group>/<Path> -->
+                            <GeometryDrawing Brush="#ffffffff" Geometry="F1 M 2.500,10.667 L 2.500,4.333 L 4.500,4.333 L 4.500,10.667">
+                                <GeometryDrawing.Pen>
+                                    <Pen DashCap="Flat" Thickness="1.0" Brush="#ff000000" MiterLimit="1.0"/>
+                                </GeometryDrawing.Pen>
+                            </GeometryDrawing>
+
+                            <!-- Layer 1/<Group>/<Path> -->
+                            <GeometryDrawing Brush="#ffe5e5e5" Geometry="F1 M 2.500,21.500 L 2.500,10.667 L 4.500,10.667 L 4.500,21.500 L 2.500,21.500 Z">
+                                <GeometryDrawing.Pen>
+                                    <Pen DashCap="Flat" Thickness="1.0" Brush="#ff000000" MiterLimit="1.0"/>
+                                </GeometryDrawing.Pen>
+                            </GeometryDrawing>
+
+                            <!-- Layer 1/<Group>/<Path> -->
+                            <GeometryDrawing Brush="#ffffffff" Geometry="F1 M 11.500,10.667 L 11.500,4.333 L 13.500,4.333 L 13.500,10.667">
+                                <GeometryDrawing.Pen>
+                                    <Pen DashCap="Flat" Thickness="1.0" Brush="#ff000000" MiterLimit="1.0"/>
+                                </GeometryDrawing.Pen>
+                            </GeometryDrawing>
+
+                            <!-- Layer 1/<Group>/<Path> -->
+                            <GeometryDrawing Brush="#ffe5e5e5" Geometry="F1 M 11.500,21.500 L 11.500,10.667 L 13.500,10.667 L 13.500,21.500 L 11.500,21.500 Z">
+                                <GeometryDrawing.Pen>
+                                    <Pen DashCap="Flat" Thickness="1.0" Brush="#ff000000" MiterLimit="1.0"/>
+                                </GeometryDrawing.Pen>
+                            </GeometryDrawing>
+
+                            <!-- Layer 1/<Group>/<Path> -->
+                            <GeometryDrawing Brush="#ffffffff" Geometry="F1 M 20.500,10.667 L 20.500,4.333 L 22.500,4.333 L 22.500,10.667">
+                                <GeometryDrawing.Pen>
+                                    <Pen DashCap="Flat" Thickness="1.0" Brush="#ff000000" MiterLimit="1.0"/>
+                                </GeometryDrawing.Pen>
+                            </GeometryDrawing>
+
+                            <!-- Layer 1/<Group>/<Path> -->
+                            <GeometryDrawing Brush="#ffe5e5e5" Geometry="F1 M 20.500,21.500 L 20.500,10.667 L 22.500,10.667 L 22.500,21.500 L 20.500,21.500 Z">
+                                <GeometryDrawing.Pen>
+                                    <Pen DashCap="Flat" Thickness="1.0" Brush="#ff000000" MiterLimit="1.0"/>
+                                </GeometryDrawing.Pen>
+                            </GeometryDrawing>
+
+                            <DrawingGroup>
+                                <DrawingGroup.Children>
+
+                                    <!-- Layer 1/<Group>/<Group>/<Path> -->
+                                    <GeometryDrawing Brush="#ff000000" Geometry="F1 M 9.575,14.147 L 11.500,16.072 L 9.575,17.997"/>
+
+                                    <!-- Layer 1/<Group>/<Group>/<Path> -->
+                                    <GeometryDrawing Brush="#ff000000" Geometry="F1 M 6.425,14.147 L 4.500,16.072 L 6.425,17.997"/>
+
+                                    <!-- Layer 1/<Group>/<Group>/<Path> -->
+                                    <GeometryDrawing Geometry="F1 M 5.462,16.072 L 10.538,16.072">
+                                        <GeometryDrawing.Pen>
+                                            <Pen DashCap="Flat" Thickness="1.0" Brush="#ff000000" MiterLimit="1.0"/>
+                                        </GeometryDrawing.Pen>
+                                    </GeometryDrawing>
+
+                                </DrawingGroup.Children>
+                            </DrawingGroup>
+
+                            <DrawingGroup>
+                                <DrawingGroup.Children>
+
+                                    <!-- Layer 1/<Group>/<Group>/<Path> -->
+                                    <GeometryDrawing Brush="#ff000000" Geometry="F1 M 18.575,14.147 L 20.500,16.072 L 18.575,17.997"/>
+
+                                    <!-- Layer 1/<Group>/<Group>/<Path> -->
+                                    <GeometryDrawing Brush="#ff000000" Geometry="F1 M 15.425,14.147 L 13.500,16.072 L 15.425,17.997"/>
+
+                                    <!-- Layer 1/<Group>/<Group>/<Path> -->
+                                    <GeometryDrawing Geometry="F1 M 14.462,16.072 L 19.538,16.072">
+                                        <GeometryDrawing.Pen>
+                                            <Pen DashCap="Flat" Thickness="1.0" Brush="#ff000000" MiterLimit="1.0"/>
+                                        </GeometryDrawing.Pen>
+                                    </GeometryDrawing>
+
+                                </DrawingGroup.Children>
+                            </DrawingGroup>
+
+                        </DrawingGroup.Children>
+                    </DrawingGroup>
+
+                </DrawingGroup.Children>
+            </DrawingGroup>
+
+        </DrawingImage.Drawing>
+    </DrawingImage>
+
+    <!-- Floor Layer: Floor Add-Remove Tool -->
+    <DrawingImage x:Key="icon_toolbox_floor_removereplacefloortool">
+        <DrawingImage.Drawing>
+
+            <DrawingGroup>
+                <DrawingGroup.Children>
+
+                    <!-- Layer 1/<Path> Bounding Box -->
+                    <GeometryDrawing Geometry="F1 M 24.500,24.500 L 0.500,24.500 L 0.500,0.500 L 24.500,0.500 L 24.500,24.500 Z" Brush="Transparent">
+                    </GeometryDrawing>
+
+                    <DrawingGroup>
+                        <DrawingGroup.Children>
+
+                            <DrawingGroup>
+                                <DrawingGroup.Children>
+
+                                    <!-- Layer 1/<Group>/<Group>/<Path> -->
+                                    <GeometryDrawing Brush="#ffffffff" Geometry="F1 M 2.101,13.610 L 11.101,18.806 L 20.101,13.610 L 20.101,10.610 L 11.101,5.414 L 2.101,10.610 L 2.101,13.610 Z"/>
+
+                                    <!-- Layer 1/<Group>/<Group>/<Path> -->
+                                    <GeometryDrawing Brush="#ffb2b2b2" Geometry="F1 M 2.101,10.610 L 11.101,15.806 L 11.101,18.806 L 2.101,13.610 L 2.101,10.610 Z"/>
+
+                                    <!-- Layer 1/<Group>/<Group>/<Path> -->
+                                    <GeometryDrawing Brush="#ff656565" Geometry="F1 M 20.101,10.610 L 11.101,15.806 L 11.101,18.806 L 20.101,13.610 L 20.101,10.610 Z"/>
+
+                                    <!-- Layer 1/<Group>/<Group>/<Path> -->
+                                    <GeometryDrawing Geometry="F1 M 20.101,10.610 L 11.101,15.806 L 2.101,10.610">
+                                        <GeometryDrawing.Pen>
+                                            <Pen DashCap="Flat" Thickness="0.5" Brush="#ff000000" MiterLimit="1.0"/>
+                                        </GeometryDrawing.Pen>
+                                    </GeometryDrawing>
+
+                                    <!-- Layer 1/<Group>/<Group>/<Path> -->
+                                    <GeometryDrawing Geometry="F1 M 11.101,15.806 L 11.101,18.806">
+                                        <GeometryDrawing.Pen>
+                                            <Pen DashCap="Flat" Thickness="0.5" Brush="#ff000000" MiterLimit="1.0"/>
+                                        </GeometryDrawing.Pen>
+                                    </GeometryDrawing>
+
+                                    <!-- Layer 1/<Group>/<Group>/<Path> -->
+                                    <GeometryDrawing Geometry="F1 M 2.101,13.610 L 11.101,18.806 L 20.101,13.610 L 20.101,10.610 L 11.101,5.414 L 2.101,10.610 L 2.101,13.610 Z">
+                                        <GeometryDrawing.Pen>
+                                            <Pen DashCap="Flat" Thickness="1.0" Brush="#ff000000" MiterLimit="1.0"/>
+                                        </GeometryDrawing.Pen>
+                                    </GeometryDrawing>
+
+                                </DrawingGroup.Children>
+                            </DrawingGroup>
+
+                            <!-- Layer 1/<Group>/<Path> -->
+                            <GeometryDrawing Brush="#ffffff00" Geometry=" M 16.792,12.226 L 16.792,15.278 L 13.739,15.278 L 13.739,18.332 L 16.792,18.332 L 16.792,21.386 L 19.846,21.386 L 19.846,18.332 L 22.899,18.332 L 22.899,15.278 L 19.846,15.278 L 19.846,12.226 L 16.792,12.226 Z">
+                                <GeometryDrawing.Pen>
+                                    <Pen DashCap="Flat" Thickness="1.0" Brush="#ff000000" MiterLimit="1.0"/>
+                                </GeometryDrawing.Pen>
+                            </GeometryDrawing>
+
+                        </DrawingGroup.Children>
+                    </DrawingGroup>
+
+                </DrawingGroup.Children>
+            </DrawingGroup>
+
+
+        </DrawingImage.Drawing>
+    </DrawingImage>
+
+
+    <!-- Walls Layer: Wall Add Tool -->
+    <DrawingImage x:Key="icon_toolbox_walls_addwalltool">
+        <DrawingImage.Drawing>
+
+            <DrawingGroup>
+                <DrawingGroup.Children>
+
+                    <!-- Layer 1/<Path> Bounding Box-->
+                    <GeometryDrawing Geometry="F1 M 24.500,24.500 L 0.500,24.500 L 0.500,0.500 L 24.500,0.500 L 24.500,24.500 Z" Brush="Transparent">
+                    </GeometryDrawing>
+
+                    <DrawingGroup>
+                        <DrawingGroup.Children>
+
+                            <!-- Layer 1/<Group>/<Path> -->
+                            <GeometryDrawing Brush="#ffc6c6c6" Geometry="F1 M 1.615,21.076 L 14.528,13.621 L 18.719,14.438 L 20.441,15.339 L 7.875,22.794 L 3.337,21.977 L 1.615,21.076 Z"/>
+
+                            <DrawingGroup>
+                                <DrawingGroup.Children>
+
+                                    <!-- Layer 1/<Group>/<Group>/<Path> -->
+                                    <GeometryDrawing Geometry="F1 M 16.877,2.688 L 6.077,8.924 L 6.078,21.394 L 7.800,22.294 L 18.600,16.060 L 18.600,3.589 L 16.877,2.688 Z">
+                                        <GeometryDrawing.Brush>
+                                            <LinearGradientBrush MappingMode="Absolute" StartPoint="6.426,591.300" EndPoint="17.634,584.486">
+                                                <LinearGradientBrush.GradientStops>
+                                                    <GradientStop Offset="0.00" Color="#ffdddddd"/>
+                                                    <GradientStop Offset="1.00" Color="#ffffffff"/>
+                                                </LinearGradientBrush.GradientStops>
+                                                <LinearGradientBrush.Transform>
+                                                    <MatrixTransform Matrix="1.000,0.000,-0.000,-1.000,0.500,600.500" />
+                                                </LinearGradientBrush.Transform>
+                                            </LinearGradientBrush>
+                                        </GeometryDrawing.Brush>
+                                    </GeometryDrawing>
+
+                                    <!-- Layer 1/<Group>/<Group>/<Path> -->
+                                    <GeometryDrawing Brush="#ffffffff" Geometry="F1 M 18.600,3.589 L 7.799,9.824 L 6.077,8.924 L 16.877,2.688 L 18.600,3.589 Z"/>
+
+                                    <!-- Layer 1/<Group>/<Group>/<Path> -->
+                                    <GeometryDrawing Geometry="F1 M 7.800,22.294 L 7.799,9.824 L 6.077,8.924 L 6.078,21.394 L 7.800,22.294 Z">
+                                        <GeometryDrawing.Brush>
+                                            <LinearGradientBrush MappingMode="Absolute" StartPoint="6.971,589.671" EndPoint="5.646,577.745">
+                                                <LinearGradientBrush.GradientStops>
+                                                    <GradientStop Offset="0.00" Color="#ff6d6d6d"/>
+                                                    <GradientStop Offset="1.00" Color="#ff999999"/>
+                                                </LinearGradientBrush.GradientStops>
+                                                <LinearGradientBrush.Transform>
+                                                    <MatrixTransform Matrix="1.000,0.000,-0.000,-1.000,0.500,600.500" />
+                                                </LinearGradientBrush.Transform>
+                                            </LinearGradientBrush>
+                                        </GeometryDrawing.Brush>
+                                    </GeometryDrawing>
+
+                                    <!-- Layer 1/<Group>/<Group>/<Path> -->
+                                    <GeometryDrawing Geometry="F1 M 7.800,22.294 L 7.799,9.824 L 18.600,3.589">
+                                        <GeometryDrawing.Pen>
+                                            <Pen DashCap="Flat" Thickness="0.5" Brush="#ff000000" MiterLimit="1.0"/>
+                                        </GeometryDrawing.Pen>
+                                    </GeometryDrawing>
+
+                                    <!-- Layer 1/<Group>/<Group>/<Path> -->
+                                    <GeometryDrawing Geometry="F1 M 7.799,9.824 L 6.077,8.924">
+                                        <GeometryDrawing.Pen>
+                                            <Pen DashCap="Flat" Thickness="0.5" Brush="#ff000000" MiterLimit="1.0"/>
+                                        </GeometryDrawing.Pen>
+                                    </GeometryDrawing>
+
+                                    <!-- Layer 1/<Group>/<Group>/<Path> -->
+                                    <GeometryDrawing Geometry="F1 M 16.877,2.688 L 6.077,8.924 L 6.078,21.394 L 7.800,22.294 L 18.600,16.060 L 18.600,3.589 L 16.877,2.688 Z">
+                                        <GeometryDrawing.Pen>
+                                            <Pen DashCap="Flat" Thickness="1.0" Brush="#ff000000" MiterLimit="1.0"/>
+                                        </GeometryDrawing.Pen>
+                                    </GeometryDrawing>
+
+                                </DrawingGroup.Children>
+                            </DrawingGroup>
+
+                            <!-- Layer 1/<Group>/<Path> -->
+                            <GeometryDrawing Brush="#ffffff00" Geometry=" M 17.117,13.816 L 17.117,16.868 L 14.063,16.868 L 14.063,19.922 L 17.117,19.922 L 17.117,22.977 L 20.170,22.977 L 20.170,19.922 L 23.223,19.922 L 23.223,16.868 L 20.170,16.868 L 20.170,13.816 L 17.117,13.816 Z">
+                                <GeometryDrawing.Pen>
+                                    <Pen DashCap="Flat" Thickness="1.0" Brush="#ff000000" MiterLimit="1.0"/>
+                                </GeometryDrawing.Pen>
+                            </GeometryDrawing>
+
+                        </DrawingGroup.Children>
+                    </DrawingGroup>
+
+                </DrawingGroup.Children>
+            </DrawingGroup>
+
+        </DrawingImage.Drawing>
+    </DrawingImage>
+
+    <!-- Walls Layer: Gable Infill Tool -->
+    <DrawingImage x:Key="icon_toolbox_walls_gableinfilltool">
+        <DrawingImage.Drawing>
+
+            <DrawingGroup>
+                <DrawingGroup.Children>
+
+                    <!-- Layer 1/<Path> Bounding Box-->
+                    <GeometryDrawing Geometry="F1 M 24.500,24.500 L 0.500,24.500 L 0.500,0.500 L 24.500,0.500 L 24.500,24.500 Z" Brush="Transparent">
+                    </GeometryDrawing>
+
+                    <DrawingGroup>
+                        <DrawingGroup.Children>
+
+                            <!-- Layer 1/<Group>/<Path> -->
+                            <GeometryDrawing Brush="#ffffffff" Geometry=" M 22.148,17.835 L 22.148,8.155 L 12.500,2.585 L 2.852,8.155 L 2.852,17.835 L 5.686,17.835 L 5.686,9.792 L 19.314,9.792 L 19.314,17.835 L 22.148,17.835 Z">
+                                <GeometryDrawing.Pen>
+                                    <Pen DashCap="Flat" Thickness="1.0" Brush="#ff000000" MiterLimit="1.0"/>
+                                </GeometryDrawing.Pen>
+                            </GeometryDrawing>
+
+                            <!-- Layer 1/<Group>/<Path> -->
+                            <GeometryDrawing Brush="#ffffff00" Geometry=" M 14.727,13.255 L 14.727,16.307 L 11.673,16.307 L 11.673,19.360 L 14.727,19.360 L 14.727,22.415 L 17.780,22.415 L 17.780,19.360 L 20.834,19.360 L 20.834,16.307 L 17.780,16.307 L 17.780,13.255 L 14.727,13.255 Z">
+                                <GeometryDrawing.Pen>
+                                    <Pen DashCap="Flat" Thickness="1.0" Brush="#ff000000" MiterLimit="1.0"/>
+                                </GeometryDrawing.Pen>
+                            </GeometryDrawing>
+
+                        </DrawingGroup.Children>
+                    </DrawingGroup>
+
+
+                </DrawingGroup.Children>
+            </DrawingGroup>
+
+        </DrawingImage.Drawing>
+    </DrawingImage>
+
+
+    <!-- Openings Layer: RAD tool -->
+    <DrawingImage x:Key="icon_toolbox_openings_addradtool">
+        <DrawingImage.Drawing>
+
+            <DrawingGroup>
+                <DrawingGroup.Children>
+
+                    <!-- Layer 1/<Path> Bounding Box-->
+                    <GeometryDrawing Geometry="F1 M 24.500,24.500 L 0.500,24.500 L 0.500,0.500 L 24.500,0.500 L 24.500,24.500 Z" Brush="Transparent">
+                    </GeometryDrawing>
+
+                    <!-- Layer 1/<Path> -->
+                    <GeometryDrawing Brush="#ffffffff" Geometry="F1 M 21.881,20.243 L 3.500,20.243 L 3.500,3.996 L 21.881,3.996 L 21.881,20.243 Z">
+                        <GeometryDrawing.Pen>
+                            <Pen DashCap="Flat" Thickness="1.0" Brush="#ff000000" MiterLimit="1.0"/>
+                        </GeometryDrawing.Pen>
+                    </GeometryDrawing>
+
+                    <DrawingGroup>
+                        <DrawingGroup.Children>
+
+                            <!-- Layer 1/<Group>/<Path> -->
+                            <GeometryDrawing Geometry="F1 M 4.500,6.085 L 20.500,6.085">
+                                <GeometryDrawing.Pen>
+                                    <Pen DashCap="Flat" Thickness="1.0" Brush="#ffb2b2b2" MiterLimit="1.0"/>
+                                </GeometryDrawing.Pen>
+                            </GeometryDrawing>
+
+                            <!-- Layer 1/<Group>/<Path> -->
+                            <GeometryDrawing Geometry="F1 M 4.500,8.085 L 20.500,8.085">
+                                <GeometryDrawing.Pen>
+                                    <Pen DashCap="Flat" Thickness="1.0" Brush="#ffb2b2b2" MiterLimit="1.0"/>
+                                </GeometryDrawing.Pen>
+                            </GeometryDrawing>
+
+                            <!-- Layer 1/<Group>/<Path> -->
+                            <GeometryDrawing Geometry="F1 M 4.500,10.085 L 20.500,10.085">
+                                <GeometryDrawing.Pen>
+                                    <Pen DashCap="Flat" Thickness="1.0" Brush="#ffb2b2b2" MiterLimit="1.0"/>
+                                </GeometryDrawing.Pen>
+                            </GeometryDrawing>
+
+                            <!-- Layer 1/<Group>/<Path> -->
+                            <GeometryDrawing Geometry="F1 M 4.500,12.085 L 20.500,12.085">
+                                <GeometryDrawing.Pen>
+                                    <Pen DashCap="Flat" Thickness="1.0" Brush="#ffb2b2b2" MiterLimit="1.0"/>
+                                </GeometryDrawing.Pen>
+                            </GeometryDrawing>
+
+                            <!-- Layer 1/<Group>/<Path> -->
+                            <GeometryDrawing Geometry="F1 M 4.500,14.085 L 20.500,14.085">
+                                <GeometryDrawing.Pen>
+                                    <Pen DashCap="Flat" Thickness="1.0" Brush="#ffb2b2b2" MiterLimit="1.0"/>
+                                </GeometryDrawing.Pen>
+                            </GeometryDrawing>
+
+                            <!-- Layer 1/<Group>/<Path> -->
+                            <GeometryDrawing Geometry="F1 M 4.500,16.085 L 20.500,16.085">
+                                <GeometryDrawing.Pen>
+                                    <Pen DashCap="Flat" Thickness="1.0" Brush="#ffb2b2b2" MiterLimit="1.0"/>
+                                </GeometryDrawing.Pen>
+                            </GeometryDrawing>
+
+                            <!-- Layer 1/<Group>/<Path> -->
+                            <GeometryDrawing Geometry="F1 M 4.500,18.085 L 20.500,18.085">
+                                <GeometryDrawing.Pen>
+                                    <Pen DashCap="Flat" Thickness="1.0" Brush="#ffb2b2b2" MiterLimit="1.0"/>
+                                </GeometryDrawing.Pen>
+                            </GeometryDrawing>
+
+                        </DrawingGroup.Children>
+                    </DrawingGroup>
+
+                    <!-- Layer 1/<Path> -->
+                    <GeometryDrawing Brush="#ffffff00" Geometry=" M 17.519,12.920 L 17.519,15.972 L 14.465,15.972 L 14.465,19.025 L 17.519,19.025 L 17.519,22.080 L 20.572,22.080 L 20.572,19.025 L 23.625,19.025 L 23.625,15.972 L 20.572,15.972 L 20.572,12.920 L 17.519,12.920 Z">
+                        <GeometryDrawing.Pen>
+                            <Pen DashCap="Flat" Thickness="1.0" Brush="#ff000000" MiterLimit="1.0"/>
+                        </GeometryDrawing.Pen>
+                    </GeometryDrawing>
+
+                    <!-- Layer 1/<Path> -->
+                    <GeometryDrawing Brush="#ff656565" Geometry=" M 15.055,14.421 L 9.944,14.421 L 9.944,15.184 L 15.055,15.184 L 15.055,14.421 Z"/>
+
+                </DrawingGroup.Children>
+            </DrawingGroup>
+
+        </DrawingImage.Drawing>
+    </DrawingImage>
+
+
+    <!-- Openings Layer: PA Door tool -->
+    <DrawingImage x:Key="icon_toolbox_openings_addpadoortool">
+        <DrawingImage.Drawing>
+
+            <DrawingGroup>
+                <DrawingGroup.Children>
+
+                    <!-- Layer 1/<Path> Bounding Box-->
+                    <GeometryDrawing Geometry="F1 M 24.500,24.500 L 0.500,24.500 L 0.500,0.500 L 24.500,0.500 L 24.500,24.500 Z" Brush="Transparent">
+                    </GeometryDrawing>
+
+                    <!-- Layer 1/<Path> -->
+                    <GeometryDrawing Brush="#ff4c4c4c" Geometry="F1 M 17.319,20.209 L 6.938,20.209 L 6.938,3.962 L 17.319,3.962 L 17.319,20.209 Z">
+                        <GeometryDrawing.Pen>
+                            <Pen DashCap="Flat" Thickness="1.0" Brush="#ff000000" MiterLimit="1.0"/>
+                        </GeometryDrawing.Pen>
+                    </GeometryDrawing>
+
+                    <!-- Layer 1/<Path> -->
+                    <GeometryDrawing Brush="#ffffffff" Geometry="F1 M 17.319,20.209 L 8.938,16.209 L 8.938,3.962 L 17.319,3.962 L 17.319,20.209 Z">
+                        <GeometryDrawing.Pen>
+                            <Pen DashCap="Flat" Thickness="1.0" Brush="#ff000000" MiterLimit="1.0"/>
+                        </GeometryDrawing.Pen>
+                    </GeometryDrawing>
+
+                    <!-- Layer 1/<Path> -->
+                    <GeometryDrawing Brush="#ffffff00" Geometry=" M 13.956,13.886 L 13.956,16.938 L 10.902,16.938 L 10.902,19.991 L 13.956,19.991 L 13.956,23.046 L 17.009,23.046 L 17.009,19.991 L 20.063,19.991 L 20.063,16.938 L 17.009,16.938 L 17.009,13.886 L 13.956,13.886 Z">
+                        <GeometryDrawing.Pen>
+                            <Pen DashCap="Flat" Thickness="1.0" Brush="#ff000000" MiterLimit="1.0"/>
+                        </GeometryDrawing.Pen>
+                    </GeometryDrawing>
+
+                    <DrawingGroup>
+                        <DrawingGroup.Children>
+
+                            <!-- Layer 1/<Group>/<Path> -->
+                            <GeometryDrawing Brush="#ffcbcbcb" Geometry="F1 M 10.159,10.459 C 10.159,11.012 9.886,11.459 9.548,11.459 C 9.211,11.459 8.938,11.012 8.938,10.459 C 8.938,9.906 9.211,9.459 9.548,9.459 C 9.886,9.459 10.159,9.906 10.159,10.459 Z"/>
+
+                            <!-- Layer 1/<Group>/<Path> -->
+                            <GeometryDrawing Geometry="F1 M 10.292,9.459 L 9.548,9.459 C 9.886,9.459 10.159,9.906 10.159,10.459 C 10.159,11.012 9.886,11.459 9.548,11.459 L 10.292,11.459 C 10.629,11.459 10.902,11.012 10.902,10.459 C 10.902,9.906 10.629,9.459 10.292,9.459 Z">
+                                <GeometryDrawing.Brush>
+                                    <LinearGradientBrush MappingMode="Absolute" StartPoint="9.725,590.854" EndPoint="9.725,589.125">
+                                        <LinearGradientBrush.GradientStops>
+                                            <GradientStop Offset="0.00" Color="#ffd9d9d9"/>
+                                            <GradientStop Offset="0.16" Color="#ffefefef"/>
+                                            <GradientStop Offset="0.56" Color="#ff888888"/>
+                                            <GradientStop Offset="1.00" Color="#ff212121"/>
+                                        </LinearGradientBrush.GradientStops>
+                                        <LinearGradientBrush.Transform>
+                                            <MatrixTransform Matrix="1.000,0.000,-0.000,-1.000,0.500,600.500" />
+                                        </LinearGradientBrush.Transform>
+                                    </LinearGradientBrush>
+                                </GeometryDrawing.Brush>
+                            </GeometryDrawing>
+
+                        </DrawingGroup.Children>
+                    </DrawingGroup>
+
+                </DrawingGroup.Children>
+            </DrawingGroup>
+
+        </DrawingImage.Drawing>
+    </DrawingImage>
+
+    <!-- Openings Layer: Window tool -->
+    <DrawingImage x:Key="icon_toolbox_openings_addwindowtool">
+        <DrawingImage.Drawing>
+
+            <DrawingGroup>
+                <DrawingGroup.Children>
+
+                    <!-- Layer 1/<Path> Bounding Box-->
+                    <GeometryDrawing Geometry="F1 M 24.500,24.500 L 0.500,24.500 L 0.500,0.500 L 24.500,0.500 L 24.500,24.500 Z" Brush="Transparent">
+                    </GeometryDrawing>
+
+                    <!-- Layer 1/<Path> -->
+                    <GeometryDrawing Geometry="F1 M 20.256,18.205 L 4.292,18.205 L 4.292,7.334 L 20.256,7.334 L 20.256,18.205 Z">
+                        <GeometryDrawing.Brush>
+                            <LinearGradientBrush MappingMode="Absolute" StartPoint="11.774,592.416" EndPoint="11.774,582.284">
+                                <LinearGradientBrush.GradientStops>
+                                    <GradientStop Offset="0.00" Color="#ffd9d9d9"/>
+                                    <GradientStop Offset="0.69" Color="#ffffffff"/>
+                                    <GradientStop Offset="0.69" Color="#ffd7d7d7"/>
+                                    <GradientStop Offset="0.69" Color="#ffb0b0b0"/>
+                                    <GradientStop Offset="1.00" Color="#ff212121"/>
+                                </LinearGradientBrush.GradientStops>
+                                <LinearGradientBrush.Transform>
+                                    <MatrixTransform Matrix="1.000,0.000,-0.000,-1.000,0.500,600.500" />
+                                </LinearGradientBrush.Transform>
+                            </LinearGradientBrush>
+                        </GeometryDrawing.Brush>
+                        <GeometryDrawing.Pen>
+                            <Pen DashCap="Flat" Thickness="1.0" Brush="#ff000000" MiterLimit="1.0"/>
+                        </GeometryDrawing.Pen>
+                    </GeometryDrawing>
+
+                    <!-- Layer 1/<Path> -->
+                    <GeometryDrawing Brush="#ffffff00" Geometry=" M 16.894,11.882 L 16.894,14.934 L 13.840,14.934 L 13.840,17.987 L 16.894,17.987 L 16.894,21.042 L 19.947,21.042 L 19.947,17.987 L 23.000,17.987 L 23.000,14.934 L 19.947,14.934 L 19.947,11.882 L 16.894,11.882 Z">
+                        <GeometryDrawing.Pen>
+                            <Pen DashCap="Flat" Thickness="1.0" Brush="#ff000000" MiterLimit="1.0"/>
+                        </GeometryDrawing.Pen>
+                    </GeometryDrawing>
+
+                    <!-- Layer 1/<Path> -->
+                    <GeometryDrawing Geometry="F1 M 12.229,7.334 L 12.229,18.205">
+                        <GeometryDrawing.Pen>
+                            <Pen DashCap="Flat" Thickness="1.0" Brush="#ff000000" MiterLimit="1.0"/>
+                        </GeometryDrawing.Pen>
+                    </GeometryDrawing>
+
+                </DrawingGroup.Children>
+            </DrawingGroup>
+
+        </DrawingImage.Drawing>
+    </DrawingImage>
+
+    <!-- Openings Layer: Hole tool -->
+    <DrawingImage x:Key="icon_toolbox_openings_addholetool">
+        <DrawingImage.Drawing>
+
+            <DrawingGroup>
+                <DrawingGroup.Children>
+
+                    <!-- Layer 1/<Path> Bounding Box-->
+                    <GeometryDrawing Geometry="F1 M 24.500,24.500 L 0.500,24.500 L 0.500,0.500 L 24.500,0.500 L 24.500,24.500 Z" Brush="Transparent">
+                    </GeometryDrawing>
+
+                    <!-- Layer 1/<Path> -->
+                    <GeometryDrawing Geometry="F1 M 20.256,19.580 L 4.292,19.580 L 4.292,4.709 L 20.256,4.709 L 20.256,19.580 Z">
+                        <GeometryDrawing.Brush>
+                            <RadialGradientBrush MappingMode="Absolute" GradientOrigin="26.533,577.798" Center="19.524,581.858" RadiusX="22.726" RadiusY="22.726">
+                                <RadialGradientBrush.GradientStops>
+                                    <GradientStop Offset="0.00" Color="#ffc3c3c3"/>
+                                    <GradientStop Offset="1.00" Color="#ff212121"/>
+                                </RadialGradientBrush.GradientStops>
+                                <RadialGradientBrush.Transform>
+                                    <MatrixTransform Matrix="1.000,0.000,-0.000,-1.000,0.500,600.500" />
+                                </RadialGradientBrush.Transform>
+                            </RadialGradientBrush>
+                        </GeometryDrawing.Brush>
+                        <GeometryDrawing.Pen>
+                            <Pen DashCap="Flat" Thickness="1.0" Brush="#ff000000" MiterLimit="1.0"/>
+                        </GeometryDrawing.Pen>
+                    </GeometryDrawing>
+
+                    <!-- Layer 1/<Path> -->
+                    <GeometryDrawing Brush="#ffffff00" Geometry=" M 16.894,13.257 L 16.894,16.309 L 13.840,16.309 L 13.840,19.362 L 16.894,19.362 L 16.894,22.417 L 19.947,22.417 L 19.947,19.362 L 23.000,19.362 L 23.000,16.309 L 19.947,16.309 L 19.947,13.257 L 16.894,13.257 Z">
+                        <GeometryDrawing.Pen>
+                            <Pen DashCap="Flat" Thickness="1.0" Brush="#ff000000" MiterLimit="1.0"/>
+                        </GeometryDrawing.Pen>
+                    </GeometryDrawing>
+
+                </DrawingGroup.Children>
+            </DrawingGroup>
+
+        </DrawingImage.Drawing>
+    </DrawingImage>
+
+
+
+    <!-- Common: Button: Elevation View Colour Mode Toggle -->
+    <DrawingImage x:Key="icon_toolbox_openings_addslidingglassdoortool">
+        <DrawingImage.Drawing>
+
+            <DrawingGroup>
+                <DrawingGroup.Children>
+
+                    <!-- Layer 1/<Path> Bounding Box-->
+                    <GeometryDrawing Geometry="F1 M 24.500,24.500 L 0.500,24.500 L 0.500,0.500 L 24.500,0.500 L 24.500,24.500 Z" Brush="Transparent">
+                    </GeometryDrawing>
+
+                    <!-- Layer 1/<Path> -->
+                    <GeometryDrawing Geometry="F1 M 20.256,20.245 L 4.292,20.245 L 4.292,4.374 L 20.256,4.374 L 20.256,20.245 Z">
+                        <GeometryDrawing.Brush>
+                            <LinearGradientBrush MappingMode="Absolute" StartPoint="11.774,595.031" EndPoint="11.774,580.239">
+                                <LinearGradientBrush.GradientStops>
+                                    <GradientStop Offset="0.00" Color="#ffd9d9d9"/>
+                                    <GradientStop Offset="0.69" Color="#ffffffff"/>
+                                    <GradientStop Offset="0.69" Color="#ffd7d7d7"/>
+                                    <GradientStop Offset="0.69" Color="#ffb0b0b0"/>
+                                    <GradientStop Offset="1.00" Color="#ff212121"/>
+                                </LinearGradientBrush.GradientStops>
+                                <LinearGradientBrush.Transform>
+                                    <MatrixTransform Matrix="1.000,0.000,-0.000,-1.000,0.500,600.500" />
+                                </LinearGradientBrush.Transform>
+                            </LinearGradientBrush>
+                        </GeometryDrawing.Brush>
+                        <GeometryDrawing.Pen>
+                            <Pen DashCap="Flat" Thickness="1.0" Brush="#ff000000" MiterLimit="1.0"/>
+                        </GeometryDrawing.Pen>
+                    </GeometryDrawing>
+
+                    <!-- Layer 1/<Path> -->
+                    <GeometryDrawing Brush="#ffffff00" Geometry=" M 16.894,11.922 L 16.894,14.974 L 13.840,14.974 L 13.840,18.027 L 16.894,18.027 L 16.894,21.082 L 19.947,21.082 L 19.947,18.027 L 23.000,18.027 L 23.000,14.974 L 19.947,14.974 L 19.947,11.922 L 16.894,11.922 Z">
+                        <GeometryDrawing.Pen>
+                            <Pen DashCap="Flat" Thickness="1.0" Brush="#ff000000" MiterLimit="1.0"/>
+                        </GeometryDrawing.Pen>
+                    </GeometryDrawing>
+
+                    <!-- Layer 1/<Path> -->
+                    <GeometryDrawing Geometry="F1 M 12.229,4.374 L 12.229,20.245">
+                        <GeometryDrawing.Pen>
+                            <Pen DashCap="Flat" Thickness="1.0" Brush="#ff000000" MiterLimit="1.0"/>
+                        </GeometryDrawing.Pen>
+                    </GeometryDrawing>
+
+                    <!-- Layer 1/<Path> -->
+                    <GeometryDrawing Geometry="F1 M 4.292,11.501 L 5.875,11.501 L 5.875,14.542 L 4.292,14.542">
+                        <GeometryDrawing.Pen>
+                            <Pen DashCap="Flat" Thickness="1.0" Brush="#ff000000" MiterLimit="1.0"/>
+                        </GeometryDrawing.Pen>
+                    </GeometryDrawing>
+
+                </DrawingGroup.Children>
+            </DrawingGroup>
+
+        </DrawingImage.Drawing>
+    </DrawingImage>
+
+
+</ResourceDictionary>

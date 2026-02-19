@@ -1,0 +1,58 @@
+﻿<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+    <Style TargetType="{x:Type Border}" x:Key="Border_Header">
+        <Setter Property="BorderBrush" Value="Black" />
+        <Setter Property="BorderThickness" Value="0,0,0,1" />
+        <Setter Property="Background" Value="White" />
+    </Style>
+
+    <Style TargetType="{x:Type Border}" x:Key="Border_Group">
+        <Setter Property="Background" Value="#10000000" /> <!-- Formerly #DDDDDD -->
+        <Setter Property="Opacity" Value="0.8" />
+        <Setter Property="CornerRadius" Value="5" /> <!-- Formerly 10-->
+    </Style>
+
+    <Style TargetType="{x:Type TextBlock}" x:Key="TextBlock_HeadingL1">
+        <Setter Property="VerticalAlignment" Value="Bottom" />
+        <Setter Property="Margin" Value="10,0,0,0" />
+
+        <Setter Property="FontFamily" Value="AvantGarde Bk BT,Century Gothic,Avian,Arial" />
+        <Setter Property="FontSize" Value="44px" />
+        <Setter Property="Foreground" Value="#888888" />
+    </Style>
+
+
+    <Style TargetType="{x:Type TextBlock}" x:Key="TextBlock_HeadingWithTaglineL1" BasedOn="{StaticResource TextBlock_HeadingL1}">
+        <Setter Property="Margin" Value="10,0,0,20" />
+    </Style>
+
+
+    <Style TargetType="{x:Type TextBlock}" x:Key="TextBlock_HeadingL2">
+        <Setter Property="Height" Value="24px" />
+        <Setter Property="Margin" Value="0,5,0,0" />
+
+        <Setter Property="FontFamily" Value="AvantGarde Bk BT,Century Gothic,Avian,Arial" />
+        <Setter Property="FontSize" Value="18px" />
+        <Setter Property="Foreground" Value="#888888" />
+    </Style>
+
+    <Style TargetType="{x:Type TextBlock}" x:Key="TextBlock_Tagline">
+        <Setter Property="Margin" Value="11,0,0,3" />
+        <Setter Property="VerticalAlignment" Value="Bottom" />
+
+        <Setter Property="FontFamily" Value="AvantGarde Bk BT,Century Gothic,Avian,Arial" />
+        <Setter Property="FontSize" Value="16px" />
+        <Setter Property="Foreground" Value="#999999" />
+
+    </Style>
+
+    <Style TargetType="{x:Type Grid}" x:Key="Grid_DocumentPage">
+        <Setter Property="Background" Value="{StaticResource Gradient_DocumentBackground}" />
+    </Style>
+
+    <Style TargetType="{x:Type Button}" BasedOn="{StaticResource ButtonDefaultStyle}">
+        <Setter Property="Padding" Value="10,5,10,5"/>
+    </Style>
+
+</ResourceDictionary>

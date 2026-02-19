@@ -1,0 +1,50 @@
+﻿<UserControl x:Class="ForeSite.Presentation.DocumentControls.ContactEditor"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             xmlns:rscmf="clr-namespace:Resolv.CMF.UI.WPF;assembly=ResolvCMF.UI.WPF"
+             xmlns:fee="clr-namespace:ForeSite.Presentation.Controls.EntityEditors"
+             mc:Ignorable="d" 
+             d:DesignHeight="600" d:DesignWidth="800"
+             DataContext="{Binding RelativeSource={RelativeSource Self}}">
+        <Grid Background="{StaticResource Gradient_DocumentBackground}">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="50"></RowDefinition>
+                <RowDefinition Height="*"></RowDefinition>
+            </Grid.RowDefinitions>
+
+            <rscmf:ValueEditorController x:Name="contactEditorController"/>
+            
+            <Border Grid.Row="0" Background="White">
+                <TextBlock VerticalAlignment="Bottom" FontFamily="AvantGarde Bk BT,Arial" FontSize="28pt" Foreground="Gray" Margin="10,0,0,0">contact details</TextBlock>
+            </Border>
+
+            <TabControl 
+            Grid.Row="1"
+            Grid.RowSpan="2" 
+            Name="tcPages" 
+            BorderBrush="Transparent" BorderThickness="0" 
+            Style="{StaticResource TabControlStyle_DocumentViewer}" 
+            ItemContainerStyle="{StaticResource TabItemStyle_DocumentViewer}"
+            VerticalAlignment="Stretch"
+            >
+                <TabItem Header="basic details" IsSelected="True">
+                <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Hidden" VerticalAlignment="Stretch" HorizontalAlignment="Stretch">
+                    <fee:ContactDetailsEditor x:Name="ctlContactDetails" VerticalAlignment="Top" Height="Auto" Margin="10,0,10,10"></fee:ContactDetailsEditor>
+                </ScrollViewer>
+                </TabItem>
+                <TabItem Header="notes" IsSelected="False">
+                    <Grid>
+
+                    </Grid>
+                </TabItem>
+                <TabItem Header="related projects" IsSelected="False">
+                    <Grid>
+
+                    </Grid>
+                </TabItem>
+            </TabControl>
+
+        </Grid>
+</UserControl>

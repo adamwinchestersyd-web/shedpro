@@ -1,0 +1,69 @@
+﻿<UserControl x:Class="ForeSite.Presentation.DocumentControls.HomePageViewer"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+    xmlns:fs="clr-namespace:ForeSite" 
+    xmlns:Presentation="clr-namespace:ForeSite.Presentation" 
+    mc:Ignorable="d" 
+    d:DesignWidth="800"
+    d:DesignHeight="500"
+    DataContext="{Binding RelativeSource={RelativeSource Self}}"
+    >
+    <UserControl.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <!-- Use this if it's possible to fix designer support. Much more memory efficient! -->
+                <!-- <Presentation:SharedResourceDictionary Source="pack://application:,,,/ForeSite;component/Resources/Styles/Form.xaml" /> -->
+
+                <ResourceDictionary Source="/Resources/Styles/Form.xaml"/>
+            </ResourceDictionary.MergedDictionaries>
+
+            <!-- May need a dummy style if problems are encountered referencing styles in the merged dictionary -->
+            <!-- <Style TargetType="{x:Type Rectangle}" /> -->
+        </ResourceDictionary>
+    </UserControl.Resources>
+
+    <Grid Style="{StaticResource Grid_DocumentPage}">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="75"></RowDefinition>
+            <RowDefinition Height="*"></RowDefinition>
+        </Grid.RowDefinitions>
+
+        <Border Grid.Row="0" Style="{StaticResource Border_Header}">
+            <TextBlock Style="{StaticResource TextBlock_HeadingL1}">home</TextBlock>
+        </Border>
+
+        <Grid Grid.Row="1" Margin="5">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="50*" />
+                <ColumnDefinition Width="20*"/>
+                <ColumnDefinition Width="30*" MinWidth="300" />
+            </Grid.ColumnDefinitions>
+
+            <StackPanel Orientation="Vertical">
+                <TextBlock Style="{StaticResource TextBlock_HeadingL2}" Margin="5,5,0,0">actions</TextBlock>
+                <Border Style="{StaticResource Border_Group}">
+                    <StackPanel Margin="5" Orientation="Vertical">
+                        <Button Padding="5" Command="fs:App.NewProjectWizardCommand">Begin a New Project ...</Button>
+                        <Button Padding="5" Margin="0,10,0,0" Command="fs:App.NewSearchCommand">Find Existing Project ...</Button>
+                    </StackPanel>
+                </Border>
+            </StackPanel>
+
+            <StackPanel Orientation="Vertical" Grid.Column="2">
+                <TextBlock Style="{StaticResource TextBlock_HeadingL2}" Margin="5,5,0,0" Text=" "></TextBlock>
+                <Border Style="{StaticResource Border_Group}">
+                    <StackPanel Margin="5" Orientation="Vertical">
+                        <TextBlock Style="{StaticResource TextBlock_HeadingL2}" Margin="0,5,0,0" Text="{Binding Path=Environment.CurrentUser.Title}"></TextBlock>
+                        <TextBlock Margin="0,0,0,15" Text="{Binding Path=Environment.CurrentUserSessionDomain.Title}"></TextBlock>
+                        <Button Padding="5" Command="fs:App.CurrentUserDetailsCommand">Edit My Details</Button>
+                        <Button Padding="5" Margin="0,10,0,0" Command="fs:App.ExitCommand" Background="Red">Log Out</Button>
+
+                        <TextBlock TextWrapping="Wrap" Margin="0,10,0,0" FontSize="10" Foreground="#666666" Text="Note: Changes to your details may only be visible after you log out and then back in again."></TextBlock>
+                    </StackPanel>
+                </Border>
+            </StackPanel>
+        </Grid>
+    </Grid>
+</UserControl>

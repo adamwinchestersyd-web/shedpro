@@ -1,0 +1,59 @@
+﻿<Window x:Class="Resolv.CMF.UI.WPF.AccessControl.AclEditorWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:local="clr-namespace:Resolv.CMF.UI.WPF.AccessControl"
+        xmlns:rswpf="clr-namespace:Resolv.WPF;assembly=Resolv.WPF"
+        xmlns:cmf="clr-namespace:Resolv.CMF.UI.WPF"
+        Title="Edit Permissions" Height="400" Width="600"
+        Background="{DynamicResource {x:Static SystemColors.ControlBrushKey}}"
+    >
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" MinHeight="60" />
+            <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+        
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="*" />
+            <ColumnDefinition Width="Auto" />
+        </Grid.ColumnDefinitions>
+
+
+        <Rectangle Grid.Row="0" Grid.ColumnSpan="2"  Fill="White"></Rectangle>
+        <Separator Grid.Row="1" Grid.ColumnSpan="2"  VerticalAlignment="Top" Style="{DynamicResource {x:Static rswpf:Resources.EtchedSeparatorStyleKey}}" />
+        
+        
+        <cmf:CMFObjectDetails x:Name="ctlTargetDetails" Grid.ColumnSpan="2" Margin="10,10,10,5"></cmf:CMFObjectDetails>
+
+        <TabControl Grid.Row="1" Grid.ColumnSpan="2" Margin="10,10,10,7">
+            <TabItem>
+                <TabItem.Header>Edit Permissions</TabItem.Header>
+                <TabItem.Content>
+                    <local:AclEditor Grid.Row="1" Grid.ColumnSpan="2"  x:Name="ctlAclEditor" Margin="10,10,10,7"></local:AclEditor>
+                </TabItem.Content>
+            </TabItem>
+            <TabItem>
+                <TabItem.Header>View Effective Permissions</TabItem.Header>
+                <TabItem.Content>
+                    <local:EffectivePermissionsViewer x:Name="ctlEffectivePermissionsViewer"></local:EffectivePermissionsViewer>
+                </TabItem.Content>
+            </TabItem>
+        </TabControl>
+
+
+        <Separator Grid.Row="1" Grid.ColumnSpan="2" VerticalAlignment="Bottom" Style="{DynamicResource {x:Static rswpf:Resources.EtchedSeparatorStyleKey}}" />
+
+        <!--
+        <StackPanel Grid.Row="2" Grid.Column="0" Orientation="Horizontal" Margin="0,10,0,10" HorizontalAlignment="Left" x:Name="pnlActions">
+            <Button x:Name="btParents" Padding="20 3" Margin="10 0 0 0" Click="btParents_Click">Parent Permissions ...</Button>
+        </StackPanel>
+        -->
+        
+        <StackPanel Grid.Row="2" Grid.Column="1" Orientation="Horizontal" Margin="0,10,10,10" HorizontalAlignment="Right" x:Name="pnlOkCancel">
+            <Button x:Name="btOk" Padding="20 3" Margin="10 0 0 0" Click="btOk_Click">OK</Button>
+            <Button x:Name="btCancel" Padding="20 3" Margin="10 0 0 0" Click="btCancel_Click">Cancel</Button>
+            <!-- <Button x:Name="btClose" Padding="20 3" Margin="10 0 0 0" Click="btClose_Click">Close</Button> -->
+        </StackPanel>
+    </Grid>
+</Window>

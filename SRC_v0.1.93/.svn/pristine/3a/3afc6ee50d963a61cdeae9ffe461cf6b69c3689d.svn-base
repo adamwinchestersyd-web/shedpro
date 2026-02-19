@@ -1,0 +1,156 @@
+﻿<UserControl x:Class="ForeSite.Presentation.Controls.Report.TitleBlockStacked"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    BorderBrush="Black" BorderThickness="1" FontSize="11" 
+    mc:Ignorable="d" xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+    d:DesignHeight="140" d:DesignWidth="882"
+    >
+    
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="Auto" MinWidth="150" />
+            <ColumnDefinition Width="Auto" MinWidth="180" />
+            <ColumnDefinition Width="*" MinWidth="150" />
+        </Grid.ColumnDefinitions>
+
+        <!-- ROW 1: Logo and Notes -->
+        <!-- Logo -->
+        <Image 
+                Stretch="Uniform" 
+                Grid.Row="0" Grid.Column="0"
+                Margin="10 10 10 10" 
+                MaxWidth="180"
+                MinWidth="130"
+                Source="{Binding Path=Organization.LogoImageEffective}" HorizontalAlignment="Center" VerticalAlignment="Stretch"
+            />
+        <Border BorderThickness="0 0 1 0" BorderBrush="Black" Grid.Row="0" Grid.Column="0" Grid.RowSpan="2" />
+
+        <Grid x:Name="Footnotes" Margin="0" Grid.Row="0" Grid.Column="1" Grid.ColumnSpan="2" Visibility="{Binding Path=FootnotesVisibility, FallbackValue=Visible}">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*" />
+            </Grid.ColumnDefinitions>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="*" />
+            </Grid.RowDefinitions>
+
+            <Label Grid.Row="0" Grid.Column="0" x:Name="lblFootnotes" Padding="0" Margin="5 2 10 0" FontWeight="Bold" VerticalAlignment="Top">Drawing Notes</Label>
+            <TextBlock x:Name="txtFootnotes" Margin="5 2 5 10" VerticalAlignment="Top" Grid.Row="1" Grid.Column="0" TextWrapping="Wrap" Text="{Binding Path=Footnotes.Text, FallbackValue='There are no drawing Notes'}"></TextBlock>
+        </Grid>
+
+        <!-- Horizontal Line -->
+        <Border BorderThickness="0 0 0 1" BorderBrush="Black" Grid.Row="0" Grid.Column="0" Grid.ColumnSpan="3" />
+
+
+        <!-- ROW 2: 3 Columns of data -->
+        <Border BorderThickness="0 0 1 0" BorderBrush="Black" Grid.Row="1" Grid.Column="0" />
+        <Border BorderThickness="0 0 1 0" BorderBrush="Black" Grid.Row="1" Grid.Column="1" />
+
+        <!-- Column 1: Agent -->
+        <Grid Grid.Row="1" Grid.Column="0">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto" MinHeight="25"></RowDefinition>
+
+                <RowDefinition Height="Auto" MinHeight="50"></RowDefinition>
+                <RowDefinition Height="*"></RowDefinition>
+
+            </Grid.RowDefinitions>
+
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="5" />
+                <ColumnDefinition Width="Auto" />
+                <ColumnDefinition Width="5" />
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="5" />
+            </Grid.ColumnDefinitions>
+
+            <!-- Agent Representative Details -->
+            <TextBlock Grid.Row="0" Grid.Column="1" Text="Consultant" FontWeight="bold"  />
+            <TextBlock Grid.Row="0" Grid.Column="3" Text="{Binding Path=Project.Staff.Title}" />
+            
+            <!-- Agent Details -->
+            <TextBlock Grid.Row="1" Grid.Column="1" Text="Agent" FontWeight="bold"  />
+            <TextBlock Grid.Row="1" Grid.Column="3" Text="{Binding Path=Project.AgentDetailsCompact}" />
+
+
+
+
+        </Grid>
+        
+        <!-- Column 2: Project + Customer -->
+        <Grid Grid.Row="1" Grid.Column="1">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="25"></RowDefinition>
+                <RowDefinition Height="25"></RowDefinition>
+                <RowDefinition Height="Auto" MinHeight="25"></RowDefinition>
+                <RowDefinition Height="*"></RowDefinition>
+
+            </Grid.RowDefinitions>
+
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="5" />
+                <ColumnDefinition Width="Auto" />
+                <ColumnDefinition Width="5" />
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="5" />
+            </Grid.ColumnDefinitions>
+
+            <!-- Project Details -->
+            <TextBlock Grid.Row="0" Grid.Column="1" Text="Project" FontWeight="bold"  />
+            <TextBlock Grid.Row="0" Grid.Column="3" Text="{Binding Path=Project.Title}" />
+
+            <!-- Client Name -->
+            <Border Grid.Row="1" Grid.ColumnSpan="5" BorderThickness="0 1 0 0" BorderBrush="Black" />
+            <TextBlock Grid.Row="1" Grid.Column="1" Text="Customer" FontWeight="bold"  />
+            <TextBlock Grid.Row="1" Grid.Column="3" Text="{Binding Path=Project.Customer.Title}" />
+
+            <!-- Address Details -->
+            <Border Grid.Row="2" Grid.ColumnSpan="5" BorderThickness="0 1 0 0" BorderBrush="Black" />
+            <TextBlock Grid.Row="2" Grid.Column="1" Text="Site Address" FontWeight="bold" />
+            <TextBlock Grid.Row="2" Grid.Column="3" Text="{Binding Path=Project.Address.ContentCompact, FallbackValue='123 Country Lane'}" />
+        </Grid>
+
+        <!-- Column 3: Design + Section -->
+        <Grid Grid.Row="1" Grid.Column="2">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="25"></RowDefinition>
+                <RowDefinition Height="Auto"></RowDefinition>
+                <RowDefinition Height="Auto"></RowDefinition>
+                <RowDefinition Height="*"></RowDefinition>
+            </Grid.RowDefinitions>
+
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="5" />
+                <ColumnDefinition Width="Auto" />
+                <ColumnDefinition Width="5" />
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="5" MinWidth="5" />
+            </Grid.ColumnDefinitions>
+
+
+            <!-- Design Name -->
+
+            <TextBlock Grid.Row="0" Grid.Column="1" Text="Design" FontWeight="bold"  />
+            <TextBlock Grid.Row="0" Grid.Column="3" Text="{Binding Path=BuildingDesign.Title}" Padding="0,0,1,0" />
+
+
+            <Border Grid.Row="1" Grid.ColumnSpan="5" BorderThickness="0 1 0 0" BorderBrush="Black" Visibility="{Binding Path=PageInfo.ContractNumberVisibility, FallbackValue=Collapsed}" />
+            <TextBlock Grid.Row="1" Grid.Column="1" Text="Contract" FontWeight="bold" MinHeight="25" Visibility="{Binding Path=PageInfo.ContractNumberVisibility, FallbackValue=Collapsed}" />
+            <TextBlock Grid.Row="1" Grid.Column="3" Text="{Binding Path=PageInfo.ContractNumber}" Padding="0,0,1,0" MinHeight="25" Visibility="{Binding Path=PageInfo.ContractNumberVisibility, FallbackValue=Collapsed}" />
+
+            <!-- Section ("Building Drawings" ) -->
+            <Border Grid.Row="2" Grid.ColumnSpan="5" BorderThickness="0 1 0 0" BorderBrush="Black" />
+            <TextBlock Grid.Row="2" Grid.Column="1" Text="Section" FontWeight="bold" />
+            <TextBlock Grid.Row="2" Grid.Column="3" Text="{Binding Path=PageInfo.SectionTitle}" Padding="0,0,1,0" />
+            <TextBlock Grid.Row="3" Grid.Column="3" Text="{Binding Path=PageInfo.SectionPageNumberFormatted}" Padding="0,0,1,0" />
+        </Grid>
+
+    </Grid>
+    
+    
+</UserControl>

@@ -1,0 +1,236 @@
+﻿<UserControl x:Class="ForeSite.Presentation.DocumentControls.ProjectViewer"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             xmlns:rscmf="clr-namespace:Resolv.CMF.UI.WPF;assembly=ResolvCMF.UI.WPF"
+             xmlns:rscmfve="clr-namespace:Resolv.CMF.UI.WPF.ValueEditors;assembly=ResolvCMF.UI.WPF"
+             mc:Ignorable="d" 
+             d:DesignHeight="600" d:DesignWidth="800"
+             DataContext="{Binding RelativeSource={RelativeSource Self}}">
+    
+    <UserControl.Resources>
+        <rscmf:ContactTypeVisibilityConverter x:Key="ContactTypeVisibilityConverter"/>
+    </UserControl.Resources>
+    
+    <Grid Background="{StaticResource Gradient_DocumentBackground}">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="50"></RowDefinition>
+            <RowDefinition Height="*"></RowDefinition>
+        </Grid.RowDefinitions>
+
+
+        <rscmf:ValueEditorController x:Name="controller"/>
+
+        <Border Grid.Row="0" Background="White">
+            <TextBlock VerticalAlignment="Bottom" FontFamily="AvantGarde Bk BT,Arial" FontSize="28pt" Foreground="Gray" Margin="10,0,0,0">project details</TextBlock>
+        </Border>
+
+        <TabControl 
+            Grid.Row="1"
+            Grid.RowSpan="2" 
+            Name="tcWindows" 
+            BorderBrush="Transparent" BorderThickness="0" 
+            TabStripPlacement="Bottom" 
+            Style="{StaticResource TabControlStyle_DocumentViewer}" 
+            ItemContainerStyle="{StaticResource TabItemStyle_DocumentViewer}"
+            >
+            <TabItem Header="basic details" IsSelected="True">
+                <Grid Margin="10">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"></RowDefinition>
+                        <RowDefinition Height="Auto"></RowDefinition>
+                        <RowDefinition Height="*"></RowDefinition>
+                        <RowDefinition Height="Auto"></RowDefinition>
+                    </Grid.RowDefinitions>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="50*"></ColumnDefinition>
+                        <ColumnDefinition Width="15"></ColumnDefinition>
+                        <ColumnDefinition Width="50*"></ColumnDefinition>
+                    </Grid.ColumnDefinitions>
+
+
+                    <StackPanel Orientation="Vertical">
+                        <Label Margin="0,10,0,0" FontWeight="DemiBold" Padding="0,1,0,2">Project Name</Label>
+
+                        <rscmf:ValueEditorTextBox x:Name="txtLabel" 
+                            rscmf:ValueEditorController.ControllerName="controller" 
+                            rscmf:ValueEditorController.BoundPropertyName="Meta.Title">
+                            <rscmf:ValueEditorTextBox.InputHandler>
+                                <rscmf:TextboxInputHandlerDefault />
+                            </rscmf:ValueEditorTextBox.InputHandler>
+                        </rscmf:ValueEditorTextBox>
+
+
+                        <Label Margin="0,10,0,0" FontWeight="DemiBold" Padding="0,1,0,2">Site Address</Label>
+                        <rscmfve:ValueEditorAddress 
+                            x:Name="ctlAddress" 
+                            rscmf:ValueEditorController.ControllerName="controller" 
+                            rscmf:ValueEditorController.BoundPropertyName="ForeSite.Project.Address" 
+                        />
+
+                        <Label Margin="0,10,0,0" FontWeight="DemiBold" Padding="0,1,0,2">Delivery Region</Label>
+                        <ComboBox></ComboBox>
+
+                    </StackPanel>
+                    <StackPanel Orientation="Vertical" Grid.Column="2" Grid.Row="0">
+                        <Label Margin="0,10,0,0" FontWeight="DemiBold" Padding="0,1,0,2">Project Code</Label>
+                        <rscmf:ValueEditorTextBox x:Name="txtCode" 
+                            rscmf:ValueEditorController.ControllerName="controller" 
+                            rscmf:ValueEditorController.BoundPropertyName="ForeSite.Project.Code">
+                            <rscmf:ValueEditorTextBox.InputHandler>
+                                <rscmf:TextboxInputHandlerDefault />
+                            </rscmf:ValueEditorTextBox.InputHandler>
+                        </rscmf:ValueEditorTextBox>
+
+
+
+
+                        <Label Margin="0,10,0,0" FontWeight="DemiBold" Padding="0,1,0,2">Customer</Label>
+                        <Grid Height="24">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="50*"></ColumnDefinition>
+                                <ColumnDefinition Width="10"></ColumnDefinition>
+                                <ColumnDefinition Width="Auto"></ColumnDefinition>
+                            </Grid.ColumnDefinitions>
+
+                            <rscmf:ValueEditorContactSelector x:Name="customerSelector" Grid.Column="0"
+                                rscmf:ValueEditorController.ControllerName="controller" 
+                                rscmf:ValueEditorController.BoundPropertyName="ForeSite.Project.Customer"/>
+                            <Button x:Name="btNewCustomer" Grid.Column="2" Padding="10,3,10,3" Click="btNewCustomer_Click">New ...</Button>
+                        </Grid>
+
+                        <Label Margin="0,10,0,0" FontWeight="DemiBold" Padding="0,1,0,2">Customer Liason</Label>
+                        <Grid Height="24">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="50*"></ColumnDefinition>
+                                <ColumnDefinition Width="10"></ColumnDefinition>
+                                <ColumnDefinition Width="Auto"></ColumnDefinition>
+                            </Grid.ColumnDefinitions>
+
+                            <rscmf:ValueEditorContactSelector x:Name="liaisonSelector" Grid.Column="0"
+                                rscmf:ValueEditorController.LinkedPropertyName="ForeSite.Project.Customer"
+                                rscmf:ValueEditorController.ControllerName="controller" 
+                                rscmf:ValueEditorController.BoundPropertyName="ForeSite.Project.Liaison"
+                                />
+                            
+                            <Button x:Name="btNewLiaison" Grid.Column="2" Padding="10,3,10,3" Click="btNewLiaison_Click">New ...</Button>
+                        </Grid>
+
+                        <Label Margin="0,10,0,0" FontWeight="DemiBold" Padding="0,1,0,2">Agent</Label>
+                        <rscmf:EntityReferenceComboBox
+                            x:Name="cboDomain"
+                            rscmf:ValueEditorController.BoundPropertyName="Entity.Domain"
+                            rscmf:ValueEditorController.ControllerName="controller"
+                            TargetClassName="ForeSite.Organization"
+                            TargetDomainEID="3A227B6D-9D07-4F18-81A9-2858AD316D3F"
+                            LabelPropertyName="Meta.Title"
+                            >
+                            
+                        </rscmf:EntityReferenceComboBox>
+
+                        <Label Margin="0,10,0,0" FontWeight="DemiBold" Padding="0,1,0,2">Sales Consultant</Label>
+                        <Grid Height="24">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="50*"></ColumnDefinition>
+                                <ColumnDefinition Width="10"></ColumnDefinition>
+                                <ColumnDefinition Width="Auto"></ColumnDefinition>
+                            </Grid.ColumnDefinitions>
+
+                            <rscmf:ValueEditorContactSelector x:Name="staffSelector" Grid.Column="0"
+                                rscmf:ValueEditorController.ControllerName="controller" 
+                                rscmf:ValueEditorController.BoundPropertyName="ForeSite.Project.Staff" 
+                            />
+                            <Button x:Name="btNewStaff" Grid.Column="2" Padding="10,3,10,3" Click="btNewStaff_Click">New ...</Button>
+                        </Grid>
+                    </StackPanel>
+
+                    <Label Margin="0,10,0,0" FontWeight="DemiBold" Padding="0,1,0,2" Grid.Row="1" Grid.ColumnSpan="3">Resources</Label>
+                    <Border BorderBrush="Black" BorderThickness="1" Background="White" Grid.Row="2" Grid.ColumnSpan="3" VerticalAlignment="Stretch">
+                        <rscmf:EntitySelectorBasic 
+                            x:Name="ctlResources"
+                            FilterClassName=""
+                            MouseDoubleClick="ctlResources_MouseDoubleClick" 
+                            >
+                            <!--SelectedEntityChanged="ctlResults_SelectedEntityChanged"-->
+                        </rscmf:EntitySelectorBasic>
+                    </Border>
+                    <StackPanel HorizontalAlignment="Left" Orientation="Horizontal" Grid.ColumnSpan="3" Grid.Row="3" Margin="0,5,0,0">
+                        <Button x:Name="btDiag" Padding="10,3,10,3" Margin="0,0,5,0" Click="btDiag_Click">Diagnostic Display</Button>
+                        <Button x:Name="btOpen" Padding="10,3,10,3" Margin="0,0,5,0" Click="btOpen_Click">Open ...</Button>
+                    </StackPanel>
+                    
+
+                    <StackPanel HorizontalAlignment="Right" Orientation="Horizontal" Grid.ColumnSpan="3" Grid.Row="3" Margin="0,5,0,0">
+
+                        <Button Name="btNewShedDesign" Padding="10,2,10,2" Click="btNewShedDesign_Click">New Shed Design ...</Button>
+                    </StackPanel>
+
+                </Grid>
+            </TabItem>
+            <TabItem Header="project management" IsSelected="False">
+                <Grid Margin="10">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"></RowDefinition>
+                        <RowDefinition Height="Auto"></RowDefinition>
+                        <RowDefinition Height="*"></RowDefinition>
+                        <RowDefinition Height="Auto"></RowDefinition>
+                    </Grid.RowDefinitions>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="50*"></ColumnDefinition>
+                        <ColumnDefinition Width="15"></ColumnDefinition>
+                        <ColumnDefinition Width="50*"></ColumnDefinition>
+                    </Grid.ColumnDefinitions>
+
+
+                    <StackPanel Orientation="Vertical" Grid.Column="0" Grid.Row="0">
+                        <Label Margin="0,10,0,0" FontWeight="DemiBold" Padding="0,1,0,2">Project Status</Label>
+                        <rscmf:ValueEditorComboBox x:Name="cboStatus"
+                            rscmf:ValueEditorController.ControllerName="controller" 
+                            rscmf:ValueEditorController.BoundPropertyName="ForeSite.Project.Status">
+                        </rscmf:ValueEditorComboBox>
+                    </StackPanel>
+                </Grid>
+            </TabItem>
+        </TabControl>
+
+    </Grid>
+</UserControl>
+
+<!-- ========== DISCARDS ============================================= -->
+<!--
+<ListBox Name="lstResources" Background="#A09999" HorizontalContentAlignment="Stretch" BorderThickness="0" VerticalAlignment="Stretch" MouseDoubleClick="lstResources_MouseDoubleClick">
+    <ListBox.ItemTemplate>
+        <DataTemplate>
+            <Border x:Name="itemBorder" Background="White" BorderBrush="#666666" BorderThickness="0,0,0,1">
+                <Grid Margin="0,8,0,8">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"></RowDefinition>
+                        <RowDefinition Height="Auto"></RowDefinition>
+                    </Grid.RowDefinitions>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="Auto" />
+                    </Grid.ColumnDefinitions>
+
+                    <TextBlock Text="{Binding Title}" Grid.Column="0" Margin="10,0,0,0" />
+                    <TextBlock Text="{Binding ModifiedDate}" Grid.Column="1" Margin="3,0,10,0" />
+
+                    <TextBlock Text="{Binding Description}" Grid.Column="0" Grid.ColumnSpan="2" Grid.Row="1" FontWeight="Light" Margin="10,3,10,3" />
+                </Grid>
+            </Border>
+            <DataTemplate.Triggers>
+                <DataTrigger Binding="{Binding RelativeSource=
+        {RelativeSource 
+            Mode=FindAncestor, 
+            AncestorType={x:Type ListBoxItem}
+        },
+        Path=IsSelected}" 
+        Value="True">
+                    <Setter TargetName="itemBorder" Property="Background" Value="#55AAFF"/>
+                </DataTrigger>
+            </DataTemplate.Triggers>
+        </DataTemplate>
+    </ListBox.ItemTemplate>
+</ListBox>
+-->

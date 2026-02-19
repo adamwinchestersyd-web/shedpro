@@ -1,0 +1,93 @@
+﻿using System;
+using System.Collections.Generic;
+using System.IO;
+using System.Linq;
+using System.Text;
+
+namespace Resolv.Extensions.System
+{
+    public static class StringExtensions
+    {
+        public static MemoryStream ToMemoryStream(this string value, Encoding encoding)
+        {
+            if (encoding == null)
+                throw new ArgumentNullException("encoding", "ToMemoryStream(encoding) must be called with a valid encoding (e.g. Encoding.UTF8");
+
+            return new MemoryStream(encoding.GetBytes(value ?? ""));
+        }
+
+        public static MemoryStream ToMemoryStreamUTF8(this string value)
+        {
+            return ToMemoryStream(value, Encoding.UTF8);
+        }
+
+
+        public static bool IsNumeric(this string input, int substringStartIndex, int substringLength)
+        {
+            return IsNumeric(input.Substring(substringStartIndex, substringLength));
+        }
+
+        public static bool IsNumeric(this string input)
+        {
+            double result;
+            return double.TryParse(input, out result);
+        }
+
+        /// <summary>
+        /// Removes the specified substring from the beginning of a string, if it is present. 
+        /// </summary>
+        /// <param name="value"></param>
+        /// <param name="substring"></param>
+        /// <param name="trimWhitespace"> </param>
+        /// <param name="comparison"> </param>
+        /// <returns></returns>
+        public static string TrimSubstringStart(this string value, string substring, bool trimWhitespace = true, StringComparison comparison = StringComparison.OrdinalIgnoreCase)
+        {
+            if (string.IsNullOrEmpty(value))
+            {
+                return value;
+            }
+
+            if (trimWhitespace)
+            {
+                value = value.TrimStart();
+            }
+
+            if (string.IsNullOrEmpty(substring) || (value.Length < substring.Length))
+            {
+                // Substring is either empty, or defintely cannot be found in the target string
+                return value;
+            }
+            
+            if (value.Substring(0, substring.Length).Equals(substring, comparison))
+            {
+                value = value.Substring(substring.Length, value.Length - substring.Length);
+            }
+
+            return value;
+        }
+
+
+        /// <summary>
+        /// Truncates a string if it is longer than the specified maximum length and appends 
+        /// specified "elipsis" string
+        /// </summary>
+        /// <param name="value"></param>
+        /// <param name="maximumLength"></param>
+        /// <param name="elipsis"></param>
+        /// <returns></returns>
+        public static string Truncate(this string value, int maximumLength, string elipsis = "...")
+        {
+            if (string.IsNullOrEmpty(value))
+                return value;
+
+            if (value.Length > maximumLength)
+            {
+                value = String.Concat(value.Substring(0, maximumLength), elipsis);
+            }
+
+            return value;
+        }
+
+    }
+}

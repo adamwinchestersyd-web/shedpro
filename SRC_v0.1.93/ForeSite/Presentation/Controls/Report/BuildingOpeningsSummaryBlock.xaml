@@ -1,0 +1,98 @@
+﻿<UserControl x:Class="ForeSite.Presentation.Controls.Report.BuildingOpeningsSummaryBlock"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             mc:Ignorable="d" 
+             d:DesignHeight="300" d:DesignWidth="300">
+    <!-- Column 3: Doors and Windows -->
+    <Grid Margin="0,5,0,0">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" MinHeight="25"></RowDefinition>
+            <RowDefinition Height="5"></RowDefinition>
+
+            <RowDefinition Height="Auto" MinHeight="25"></RowDefinition>
+            <RowDefinition Height="Auto"></RowDefinition>
+            <RowDefinition Height="Auto"></RowDefinition>
+            
+            <RowDefinition Height="*"></RowDefinition>
+        </Grid.RowDefinitions>
+
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="5" />
+            <ColumnDefinition Width="Auto" />
+            <ColumnDefinition Width="5" />
+            <ColumnDefinition Width="*" />
+            <ColumnDefinition Width="5" MinWidth="5" />
+        </Grid.ColumnDefinitions>
+
+
+
+        <TextBlock Grid.Row="0" Grid.Column="1" Text="DOORS AND WINDOWS" FontWeight="normal" FontSize="16" Grid.ColumnSpan="3"  />
+        <Border Grid.Row="1" Grid.Column="1" Grid.ColumnSpan="3" BorderThickness="0 1 0 0" BorderBrush="Black" Height="5" VerticalAlignment="Top" />
+
+        <StackPanel Grid.Row="2" Grid.Column="1" Grid.ColumnSpan="3">
+            <TextBlock Text="INCLUDED IN PURCHASE" FontWeight="normal" FontSize="12" Margin="0 5 0 0" Visibility="{Binding OpeningsInfo.SuppliedOpeningsVisibility}" />
+            <ItemsControl ItemsSource="{Binding Path=OpeningsInfo.SuppliedOpenings}" Margin="0 0 0 10" Visibility="{Binding OpeningsInfo.SuppliedOpeningsVisibility}">
+                <ItemsControl.ItemTemplate>
+                    <DataTemplate>
+                        <Grid>
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="Auto" />
+                                <RowDefinition Height="Auto" />
+                                <RowDefinition Height="5" />
+                            </Grid.RowDefinitions>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="Auto" />
+                                <ColumnDefinition Width="Auto" />
+                                <ColumnDefinition Width="5" />
+                                <ColumnDefinition Width="*" />
+                            </Grid.ColumnDefinitions>
+
+
+                            <TextBlock Grid.Row="0" Grid.Column="0" Text="{Binding Path=ItemCount}" FontWeight="DemiBold" HorizontalAlignment="Left" VerticalAlignment="Top" />
+                            <TextBlock Grid.Row="0" Grid.Column="1" Text="x " FontWeight="DemiBold" HorizontalAlignment="Left" VerticalAlignment="Top" />
+                            <TextBlock Grid.Row="0" Grid.Column="3" Text="{Binding Path=ItemLabel}" FontWeight="DemiBold" HorizontalAlignment="Left" VerticalAlignment="Top" TextWrapping="Wrap" />
+                            <TextBlock Grid.Row="1" Grid.Column="3" Text="{Binding Path=ItemDetailsLabel}" HorizontalAlignment="Left" VerticalAlignment="Top" />
+                        </Grid>
+                    </DataTemplate>
+                </ItemsControl.ItemTemplate>
+            </ItemsControl>
+
+            <TextBlock Text="CUSTOMER TO SUPPLY" FontWeight="normal" FontSize="12" Margin="0 5 0 0" Visibility="{Binding OpeningsInfo.CustomerSuppliedOpeningsVisibility}" />
+            <TextBlock Text="The following doors and windows are not included in the quotation. The customer must supply these parts." FontWeight="normal" FontSize="12" TextWrapping="Wrap" Margin="0 0 0 10" Visibility="{Binding OpeningsInfo.CustomerSuppliedOpeningsVisibility}" />
+            <ItemsControl ItemsSource="{Binding Path=OpeningsInfo.CustomerSuppliedOpenings}" Visibility="{Binding OpeningsInfo.CustomerSuppliedOpeningsVisibility}">
+                <ItemsControl.ItemTemplate>
+                    <DataTemplate>
+                        <Grid>
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="Auto" />
+                                <RowDefinition Height="Auto" />
+                                <RowDefinition Height="5" />
+                            </Grid.RowDefinitions>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="Auto" />
+                                <ColumnDefinition Width="Auto" />
+                                <ColumnDefinition Width="5" />
+                                <ColumnDefinition Width="*" />
+                            </Grid.ColumnDefinitions>
+
+
+                            <TextBlock Grid.Row="0" Grid.Column="0" Text="{Binding Path=ItemCount}" FontWeight="DemiBold" HorizontalAlignment="Left" VerticalAlignment="Top" />
+                            <TextBlock Grid.Row="0" Grid.Column="1" Text="x " FontWeight="DemiBold" HorizontalAlignment="Left" VerticalAlignment="Top" />
+                            <TextBlock Grid.Row="0" Grid.Column="3" Text="{Binding Path=ItemLabel}" FontWeight="DemiBold" HorizontalAlignment="Left" VerticalAlignment="Top" TextWrapping="Wrap" />
+                            <TextBlock Grid.Row="1" Grid.Column="3" Text="{Binding Path=ItemDetailsLabel}" HorizontalAlignment="Left" VerticalAlignment="Top" />
+                        </Grid>
+                    </DataTemplate>
+                </ItemsControl.ItemTemplate>
+            </ItemsControl>
+
+        </StackPanel>
+        
+
+
+        <TextBlock Grid.Row="3" Grid.Column="1" Grid.ColumnSpan="3" Text="* Width and height of Roller Doors (where listed) specify the opening size. Doors will be supplied slightly larger to accomodate required overlaps." FontStyle="Italic" FontWeight="normal" TextWrapping="Wrap" Margin="0,10,0,0" />
+
+        <TextBlock Grid.Row="4" Grid.Column="1" Grid.ColumnSpan="3" Text="* Roller doors without a wind lock system have no warranty for wind damage of any kind." FontStyle="Italic" FontWeight="normal" TextWrapping="Wrap" Margin="0,10,0,0" />
+    </Grid>
+</UserControl>

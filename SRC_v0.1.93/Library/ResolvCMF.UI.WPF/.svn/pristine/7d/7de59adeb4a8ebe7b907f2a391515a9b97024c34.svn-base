@@ -1,0 +1,44 @@
+﻿<UserControl x:Class="Resolv.CMF.Classes.UI.WPF.ValueEditors.NumericRangeValueEditor"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             mc:Ignorable="d" 
+             d:DesignHeight="32" d:DesignWidth="300"
+             DataContext="{Binding RelativeSource={RelativeSource Self}}"
+             >
+    <Border BorderThickness="1" BorderBrush="#666666" Padding="3">
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="Auto" />
+            <ColumnDefinition Width="50*" />
+            <ColumnDefinition Width="Auto" />
+            <ColumnDefinition Width="Auto" />
+            <ColumnDefinition Width="50*" />
+        </Grid.ColumnDefinitions>
+
+
+        <ComboBox x:Name="cboLowerOperator" Grid.Column="0" SelectedValuePath="Tag" SelectedValue="{Binding Path=LowerBoundOperator, Mode=TwoWay}" MinWidth="60" TabIndex="0">
+            <ComboBox.Items>
+                <ComboBoxItem Tag="NONE">(None)</ComboBoxItem>
+                <ComboBoxItem Tag="GTE">>=</ComboBoxItem>
+                <ComboBoxItem Tag="GT">></ComboBoxItem>
+            </ComboBox.Items>
+        </ComboBox>
+
+        <TextBox x:Name="txtLowerBound" Grid.Column="1" Text="{Binding Path=LowerBound, Mode=TwoWay}" TabIndex="1"></TextBox>
+
+        <TextBlock Grid.Column="2" Padding="10 0" VerticalAlignment="Center" Foreground="#999"> - and - </TextBlock>
+
+        <ComboBox x:Name="cboUpperOperator" Grid.Column="3" SelectedValuePath="Tag" SelectedValue="{Binding Path=UpperBoundOperator, Mode=TwoWay}" MinWidth="60" TabIndex="2">
+            <ComboBox.Items>
+                <ComboBoxItem Tag="NONE">(None)</ComboBoxItem>
+                <ComboBoxItem Tag="LTE" Content="&lt;="></ComboBoxItem>
+                <ComboBoxItem Tag="LT">&lt;</ComboBoxItem>
+            </ComboBox.Items>
+        </ComboBox>
+
+        <TextBox x:Name="txtUpperBound" Grid.Column="4" Text="{Binding Path=UpperBound, Mode=TwoWay}" TabIndex="3"></TextBox>
+    </Grid>
+    </Border>
+</UserControl>

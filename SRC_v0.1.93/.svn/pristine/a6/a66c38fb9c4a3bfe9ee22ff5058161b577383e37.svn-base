@@ -1,0 +1,467 @@
+﻿<Window x:Class="ForeSite.Presentation.Printing.ForesitePrintDialog"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:fspp="clr-namespace:ForeSite.Presentation.Printing"        
+    x:Name="This" Title="Print Setup" 
+    DataContext="{Binding RelativeSource={RelativeSource Self}, Path=PrintBatch}"        
+    Height="630" Width="720" 
+    Background="{DynamicResource {x:Static SystemColors.ControlBrushKey}}" 
+    ResizeMode="NoResize"
+    SnapsToDevicePixels="True"
+        >
+    
+    <Window.Resources>
+        <fspp:PrintStatusToDescriptionConverter x:Key="PrintStatusToDescriptionConverter" />
+        <fspp:NumCopiesToCollateEnabledConverter x:Key="NumCopiesToCollateEnabledConverter" />
+        <fspp:CollateCheckBoxToImageIconConverter x:Key="CollateCheckBoxToImageIconConverter" />
+    </Window.Resources>
+
+    <Grid Margin="4" SnapsToDevicePixels="True">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+        
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="*" />
+            <ColumnDefinition Width="220" />
+            
+            
+        </Grid.ColumnDefinitions>
+
+        <!-- Printer Selection / Details -->
+        <GroupBox Grid.Row="0" Grid.Column="0" Grid.ColumnSpan="1" Header="Printer" Height="Auto" Padding="5" Margin="5" VerticalAlignment="Top">
+            <Grid Margin="4">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                </Grid.RowDefinitions>
+
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+
+                <TextBlock Grid.Row="0" Grid.Column="0" Margin="5" VerticalAlignment="Center" Text="Name"></TextBlock>
+                <TextBlock Grid.Row="1" Grid.Column="0" Margin="5,3,5,3" VerticalAlignment="Center" Text="Status"></TextBlock>
+                <TextBlock Grid.Row="2" Grid.Column="0" Margin="5,3,5,3" VerticalAlignment="Center" Text="Type"></TextBlock>
+                <TextBlock Grid.Row="3" Grid.Column="0" Margin="5,3,5,3" VerticalAlignment="Center" Text="Where"></TextBlock>
+                <TextBlock Grid.Row="4" Grid.Column="0" Margin="5,3,5,3" VerticalAlignment="Center" Text="Comment"></TextBlock>
+
+                <ComboBox Grid.Row="0" Grid.Column="1" VerticalAlignment="Center" 
+                    x:Name="_PrinterList" 
+                    DisplayMemberPath="Name" 
+                    x:FieldModifier="private"  
+                    ItemsSource="{Binding Path=DefaultPrintSettings.PrintersAvailable}"
+                    SelectedValue="{Binding Path=DefaultPrintSettings.Printer, Mode=TwoWay}"
+                />
+
+                <TextBlock Grid.Row="1" Grid.Column="1" VerticalAlignment="Center" Text="{Binding Path=DefaultPrintSettings.Printer.QueueStatus, Converter={StaticResource PrintStatusToDescriptionConverter}}"/>
+                <TextBlock Grid.Row="2" Grid.Column="1" VerticalAlignment="Center" Text="{Binding Path=DefaultPrintSettings.Printer.QueueDriver.Name}"/>
+                <TextBlock Grid.Row="3" Grid.Column="1" VerticalAlignment="Center" Text="{Binding Path=DefaultPrintSettings.Printer.QueuePort.Name}"/>
+                <TextBlock Grid.Row="4" Grid.Column="1" VerticalAlignment="Center" Text="{Binding Path=DefaultPrintSettings.Printer.Comment}"/>
+
+                <Button Grid.Row="0" Grid.Column="2" Margin="15,2,2,2" Padding="10,2,10,2" Content="Properties..." Click="ShowPrinterConfigDialog"></Button>
+            </Grid>
+        </GroupBox>
+
+        <!-- Copies Selection -->
+        <StackPanel Grid.Row="0" Grid.Column="1">
+            <GroupBox Header="Copies"  Padding="5" Margin="5" VerticalAlignment="Top">
+                <Grid Margin="4" VerticalAlignment="Top">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="*" />
+                    </Grid.RowDefinitions>
+
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto" />
+                        <ColumnDefinition Width="*" />
+                    </Grid.ColumnDefinitions>
+
+                    <TextBlock Grid.Row="0" Grid.Column="0" Margin="5" VerticalAlignment="Center" Text="Number of copies"></TextBlock>
+
+                    <Grid Grid.Row="0" Grid.Column="1">
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="*" />
+                            <RowDefinition Height="*" />
+                        </Grid.RowDefinitions>
+
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="*" />
+                        </Grid.ColumnDefinitions>
+
+                        <TextBox Grid.Row="0" Grid.Column="0" Grid.RowSpan="2" Margin="10,2,1,2" x:Name="NumCopiesTxt" x:FieldModifier="private" Text="{Binding Path=DefaultPrintSettings.CopyCount, Mode=TwoWay}" Width="30" MaxLength="3" TextChanged="NumCopiesTextChanged" />
+                        <Button Grid.Column="1" x:Name="NumCopiesUp" x:FieldModifier="private" FontFamily="Marlett" FontSize="8" Content="5" Width="20" Height="23" VerticalAlignment="Center" Click="NumCopiesUpClick" Margin="5,0" />
+                        <Button Grid.Row="1" Grid.Column="1" x:Name="NumCopiesDown" x:FieldModifier="private" FontFamily="Marlett" FontSize="8" Content="6"  Width="20" Height="3" VerticalAlignment="Center" Click="NumCopiesDownClick" />
+
+                    </Grid>
+
+                    <Image Grid.Row="1" Grid.Column="0" 
+                    Source="{Binding Path=DefaultPrintSettings.IsCollated, Converter={StaticResource CollateCheckBoxToImageIconConverter}}"
+                    Width="102" Height="56" 
+                    Margin="5" HorizontalAlignment="Center" VerticalAlignment="Center" 
+                />
+                    <CheckBox Grid.Row="1" Grid.Column="1" 
+                    VerticalAlignment="Center" HorizontalAlignment="Center" 
+                    Content="Collate"
+                    Name="CollateCheckBox" 
+                    IsChecked="{Binding Path=DefaultPrintSettings.IsCollated, Mode=TwoWay}"
+                    IsEnabled="{Binding Path=DefaultPrintSettings.CopyCount, Converter={StaticResource NumCopiesToCollateEnabledConverter}}"      
+                />
+
+
+                </Grid>
+            </GroupBox>
+
+
+        </StackPanel>
+
+        <!-- Sections -->
+
+        <TabControl TabStripPlacement="Left" Grid.Row="1" Grid.ColumnSpan="2" Margin="5">
+            <!-- SECTION: Building Drawings -->
+            <TabItem>
+                <TabItem.Header>
+                    <StackPanel Orientation="Horizontal" MinWidth="160" Margin="0 5">
+                        <CheckBox x:Name="chkSectionBuildingDrawings" IsChecked="{Binding Path=BuildingDrawingsPrintSection.IsIncluded}"></CheckBox>
+                        <TextBlock>Building Drawings</TextBlock>
+                    </StackPanel>
+                </TabItem.Header>
+                
+                <Grid Margin="0" SnapsToDevicePixels="True">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="*" />
+                    </Grid.RowDefinitions>
+
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="Auto" />
+                    </Grid.ColumnDefinitions>
+
+                    <!-- Layout Selection -->
+                    <GroupBox Grid.Row="0" Grid.Column="0" Grid.RowSpan="2" Header="Layout" Padding="5" Margin="5" VerticalAlignment="Stretch">
+                        <Grid>
+                            <Grid.RowDefinitions>
+                                <!-- <RowDefinition Height="Auto" />-->
+                                <RowDefinition Height="*" />
+                                <RowDefinition Height="Auto" />
+                                <RowDefinition Height="Auto" />
+                                <RowDefinition Height="Auto" />
+                                <RowDefinition Height="Auto" />
+                                <RowDefinition Height="Auto" />
+                                <RowDefinition Height="Auto" />
+                                <RowDefinition Height="Auto" />
+                            </Grid.RowDefinitions>
+
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                            </Grid.ColumnDefinitions>
+
+                            <!-- Template Selection -->
+
+
+                            <Border Grid.Row="0" BorderBrush="Black" BorderThickness="1" Background="{StaticResource Gradient_WindowBackground}" SnapsToDevicePixels="True">
+                                <Grid Margin="3">
+                                    <Grid.RowDefinitions>
+                                        <RowDefinition Height="Auto" />
+                                        <RowDefinition Height="*" />
+                                        <RowDefinition Height="Auto" />
+                                    </Grid.RowDefinitions>
+
+                                    <ComboBox Grid.Row="0" Grid.Column="0" 
+                            VerticalAlignment="Center" 
+                            x:Name="_LayoutList" x:FieldModifier="private"  
+                            ItemsSource="{Binding Path=BuildingDrawingsPrintSection.LayoutsAvailable}"
+                            DisplayMemberPath="Label" 
+                            SelectedValue="{Binding Path=BuildingDrawingsPrintSection.Layout, Mode=TwoWay}"
+                            />
+
+                                    <!-- Template Preview -->
+                                    <ContentControl Grid.Row="1" Grid.Column="0" Template="{Binding Path=BuildingDrawingsPrintSection.Layout.Icon}" Margin="10 10 10 0" />
+
+                                    <!--
+                        <Image Grid.Row="1" Grid.Column="0" 
+                            Source="{Binding Path=CurrentLayout.IconResource}"
+                            Width="148" Height="68" Margin="5" 
+                            HorizontalAlignment="Center" VerticalAlignment="Center" 
+                            /> -->
+
+                                    <!-- Description -->
+                                    <TextBlock 
+                            Grid.Row="2" Grid.Column="0"
+                            Margin="10 10 10 5" 
+                            Text="{Binding Path=BuildingDrawingsPrintSection.Layout.Description}" 
+                            TextWrapping="Wrap"
+                            Foreground="White"
+                            />
+
+                                </Grid>
+
+
+                            </Border>
+
+
+
+                            <!-- Paper Size -->
+                            <TextBlock Grid.Row="2" Grid.Column="0" Margin="0 15 0 0" VerticalAlignment="Center" Text="Paper Size" />
+                            <ComboBox Grid.Row="3" Grid.Column="0"
+                            x:Name="_SizeList" x:FieldModifier="private" VerticalAlignment="Top"
+                            ItemsSource="{Binding Path=BuildingDrawingsPrintSection.PageMediaDescriptionsAvailable}" 
+                            DisplayMemberPath="Label" 
+                            SelectedValue="{Binding Path=BuildingDrawingsPrintSection.PageMediaDescription, Mode=TwoWay}"
+                            />
+
+                            <!-- Orientation -->
+                            <TextBlock Grid.Row="4" Grid.Column="0" Margin="0 15 0 0" VerticalAlignment="Center" Text="Orientation" />
+                            <StackPanel Grid.Row="5" Grid.Column="0"
+                            Orientation="Vertical" 
+                            Margin="0 5 0 0">
+                                <RadioButton Content="Portrait"
+                                         IsChecked="{Binding Path=BuildingDrawingsPrintSection.IsPortraitOrientation}" 
+                                         IsEnabled="{Binding Path=BuildingDrawingsPrintSection.IsPortraitOrientationAllowed}" />
+                                <RadioButton Content="Landscape"
+                                         IsChecked="{Binding Path=BuildingDrawingsPrintSection.IsLandscapeOrientation}" 
+                                         IsEnabled="{Binding Path=BuildingDrawingsPrintSection.IsLandscapeOrientationAllowed}" />
+                            </StackPanel>
+
+
+
+
+                        </Grid>
+                    </GroupBox>
+
+                    <GroupBox Header="Drawing Scales" Grid.Column="1" Grid.Row="0" Padding="5" Margin="5" VerticalAlignment="Top">
+                        <StackPanel>
+                            <RadioButton x:Name="rdoUseFriendlyScales" Margin="0 0 0 5" IsChecked="{Binding Path=BuildingDrawingsPrintSection.ScaleModeIsFriendlyScale}">Use Convenient Scales Only</RadioButton>
+                            <RadioButton x:Name="rdoUseLargestScales" IsChecked="{Binding Path=BuildingDrawingsPrintSection.ScaleModeIsLargestScale}">Scale Drawings to Best Fit</RadioButton>
+                        </StackPanel>
+                    </GroupBox>
+
+                    <GroupBox Header="Options" Padding="5" Margin="5" Grid.Column="1" Grid.Row="1" VerticalAlignment="Top">
+                        <StackPanel>
+                            <CheckBox x:Name="chkNotForSubmission" IsChecked="{Binding Path=BuildingDrawingsPrintSection.ShowNotForSubmissionWatermark}" Margin="0 0 0 10" IsEnabled="{Binding Path=BuildingDrawingsPrintSection.ShowNotForSubmissionWatermarkIsUserEditable}">"Not for Submission" Watermark</CheckBox>
+
+                            <CheckBox x:Name="chkColorElevations" IsChecked="{Binding Path=BuildingDrawingsPrintSection.ShowColorElevations}" Margin="0 0 0 10">Colour Elevations</CheckBox>
+                        </StackPanel>
+                    </GroupBox>
+
+
+                </Grid>
+            </TabItem>
+
+
+            <TabItem>
+                <TabItem.Header>
+                    <StackPanel Orientation="Horizontal" MinWidth="160" Margin="0 5">
+                        <CheckBox x:Name="chkQuotation" IsChecked="{Binding Path=QuotationPrintSection.IsIncluded}"></CheckBox>
+                        <TextBlock>Quotation</TextBlock>
+                    </StackPanel>
+                </TabItem.Header>
+
+                <GroupBox Header="Layout" Padding="5" Margin="4" VerticalAlignment="Stretch">
+                    <StackPanel Orientation="Vertical">
+                        <!-- Paper Size -->
+                        <TextBlock Grid.Row="2" Grid.Column="0" Margin="0 0 0 0" VerticalAlignment="Center" Text="Paper Size" />
+                        <ComboBox Grid.Row="3" Grid.Column="0"
+                            VerticalAlignment="Top"
+                            ItemsSource="{Binding Path=QuotationPrintSection.PageMediaDescriptionsAvailable}" 
+                            DisplayMemberPath="Label" 
+                            SelectedValue="{Binding Path=QuotationPrintSection.PageMediaDescription, Mode=TwoWay}"
+                            />
+
+                        <!-- Orientation -->
+                        <TextBlock Grid.Row="4" Grid.Column="0" Margin="0 15 0 0" VerticalAlignment="Center" Text="Orientation" />
+                        <StackPanel Grid.Row="5" Grid.Column="0"
+                            Orientation="Vertical" 
+                            Margin="0 5 0 0">
+                            <RadioButton Content="Portrait"  
+                                         IsChecked="{Binding Path=QuotationPrintSection.IsPortraitOrientation}" 
+                                         IsEnabled="{Binding Path=QuotationPrintSection.IsPortraitOrientationAllowed}" />
+                            <RadioButton Content="Landscape" 
+                                         IsChecked="{Binding Path=QuotationPrintSection.IsLandscapeOrientation}" 
+                                         IsEnabled="{Binding Path=QuotationPrintSection.IsLandscapeOrientationAllowed}" />
+                        </StackPanel>
+
+                    </StackPanel>
+                </GroupBox>
+            </TabItem>
+
+            <!-- SECTION: Wall Framing Diagrams -->
+            <TabItem>
+                <TabItem.Header>
+                    <StackPanel Orientation="Horizontal" MinWidth="160" Margin="0 5">
+                        <CheckBox x:Name="chkSectionWallFraming" IsChecked="{Binding Path=WallFramingDiagramsPrintSection.IsIncluded}"></CheckBox>
+                        <TextBlock>Wall Framing Diagrams</TextBlock>
+                    </StackPanel>
+                </TabItem.Header>
+
+
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="190" />
+                    </Grid.ColumnDefinitions>
+
+                    <GroupBox Header="Layout" Padding="5" Margin="4" VerticalAlignment="Stretch">
+                        <StackPanel Orientation="Vertical">
+                            <!-- Paper Size -->
+                            <TextBlock Grid.Row="2" Grid.Column="0" Margin="0 0 0 0" VerticalAlignment="Center" Text="Paper Size" />
+                            <ComboBox Grid.Row="3" Grid.Column="0"
+                                    VerticalAlignment="Top"
+                                    ItemsSource="{Binding Path=WallFramingDiagramsPrintSection.PageMediaDescriptionsAvailable}" 
+                                    DisplayMemberPath="Label" 
+                                    SelectedValue="{Binding Path=WallFramingDiagramsPrintSection.PageMediaDescription, Mode=TwoWay}"
+                                    />
+
+                            <!-- Orientation -->
+                            <TextBlock Grid.Row="4" Grid.Column="0" Margin="0 15 0 0" VerticalAlignment="Center" Text="Orientation" />
+                            <StackPanel Grid.Row="5" Grid.Column="0"
+                                Orientation="Vertical" 
+                                Margin="0 5 0 0">
+                                <RadioButton Content="Portrait"  
+                                             IsChecked="{Binding Path=WallFramingDiagramsPrintSection.IsPortraitOrientation}" 
+                                             IsEnabled="{Binding Path=WallFramingDiagramsPrintSection.IsPortraitOrientationAllowed}" />
+                                <RadioButton Content="Landscape" 
+                                             IsChecked="{Binding Path=WallFramingDiagramsPrintSection.IsLandscapeOrientation}" 
+                                             IsEnabled="{Binding Path=WallFramingDiagramsPrintSection.IsLandscapeOrientationAllowed}" />
+                            </StackPanel>
+
+                        </StackPanel>
+                    </GroupBox>
+
+                    <GroupBox Header="Options" Padding="5" Margin="4" VerticalAlignment="Stretch" Grid.Column="1">
+                        <StackPanel Orientation="Vertical">
+                            <!-- Geometry Type -->
+                            <TextBlock Grid.Row="2" Grid.Column="0" Margin="0 0 0 0" VerticalAlignment="Center" Text="Show Framing"
+                                       Visibility="{Binding Path=WallFramingDiagramsPrintSection.GeometryTypeOptionsVisibility, FallbackValue=Visible}"
+                                       />
+                            <ComboBox Grid.Row="3" Grid.Column="0"
+                                    VerticalAlignment="Top"
+                                    ItemsSource="{Binding Path=WallFramingDiagramsPrintSection.GeometryTypesAvailable}" 
+                                    DisplayMemberPath="Title" SelectedValuePath="Value"
+                                    SelectedValue="{Binding Path=WallFramingDiagramsPrintSection.GeometryType, Mode=TwoWay}"
+                                    Visibility="{Binding Path=WallFramingDiagramsPrintSection.GeometryTypeOptionsVisibility, FallbackValue=Visible}"
+                                    />
+                        </StackPanel>
+                    </GroupBox>
+                </Grid>
+            </TabItem>
+
+            <TabItem>
+                <TabItem.Header>
+                    <StackPanel Orientation="Horizontal" MinWidth="160" Margin="0 5">
+                        <CheckBox x:Name="chkSectionWallSheeting" IsChecked="{Binding Path=WallSheetingDiagramsPrintSection.IsIncluded}"></CheckBox>
+                        <TextBlock>Wall Sheeting Diagrams</TextBlock>
+                    </StackPanel>
+                </TabItem.Header>
+
+
+                <GroupBox Header="Layout" Padding="5" Margin="4" VerticalAlignment="Stretch">
+                    <StackPanel Orientation="Vertical">
+                        <!-- Paper Size -->
+                        <TextBlock Grid.Row="2" Grid.Column="0" Margin="0 0 0 0" VerticalAlignment="Center" Text="Paper Size" />
+                        <ComboBox Grid.Row="3" Grid.Column="0"
+                            VerticalAlignment="Top"
+                            ItemsSource="{Binding Path=WallSheetingDiagramsPrintSection.PageMediaDescriptionsAvailable}" 
+                            DisplayMemberPath="Label" 
+                            SelectedValue="{Binding Path=WallSheetingDiagramsPrintSection.PageMediaDescription, Mode=TwoWay}"
+                            />
+
+                        <!-- Orientation -->
+                        <TextBlock Grid.Row="4" Grid.Column="0" Margin="0 15 0 0" VerticalAlignment="Center" Text="Orientation" />
+                        <StackPanel Grid.Row="5" Grid.Column="0"
+                            Orientation="Vertical" 
+                            Margin="0 5 0 0">
+                            <RadioButton Content="Portrait"  
+                                         IsChecked="{Binding Path=WallSheetingDiagramsPrintSection.IsPortraitOrientation}" 
+                                         IsEnabled="{Binding Path=WallSheetingDiagramsPrintSection.IsPortraitOrientationAllowed}" />
+                            <RadioButton Content="Landscape" 
+                                         IsChecked="{Binding Path=WallSheetingDiagramsPrintSection.IsLandscapeOrientation}" 
+                                         IsEnabled="{Binding Path=WallSheetingDiagramsPrintSection.IsLandscapeOrientationAllowed}" />
+                        </StackPanel>
+
+                    </StackPanel>
+                </GroupBox>
+
+            </TabItem>
+
+            <TabItem>
+                <TabItem.Header>
+                    <StackPanel Orientation="Horizontal" MinWidth="160" Margin="0 5">
+                        <CheckBox x:Name="chkRoofDiagrams" IsChecked="{Binding Path=RoofDiagramsPrintSection.IsIncluded}"></CheckBox>
+                        <TextBlock>Roof Layout Diagrams</TextBlock>
+                    </StackPanel>
+                </TabItem.Header>
+                
+                <GroupBox Header="Layout" Padding="5" Margin="4" VerticalAlignment="Stretch">
+                    <StackPanel Orientation="Vertical">
+                        <!-- Paper Size -->
+                        <TextBlock Grid.Row="2" Grid.Column="0" Margin="0 0 0 0" VerticalAlignment="Center" Text="Paper Size" />
+                        <ComboBox Grid.Row="3" Grid.Column="0"
+                            VerticalAlignment="Top"
+                            ItemsSource="{Binding Path=RoofDiagramsPrintSection.PageMediaDescriptionsAvailable}" 
+                            DisplayMemberPath="Label" 
+                            SelectedValue="{Binding Path=RoofDiagramsPrintSection.PageMediaDescription, Mode=TwoWay}"
+                            />
+
+                        <!-- Orientation -->
+                        <TextBlock Grid.Row="4" Grid.Column="0" Margin="0 15 0 0" VerticalAlignment="Center" Text="Orientation" />
+                        <StackPanel Grid.Row="5" Grid.Column="0"
+                            Orientation="Vertical" 
+                            Margin="0 5 0 0">
+                            <RadioButton Content="Portrait"  
+                                         IsChecked="{Binding Path=RoofDiagramsPrintSection.IsPortraitOrientation}" 
+                                         IsEnabled="{Binding Path=RoofDiagramsPrintSection.IsPortraitOrientationAllowed}" />
+                            <RadioButton Content="Landscape" 
+                                         IsChecked="{Binding Path=RoofDiagramsPrintSection.IsLandscapeOrientation}" 
+                                         IsEnabled="{Binding Path=RoofDiagramsPrintSection.IsLandscapeOrientationAllowed}" />
+                        </StackPanel>
+
+                    </StackPanel>
+                </GroupBox>
+            </TabItem>
+
+
+
+            <TabItem IsEnabled="False">
+                <TabItem.Header>
+                    <StackPanel Orientation="Horizontal" MinWidth="160" Margin="0 5">
+                        <CheckBox x:Name="chkPartsList"></CheckBox>
+                        <TextBlock>Parts List</TextBlock>
+                    </StackPanel>
+                </TabItem.Header>
+            </TabItem>
+
+            <TabItem IsEnabled="False">
+                <TabItem.Header>
+                    <StackPanel Orientation="Horizontal" MinWidth="160" Margin="0 5">
+                        <CheckBox x:Name="chkSupplierOrders"></CheckBox>
+                        <TextBlock>Supplier Orders</TextBlock>
+                    </StackPanel>
+                </TabItem.Header>
+            </TabItem>
+
+        </TabControl>
+        
+
+        
+        <!-- Action Buttons -->
+        <StackPanel Grid.Row="3" Grid.Column="0" Grid.ColumnSpan="2" VerticalAlignment="Bottom" HorizontalAlignment="Right" Orientation="Horizontal" SnapsToDevicePixels="True" Margin="0 5 0 0">
+            <Button Margin="5 2 5 2" Width="85" Content="Print" Click="PrintClick" SnapsToDevicePixels="True" />
+            <Button Margin="5 2 5 2" Width="85" Content="Print Preview" Click="PrintPreviewClick" />
+            <Button Margin="5 2 5 2" Width="85" Content="Cancel" Click="CancelClick" />
+        </StackPanel>
+    </Grid>
+
+
+
+    
+</Window>

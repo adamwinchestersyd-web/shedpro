@@ -1,0 +1,532 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Drawing.Printing;
+using System.Linq;
+using System.Printing;
+using System.Text;
+
+namespace ForeSite.Presentation.Printing
+{
+    public static class WindowsFormsConverters
+    {
+        public static PageMediaSizeName ConvertPaperKindEnumToPaperMediaSizeNameEnum(PaperKind inputPaperKind)
+        {
+            //YingZ: Doing the best I can but there are a number of un-matched items,
+            //they either default to A4 or something similar, eg LetterSmall to Letter
+            switch (inputPaperKind)
+            {
+                case PaperKind.Custom:
+                case PaperKind.Ledger:
+                    return PageMediaSizeName.Unknown;  //<--
+                case PaperKind.Letter:
+                    return PageMediaSizeName.NorthAmericaLetter;
+                case PaperKind.LetterSmall:
+                    return PageMediaSizeName.Unknown;  //<--
+                case PaperKind.Tabloid:
+                    return PageMediaSizeName.NorthAmericaTabloid;
+                case PaperKind.Legal:
+                    return PageMediaSizeName.NorthAmericaLegal;
+                case PaperKind.Statement:
+                    return PageMediaSizeName.NorthAmericaStatement;
+                case PaperKind.Executive:
+                    return PageMediaSizeName.NorthAmericaExecutive;
+                case PaperKind.A3:
+                    return PageMediaSizeName.ISOA3;
+                case PaperKind.A4:
+                    return PageMediaSizeName.ISOA4;
+                case PaperKind.A4Small:
+                    return PageMediaSizeName.Unknown;  //<--
+                case PaperKind.A5:
+                    return PageMediaSizeName.ISOA5;
+                case PaperKind.B4:
+                    return PageMediaSizeName.ISOB4;
+                case PaperKind.B5:
+                    return PageMediaSizeName.Unknown; //<--
+                case PaperKind.Folio:
+                    return PageMediaSizeName.OtherMetricFolio;
+                case PaperKind.Quarto:
+                    return PageMediaSizeName.NorthAmericaQuarto;
+                case PaperKind.Standard10x14:
+                    return PageMediaSizeName.NorthAmerica10x14;
+                case PaperKind.Standard11x17:
+                    return PageMediaSizeName.NorthAmerica11x17;
+                case PaperKind.Note:
+                    return PageMediaSizeName.NorthAmericaNote;
+                case PaperKind.Number9Envelope:
+                    return PageMediaSizeName.NorthAmericaNumber9Envelope;
+                case PaperKind.Number10Envelope:
+                    return PageMediaSizeName.NorthAmericaNumber10Envelope;
+                case PaperKind.Number11Envelope:
+                    return PageMediaSizeName.NorthAmericaNumber11Envelope;
+                case PaperKind.Number12Envelope:
+                    return PageMediaSizeName.NorthAmericaNumber12Envelope;
+                case PaperKind.Number14Envelope:
+                    return PageMediaSizeName.NorthAmericaNumber14Envelope;
+                case PaperKind.CSheet:
+                    return PageMediaSizeName.NorthAmericaCSheet;
+                case PaperKind.DSheet:
+                    return PageMediaSizeName.NorthAmericaDSheet;
+                case PaperKind.ESheet:
+                    return PageMediaSizeName.NorthAmericaESheet;
+                case PaperKind.DLEnvelope:
+                    return PageMediaSizeName.ISODLEnvelope;
+                case PaperKind.C5Envelope:
+                    return PageMediaSizeName.ISOC5Envelope;
+                case PaperKind.C3Envelope:
+                    return PageMediaSizeName.ISOC3Envelope;
+                case PaperKind.C4Envelope:
+                    return PageMediaSizeName.ISOC4Envelope;
+                case PaperKind.C6Envelope:
+                    return PageMediaSizeName.ISOC6Envelope;
+                case PaperKind.C65Envelope:
+                    return PageMediaSizeName.ISOC6C5Envelope;
+                case PaperKind.B4Envelope:
+                    return PageMediaSizeName.ISOB4Envelope;
+                case PaperKind.B5Envelope:
+                    return PageMediaSizeName.ISOB5Envelope;
+                case PaperKind.B6Envelope:
+                    return PageMediaSizeName.Unknown;  //<--
+                case PaperKind.ItalyEnvelope:
+                    return PageMediaSizeName.OtherMetricItalianEnvelope;
+                case PaperKind.MonarchEnvelope:
+                    return PageMediaSizeName.NorthAmericaMonarchEnvelope;
+                case PaperKind.PersonalEnvelope:
+                    return PageMediaSizeName.NorthAmericaPersonalEnvelope;
+                case PaperKind.USStandardFanfold:
+                    return PageMediaSizeName.Unknown;  //<--
+                case PaperKind.GermanStandardFanfold:
+                    return PageMediaSizeName.NorthAmericaGermanLegalFanfold;
+                case PaperKind.GermanLegalFanfold:
+                    return PageMediaSizeName.NorthAmericaGermanLegalFanfold;
+                case PaperKind.IsoB4:
+                    return PageMediaSizeName.ISOB4;
+                case PaperKind.JapanesePostcard:
+                    return PageMediaSizeName.Unknown;  //<--
+                case PaperKind.Standard9x11:
+                    return PageMediaSizeName.NorthAmerica9x11;
+                case PaperKind.Standard10x11:
+                    return PageMediaSizeName.NorthAmerica10x11;
+                case PaperKind.Standard15x11:
+                    return PageMediaSizeName.Unknown;  //<--
+                case PaperKind.InviteEnvelope:
+                    return PageMediaSizeName.OtherMetricInviteEnvelope;
+                case PaperKind.LetterExtra:
+                    return PageMediaSizeName.NorthAmericaLetterExtra;
+                case PaperKind.LegalExtra:
+                    return PageMediaSizeName.NorthAmericaLegalExtra;
+                case PaperKind.TabloidExtra:
+                    return PageMediaSizeName.NorthAmericaTabloidExtra;
+                case PaperKind.A4Extra:
+                    return PageMediaSizeName.ISOA4Extra;
+                case PaperKind.LetterTransverse:
+                    return PageMediaSizeName.Unknown;  //<--
+                case PaperKind.A4Transverse:
+                    return PageMediaSizeName.Unknown;  //<--
+                case PaperKind.LetterExtraTransverse:
+                    return PageMediaSizeName.Unknown;  //<--
+                case PaperKind.APlus:
+                    return PageMediaSizeName.NorthAmericaSuperA;
+                case PaperKind.BPlus:
+                    return PageMediaSizeName.NorthAmericaSuperB;
+                case PaperKind.LetterPlus:
+                    return PageMediaSizeName.NorthAmericaLetterPlus;
+                case PaperKind.A4Plus:
+                    return PageMediaSizeName.OtherMetricA4Plus;
+                case PaperKind.A5Transverse:
+                    return PageMediaSizeName.Unknown;  //<-- 
+                case PaperKind.B5Transverse:
+                    return PageMediaSizeName.Unknown;  //<--
+                case PaperKind.A3Extra:
+                    return PageMediaSizeName.ISOA3Extra;
+                case PaperKind.A5Extra:
+                    return PageMediaSizeName.ISOA5Extra;
+                case PaperKind.B5Extra:
+                    return PageMediaSizeName.Unknown;  //<--
+                case PaperKind.A2:
+                    return PageMediaSizeName.ISOA2;
+                case PaperKind.A3Transverse:
+                    return PageMediaSizeName.Unknown;  //<--
+                case PaperKind.A3ExtraTransverse:
+                    return PageMediaSizeName.Unknown;  //<--
+                case PaperKind.JapaneseDoublePostcard:
+                    return PageMediaSizeName.JapanDoubleHagakiPostcard;
+                case PaperKind.A6:
+                    return PageMediaSizeName.ISOA6;
+                case PaperKind.JapaneseEnvelopeKakuNumber2:
+                    return PageMediaSizeName.JapanKaku2Envelope;
+                case PaperKind.JapaneseEnvelopeKakuNumber3:
+                    return PageMediaSizeName.JapanKaku3Envelope;
+                case PaperKind.JapaneseEnvelopeChouNumber3:
+                    return PageMediaSizeName.JapanChou3Envelope;
+                case PaperKind.JapaneseEnvelopeChouNumber4:
+                    return PageMediaSizeName.JapanChou4Envelope;
+                case PaperKind.LetterRotated:
+                    return PageMediaSizeName.NorthAmericaLetterRotated;
+                case PaperKind.A3Rotated:
+                    return PageMediaSizeName.ISOA3Rotated;
+                case PaperKind.A4Rotated:
+                    return PageMediaSizeName.ISOA4Rotated;
+                case PaperKind.A5Rotated:
+                    return PageMediaSizeName.ISOA5Rotated;
+                case PaperKind.B4JisRotated:
+                    return PageMediaSizeName.JISB4Rotated;
+                case PaperKind.B5JisRotated:
+                    return PageMediaSizeName.JISB5Rotated;
+                case PaperKind.JapanesePostcardRotated:
+                    return PageMediaSizeName.Unknown;  //<--
+                case PaperKind.JapaneseDoublePostcardRotated:
+                    return PageMediaSizeName.Unknown;  //<--
+                case PaperKind.A6Rotated:
+                    return PageMediaSizeName.ISOA6Rotated;
+                case PaperKind.JapaneseEnvelopeKakuNumber2Rotated:
+                    return PageMediaSizeName.JapanKaku2EnvelopeRotated;
+                case PaperKind.JapaneseEnvelopeKakuNumber3Rotated:
+                    return PageMediaSizeName.JapanKaku3EnvelopeRotated;
+                case PaperKind.JapaneseEnvelopeChouNumber3Rotated:
+                    return PageMediaSizeName.JapanChou3EnvelopeRotated;
+                case PaperKind.JapaneseEnvelopeChouNumber4Rotated:
+                    return PageMediaSizeName.JapanChou4EnvelopeRotated;
+                case PaperKind.B6Jis:
+                    return PageMediaSizeName.JISB6;
+                case PaperKind.B6JisRotated:
+                    return PageMediaSizeName.JISB6Rotated;
+                case PaperKind.Standard12x11:
+                    return PageMediaSizeName.Unknown;  //<--
+                case PaperKind.JapaneseEnvelopeYouNumber4:
+                    return PageMediaSizeName.JapanYou4Envelope;
+                case PaperKind.JapaneseEnvelopeYouNumber4Rotated:
+                    return PageMediaSizeName.JapanYou4EnvelopeRotated;
+                case PaperKind.Prc16K:
+                    return PageMediaSizeName.PRC16K;
+                case PaperKind.Prc32K:
+                    return PageMediaSizeName.PRC32K;
+                case PaperKind.Prc32KBig:
+                    return PageMediaSizeName.PRC32KBig;
+                case PaperKind.PrcEnvelopeNumber1:
+                    return PageMediaSizeName.PRC1Envelope;
+                case PaperKind.PrcEnvelopeNumber2:
+                    return PageMediaSizeName.PRC2Envelope;
+                case PaperKind.PrcEnvelopeNumber3:
+                    return PageMediaSizeName.PRC3Envelope;
+                case PaperKind.PrcEnvelopeNumber4:
+                    return PageMediaSizeName.PRC4Envelope;
+                case PaperKind.PrcEnvelopeNumber5:
+                    return PageMediaSizeName.PRC5Envelope;
+                case PaperKind.PrcEnvelopeNumber6:
+                    return PageMediaSizeName.PRC6Envelope;
+                case PaperKind.PrcEnvelopeNumber7:
+                    return PageMediaSizeName.PRC7Envelope;
+                case PaperKind.PrcEnvelopeNumber8:
+                    return PageMediaSizeName.PRC8Envelope;
+                case PaperKind.PrcEnvelopeNumber9:
+                    return PageMediaSizeName.PRC9Envelope;
+                case PaperKind.PrcEnvelopeNumber10:
+                    return PageMediaSizeName.PRC10Envelope;
+                case PaperKind.Prc16KRotated:
+                    return PageMediaSizeName.PRC16KRotated;
+                case PaperKind.Prc32KRotated:
+                    return PageMediaSizeName.PRC32KRotated;
+                case PaperKind.Prc32KBigRotated:
+                    return PageMediaSizeName.Unknown;  //<--
+                case PaperKind.PrcEnvelopeNumber1Rotated:
+                    return PageMediaSizeName.PRC1EnvelopeRotated;
+                case PaperKind.PrcEnvelopeNumber2Rotated:
+                    return PageMediaSizeName.PRC2EnvelopeRotated;
+                case PaperKind.PrcEnvelopeNumber3Rotated:
+                    return PageMediaSizeName.PRC3EnvelopeRotated;
+                case PaperKind.PrcEnvelopeNumber4Rotated:
+                    return PageMediaSizeName.PRC4EnvelopeRotated;
+                case PaperKind.PrcEnvelopeNumber5Rotated:
+                    return PageMediaSizeName.PRC5EnvelopeRotated;
+                case PaperKind.PrcEnvelopeNumber6Rotated:
+                    return PageMediaSizeName.PRC6EnvelopeRotated;
+                case PaperKind.PrcEnvelopeNumber7Rotated:
+                    return PageMediaSizeName.PRC7EnvelopeRotated;
+                case PaperKind.PrcEnvelopeNumber8Rotated:
+                    return PageMediaSizeName.PRC8EnvelopeRotated;
+                case PaperKind.PrcEnvelopeNumber9Rotated:
+                    return PageMediaSizeName.PRC9EnvelopeRotated;
+                case PaperKind.PrcEnvelopeNumber10Rotated:
+                    return PageMediaSizeName.PRC10EnvelopeRotated;
+                default:
+                    return PageMediaSizeName.Unknown;  //<--
+            }
+        }
+
+        public static PaperKind ConvertPaperMediaSizeNameEnumToPaperKindEnum(PageMediaSizeName inputPaperMediaSizeName)
+        {
+            switch (inputPaperMediaSizeName)
+            {
+                case PageMediaSizeName.ISOA2:
+                    return PaperKind.A2;
+                case PageMediaSizeName.ISOA3:
+                    return PaperKind.A3;
+                case PageMediaSizeName.ISOA3Extra:
+                    return PaperKind.A3Extra;
+                case PageMediaSizeName.ISOA3Rotated:
+                    return PaperKind.A3Rotated;
+                case PageMediaSizeName.ISOA4:
+                    return PaperKind.A4;
+                case PageMediaSizeName.ISOA4Extra:
+                    return PaperKind.A4Extra;
+                case PageMediaSizeName.ISOA4Rotated:
+                    return PaperKind.A4Rotated;
+                case PageMediaSizeName.ISOA5:
+                    return PaperKind.A5;
+                case PageMediaSizeName.ISOA5Extra:
+                    return PaperKind.A5Extra;
+                case PageMediaSizeName.ISOA5Rotated:
+                    return PaperKind.A5Rotated;
+                case PageMediaSizeName.ISOA6:
+                    return PaperKind.A6;
+                case PageMediaSizeName.ISOA6Rotated:
+                    return PaperKind.A6Rotated;
+                case PageMediaSizeName.ISOB4:
+                    return PaperKind.B4;
+                case PageMediaSizeName.ISOB4Envelope:
+                    return PaperKind.B4Envelope;
+                case PageMediaSizeName.ISOB5Envelope:
+                    return PaperKind.B5;
+                case PageMediaSizeName.ISOB5Extra:
+                    return PaperKind.B5Extra;
+                case PageMediaSizeName.ISODLEnvelope:
+                    return PaperKind.DLEnvelope;
+                case PageMediaSizeName.ISODLEnvelopeRotated:
+                    return PaperKind.DLEnvelope;  //<--                
+                case PageMediaSizeName.JapanChou3Envelope:
+                    return PaperKind.JapaneseEnvelopeChouNumber3;
+                case PageMediaSizeName.JapanChou3EnvelopeRotated:
+                    return PaperKind.JapaneseEnvelopeChouNumber3Rotated;
+                case PageMediaSizeName.JapanChou4Envelope:
+                    return PaperKind.JapaneseEnvelopeChouNumber4;
+                case PageMediaSizeName.JapanChou4EnvelopeRotated:
+                    return PaperKind.JapaneseEnvelopeChouNumber4Rotated;
+                case PageMediaSizeName.JapanDoubleHagakiPostcard:
+                    return PaperKind.JapaneseDoublePostcard;
+                case PageMediaSizeName.JapanDoubleHagakiPostcardRotated:
+                    return PaperKind.JapaneseDoublePostcardRotated;
+                case PageMediaSizeName.JapanHagakiPostcard:
+                    return PaperKind.JapanesePostcard;
+                case PageMediaSizeName.JapanHagakiPostcardRotated:
+                    return PaperKind.JapanesePostcardRotated;
+                case PageMediaSizeName.JapanKaku2Envelope:
+                    return PaperKind.JapaneseEnvelopeKakuNumber2;
+                case PageMediaSizeName.JapanKaku2EnvelopeRotated:
+                    return PaperKind.JapaneseEnvelopeKakuNumber2Rotated;
+                case PageMediaSizeName.JapanKaku3Envelope:
+                    return PaperKind.JapaneseEnvelopeKakuNumber3;
+                case PageMediaSizeName.JapanKaku3EnvelopeRotated:
+                    return PaperKind.JapaneseEnvelopeKakuNumber3Rotated;
+                case PageMediaSizeName.JapanYou4Envelope:
+                    return PaperKind.JapaneseEnvelopeYouNumber4;
+                case PageMediaSizeName.JapanYou4EnvelopeRotated:
+                    return PaperKind.JapaneseEnvelopeYouNumber4Rotated;
+                case PageMediaSizeName.JISB4Rotated:
+                    return PaperKind.B4JisRotated;
+                case PageMediaSizeName.JISB5Rotated:
+                    return PaperKind.B5JisRotated;
+                case PageMediaSizeName.JISB6:
+                    return PaperKind.B6Jis;
+                case PageMediaSizeName.JISB6Rotated:
+                    return PaperKind.B6JisRotated;
+                case PageMediaSizeName.NorthAmerica10x11:
+                    return PaperKind.Standard10x11;
+                case PageMediaSizeName.NorthAmerica10x14:
+                    return PaperKind.Standard10x14;
+                case PageMediaSizeName.NorthAmerica11x17:
+                    return PaperKind.Standard11x17;
+                case PageMediaSizeName.NorthAmericaCSheet:
+                    return PaperKind.CSheet;
+                case PageMediaSizeName.NorthAmericaDSheet:
+                    return PaperKind.DSheet;
+                case PageMediaSizeName.NorthAmericaESheet:
+                    return PaperKind.ESheet;
+                case PageMediaSizeName.NorthAmericaExecutive:
+                    return PaperKind.Executive;
+                case PageMediaSizeName.NorthAmericaGermanLegalFanfold:
+                    return PaperKind.GermanLegalFanfold;
+                case PageMediaSizeName.NorthAmericaGermanStandardFanfold:
+                    return PaperKind.GermanStandardFanfold;
+                case PageMediaSizeName.NorthAmericaLegal:
+                    return PaperKind.Legal;
+                case PageMediaSizeName.NorthAmericaLegalExtra:
+                    return PaperKind.LegalExtra;
+                case PageMediaSizeName.NorthAmericaLetter:
+                    return PaperKind.Letter;
+                case PageMediaSizeName.NorthAmericaLetterExtra:
+                    return PaperKind.LetterExtra;
+                case PageMediaSizeName.NorthAmericaLetterPlus:
+                    return PaperKind.LetterPlus;
+                case PageMediaSizeName.NorthAmericaLetterRotated:
+                    return PaperKind.LetterRotated;
+                case PageMediaSizeName.NorthAmericaMonarchEnvelope:
+                    return PaperKind.MonarchEnvelope;
+                case PageMediaSizeName.NorthAmericaNote:
+                    return PaperKind.Note;
+                case PageMediaSizeName.NorthAmericaNumber10Envelope:
+                    return PaperKind.Number10Envelope;
+                case PageMediaSizeName.NorthAmericaNumber10EnvelopeRotated:
+                    return PaperKind.Number10Envelope;  //<--
+                case PageMediaSizeName.NorthAmericaNumber11Envelope:
+                    return PaperKind.Number11Envelope;
+                case PageMediaSizeName.NorthAmericaNumber12Envelope:
+                    return PaperKind.Number12Envelope;
+                case PageMediaSizeName.NorthAmericaNumber14Envelope:
+                    return PaperKind.Number14Envelope;
+                case PageMediaSizeName.NorthAmericaNumber9Envelope:
+                    return PaperKind.Number9Envelope;
+                case PageMediaSizeName.NorthAmericaPersonalEnvelope:
+                    return PaperKind.PersonalEnvelope;
+                case PageMediaSizeName.NorthAmericaQuarto:
+                    return PaperKind.Quarto;
+                case PageMediaSizeName.NorthAmericaStatement:
+                    return PaperKind.Statement;
+                case PageMediaSizeName.NorthAmericaSuperA:
+                    return PaperKind.APlus;
+                case PageMediaSizeName.NorthAmericaSuperB:
+                    return PaperKind.BPlus;
+                case PageMediaSizeName.NorthAmericaTabloid:
+                    return PaperKind.Tabloid;
+                case PageMediaSizeName.NorthAmericaTabloidExtra:
+                    return PaperKind.TabloidExtra;
+                case PageMediaSizeName.OtherMetricA4Plus:
+                    return PaperKind.A4Plus;
+                case PageMediaSizeName.OtherMetricFolio:
+                    return PaperKind.Folio;
+                case PageMediaSizeName.OtherMetricInviteEnvelope:
+                    return PaperKind.InviteEnvelope;
+                case PageMediaSizeName.OtherMetricItalianEnvelope:
+                    return PaperKind.ItalyEnvelope;
+                case PageMediaSizeName.PRC10Envelope:
+                    return PaperKind.PrcEnvelopeNumber10;
+                case PageMediaSizeName.PRC10EnvelopeRotated:
+                    return PaperKind.PrcEnvelopeNumber10Rotated;
+                case PageMediaSizeName.PRC16K:
+                    return PaperKind.Prc16K;
+                case PageMediaSizeName.PRC16KRotated:
+                    return PaperKind.Prc16KRotated;
+                case PageMediaSizeName.PRC1Envelope:
+                    return PaperKind.PrcEnvelopeNumber1;
+                case PageMediaSizeName.PRC1EnvelopeRotated:
+                    return PaperKind.PrcEnvelopeNumber1Rotated;
+                case PageMediaSizeName.PRC2Envelope:
+                    return PaperKind.PrcEnvelopeNumber2;
+                case PageMediaSizeName.PRC2EnvelopeRotated:
+                    return PaperKind.PrcEnvelopeNumber2Rotated;
+                case PageMediaSizeName.PRC32K:
+                    return PaperKind.Prc32K;
+                case PageMediaSizeName.PRC32KBig:
+                    return PaperKind.Prc32KBig;
+                case PageMediaSizeName.PRC32KRotated:
+                    return PaperKind.Prc32KRotated;
+                case PageMediaSizeName.PRC3Envelope:
+                    return PaperKind.PrcEnvelopeNumber3;
+                case PageMediaSizeName.PRC3EnvelopeRotated:
+                    return PaperKind.PrcEnvelopeNumber3Rotated;
+                case PageMediaSizeName.PRC4Envelope:
+                    return PaperKind.PrcEnvelopeNumber4;
+                case PageMediaSizeName.PRC4EnvelopeRotated:
+                    return PaperKind.PrcEnvelopeNumber4Rotated;
+                case PageMediaSizeName.PRC5Envelope:
+                    return PaperKind.PrcEnvelopeNumber5;
+                case PageMediaSizeName.PRC5EnvelopeRotated:
+                    return PaperKind.PrcEnvelopeNumber5Rotated;
+                case PageMediaSizeName.PRC6Envelope:
+                    return PaperKind.PrcEnvelopeNumber6;
+                case PageMediaSizeName.PRC6EnvelopeRotated:
+                    return PaperKind.PrcEnvelopeNumber6Rotated;
+                case PageMediaSizeName.PRC7Envelope:
+                    return PaperKind.PrcEnvelopeNumber7;
+                case PageMediaSizeName.PRC7EnvelopeRotated:
+                    return PaperKind.PrcEnvelopeNumber7Rotated;
+                case PageMediaSizeName.PRC8Envelope:
+                    return PaperKind.PrcEnvelopeNumber8;
+                case PageMediaSizeName.PRC8EnvelopeRotated:
+                    return PaperKind.PrcEnvelopeNumber8Rotated;
+                case PageMediaSizeName.PRC9Envelope:
+                    return PaperKind.PrcEnvelopeNumber9;
+                case PageMediaSizeName.PRC9EnvelopeRotated:
+                    return PaperKind.PrcEnvelopeNumber9Rotated;
+
+                case PageMediaSizeName.BusinessCard:
+                case PageMediaSizeName.CreditCard:
+                case PageMediaSizeName.ISOA0:
+                case PageMediaSizeName.ISOA1:
+                case PageMediaSizeName.ISOA10:
+                case PageMediaSizeName.ISOA7:
+                case PageMediaSizeName.ISOA8:
+                case PageMediaSizeName.ISOA9:
+                case PageMediaSizeName.ISOB0:
+                case PageMediaSizeName.ISOB1:
+                case PageMediaSizeName.ISOB10:
+                case PageMediaSizeName.ISOB2:
+                case PageMediaSizeName.ISOB3:
+                case PageMediaSizeName.ISOB7:
+                case PageMediaSizeName.ISOB8:
+                case PageMediaSizeName.ISOB9:
+                case PageMediaSizeName.ISOC0:
+                case PageMediaSizeName.ISOC1:
+                case PageMediaSizeName.ISOC10:
+                case PageMediaSizeName.ISOC2:
+                case PageMediaSizeName.ISOC3:
+                case PageMediaSizeName.ISOC3Envelope:
+                case PageMediaSizeName.ISOC4:
+                case PageMediaSizeName.ISOC4Envelope:
+                case PageMediaSizeName.ISOC5:
+                case PageMediaSizeName.ISOC5Envelope:
+                case PageMediaSizeName.ISOC6:
+                case PageMediaSizeName.ISOC6C5Envelope:
+                case PageMediaSizeName.ISOC6Envelope:
+                case PageMediaSizeName.ISOC7:
+                case PageMediaSizeName.ISOC8:
+                case PageMediaSizeName.ISOC9:
+                case PageMediaSizeName.ISOSRA3:
+                case PageMediaSizeName.Japan2LPhoto:
+                case PageMediaSizeName.JapanLPhoto:
+                case PageMediaSizeName.JapanQuadrupleHagakiPostcard:
+                case PageMediaSizeName.JapanYou1Envelope:
+                case PageMediaSizeName.JapanYou2Envelope:
+                case PageMediaSizeName.JapanYou3Envelope:
+                case PageMediaSizeName.JapanYou6Envelope:
+                case PageMediaSizeName.JapanYou6EnvelopeRotated:
+                case PageMediaSizeName.JISB0:
+                case PageMediaSizeName.JISB1:
+                case PageMediaSizeName.JISB10:
+                case PageMediaSizeName.JISB2:
+                case PageMediaSizeName.JISB3:
+                case PageMediaSizeName.JISB4:
+                case PageMediaSizeName.JISB5:
+                case PageMediaSizeName.JISB7:
+                case PageMediaSizeName.JISB8:
+                case PageMediaSizeName.JISB9:
+                case PageMediaSizeName.NorthAmerica14x17:
+                case PageMediaSizeName.NorthAmerica10x12:
+                case PageMediaSizeName.NorthAmerica4x6:
+                case PageMediaSizeName.NorthAmerica4x8:
+                case PageMediaSizeName.NorthAmerica5x7:
+                case PageMediaSizeName.NorthAmerica8x10:
+                case PageMediaSizeName.NorthAmerica9x11:
+                case PageMediaSizeName.NorthAmericaArchitectureASheet:
+                case PageMediaSizeName.NorthAmericaArchitectureBSheet:
+                case PageMediaSizeName.NorthAmericaArchitectureCSheet:
+                case PageMediaSizeName.NorthAmericaArchitectureDSheet:
+                case PageMediaSizeName.NorthAmericaArchitectureESheet:
+                case PageMediaSizeName.OtherMetricA3Plus:
+                case PageMediaSizeName.Roll04Inch:
+                case PageMediaSizeName.Roll06Inch:
+                case PageMediaSizeName.Roll08Inch:
+                case PageMediaSizeName.Roll12Inch:
+                case PageMediaSizeName.Roll15Inch:
+                case PageMediaSizeName.Roll18Inch:
+                case PageMediaSizeName.Roll22Inch:
+                case PageMediaSizeName.Roll24Inch:
+                case PageMediaSizeName.Roll30Inch:
+                case PageMediaSizeName.Roll36Inch:
+                case PageMediaSizeName.Roll54Inch:
+                case PageMediaSizeName.Unknown:
+                default:
+                    return PaperKind.A4;
+            }
+        }
+    }
+}

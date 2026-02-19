@@ -1,0 +1,392 @@
+﻿<wizards:WizardPage
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:sys="clr-namespace:System;assembly=mscorlib" 
+    xmlns:local="clr-namespace:ForeSite.Presentation.Wizards.Common"
+    
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:fee="clr-namespace:ForeSite.Presentation.Controls.EntityEditors"
+    xmlns:rscmf="clr-namespace:Resolv.CMF.UI.WPF;assembly=ResolvCMF.UI.WPF"
+    xmlns:rscmfve="clr-namespace:Resolv.CMF.UI.WPF.ValueEditors;assembly=ResolvCMF.UI.WPF"
+    xmlns:extToolkit="http://schemas.microsoft.com/winfx/2006/xaml/presentation/toolkit/extended"
+    
+    xmlns:wizards="clr-namespace:ForeSite.Presentation.Wizards"
+    xmlns:rswpfc="clr-namespace:Resolv.WPF.DataBinding.Conversion;assembly=Resolv.WPF"
+    x:Class="ForeSite.Presentation.Wizards.Common.BuildingDetailsPage"
+
+    mc:Ignorable="d"
+    d:DesignHeight="550" d:DesignWidth="800"
+    Title="Building Details"
+    >
+    <!-- Test background for designer (paste in above) -->
+    <!-- Background="{StaticResource Gradient_DocumentBackground}" -->
+
+    <Page.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <!-- Use this if it's possible to fix designer support. Much more memory efficient! -->
+                <!-- <Presentation:SharedResourceDictionary Source="pack://application:,,,/ForeSite;component/Resources/Styles/Form.xaml" /> -->
+    
+                <ResourceDictionary Source="/Resources/Styles/Form.xaml"/>
+            </ResourceDictionary.MergedDictionaries>
+
+            <!-- This is how to populate a combo box with Enum values -->
+            <!--
+            <ObjectDataProvider x:Key="awningType" MethodName="GetValues" ObjectType="{x:Type sys:Enum}">
+                <ObjectDataProvider.MethodParameters>
+                    <x:Type TypeName="local:BuildingDetailsAwningType" />
+                </ObjectDataProvider.MethodParameters>
+            </ObjectDataProvider>
+            
+            <ComboBox x:Name="cboFrontAwningType" ItemsSource="{Binding Source={StaticResource awningType}}">
+            </ComboBox>
+           
+            -->
+
+            <DataTemplate x:Key="DataTemplate_AwningTypeOption">
+                <StackPanel Orientation="Horizontal">
+                    <Rectangle Width="16" Height="16" Stroke="#666666" StrokeThickness="1" Margin="0 0 5 0" Fill="{Binding Path=Value.Color, FallbackValue='#00FFFFFF'}"></Rectangle>
+                    <TextBlock Text="{Binding Path=Title}" />
+                </StackPanel>
+            </DataTemplate>
+
+            <local:AwningTypeToWidthHeightVisibilityConverter x:Key="converterAwingTypeToWidthHeightVisibility"/>
+
+            <rswpfc:BooleanToVisibilityConverter x:Key="converterBooleanToVisibilityCollapsed" />
+            
+        </ResourceDictionary>
+        
+    </Page.Resources>
+    
+
+    <Grid Grid.Row="1" HorizontalAlignment="stretch" VerticalAlignment="Stretch">
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="*"></ColumnDefinition>
+            <ColumnDefinition Width="5"></ColumnDefinition>
+            <ColumnDefinition Width="402"></ColumnDefinition>
+        </Grid.ColumnDefinitions>
+
+        <TabControl Grid.Column="0" Grid.Row="0">
+            <TabItem Header="Basic Details">
+            <AdornerDecorator>
+                <Grid Grid.Column="0">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="5"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="5"/>
+                        <RowDefinition Height="Auto"/>
+                    </Grid.RowDefinitions>
+
+                    <Border Grid.Row="0" Style="{StaticResource Border_Group}">
+                        <Grid Margin="5 5 5 3">
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="Auto" />
+                                <RowDefinition Height="Auto" />
+                                <RowDefinition Height="Auto" />
+                                <RowDefinition Height="Auto" />
+                                <RowDefinition Height="Auto" />
+                                <RowDefinition Height="Auto" />
+                                <RowDefinition Height="Auto" />
+                                </Grid.RowDefinitions>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="33*" />
+                                <ColumnDefinition Width="30" />
+                                <ColumnDefinition Width="33*" />
+                                <ColumnDefinition Width="30" />
+                                <ColumnDefinition Width="33*" />
+                            </Grid.ColumnDefinitions>
+
+                            <rscmf:EntitySelectorComboBox x:Name="cboWindcode" Grid.Row="2" Grid.Column="0" Grid.ColumnSpan="5" FilterClassName="ForeSite.Designer.WindCode" SelectedValue="{Binding Path=WindCode, ValidatesOnDataErrors=True}"></rscmf:EntitySelectorComboBox>
+                            <Label Margin="0,3,0,0" Grid.Row="1" Grid.Column="0" Grid.ColumnSpan="5" FontWeight="Normal" FontSize="11" Padding="0,1,0,2" >wind code</Label>
+
+                            <TextBox x:Name="txtLength" Grid.Row="4" Grid.Column="0" Text="{Binding Path= BuildingLength, ValidatesOnDataErrors=True, UpdateSourceTrigger=PropertyChanged}" IsEnabled="{Binding Path=WindCodeIsValid}"/>
+                            <Label Margin="0,3,0,0" FontWeight="Normal" FontSize="11" Padding="0,1,0,2" Grid.Row="3" Grid.Column="0" IsEnabled="{Binding Path=WindCodeIsValid}">length(L)</Label>
+
+                            <TextBox x:Name="txtWidth" Grid.Row="4" Grid.Column="2" Text="{Binding Path= BuildingWidth, ValidatesOnDataErrors=True, UpdateSourceTrigger=PropertyChanged}" IsEnabled="{Binding Path=WindCodeIsValid}"></TextBox>
+                                <Label  Margin="0,3,0,0" FontWeight="Normal" FontSize="11" Padding="0,1,0,2" Grid.Row="3" Grid.Column="2" IsEnabled="{Binding Path=WindCodeIsValid}">width(W)</Label>
+
+                            <TextBox x:Name="txtHeight" Grid.Row="4" Grid.Column="4" Text="{Binding Path= BuildingHeight, ValidatesOnDataErrors=True, UpdateSourceTrigger=PropertyChanged}" IsEnabled="{Binding Path=WindCodeIsValid}"></TextBox>
+                            <Label Margin="0,3,0,0" FontWeight="Normal" FontSize="11" Padding="0,1,0,2" Grid.Row="3" Grid.Column="4" IsEnabled="{Binding Path=WindCodeIsValid}">height(H)</Label>
+
+
+                            <ComboBox x:Name="cboRoofPitch" Grid.Row="6" Grid.Column="2" IsEnabled="{Binding Path=WindCodeIsValid}" ItemsSource="{Binding Path= RoofPitchOptions}" SelectedValue="{Binding Path= BuildingRoofPitch, ValidatesOnDataErrors=True}" MinWidth="10"></ComboBox>
+                            <Label  Margin="0,3,0,0" Grid.Row="5" Grid.Column="2" IsEnabled="{Binding Path=WindCodeIsValid}" FontWeight="Normal" FontSize="11" Padding="0,1,0,2">roof pitch</Label>
+
+                                <extToolkit:IntegerUpDown x:Name="numBays" Grid.Row="6" Grid.Column="4"
+                                              Value="{Binding Path= BuildingBayCount, ValidatesOnDataErrors=True, UpdateSourceTrigger=PropertyChanged}"
+                                              Minimum="{Binding Path= BuildingMinBays}"
+                                              Maximum="{Binding Path= BuildingMaxBays}"
+                                              IsEnabled="{Binding Path=WindCodeIsValid}"
+                                              />
+                                <Label Margin="0,3,0,0" Grid.Row="5" Grid.Column="4" IsEnabled="{Binding Path=WindCodeIsValid}" FontWeight="Normal" FontSize="11" Padding="0,1,0,2">number of bays</Label>
+
+                            </Grid>
+                    </Border>
+
+                    <Border Grid.Row="2" Style="{StaticResource Border_Group}">
+                        <Grid Margin="5, 3">
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="Auto" />
+                                <RowDefinition Height="Auto" />
+                                <RowDefinition Height="Auto" />
+                                <RowDefinition Height="Auto" />
+                                <RowDefinition Height="Auto" />
+                                <RowDefinition Height="Auto" />
+                                <RowDefinition Height="Auto" />
+                                <RowDefinition Height="Auto" />
+                                <RowDefinition Height="Auto" />
+                            </Grid.RowDefinitions>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="50*" />
+                                <ColumnDefinition Width="30" />
+                                <ColumnDefinition Width="50*" />
+                            </Grid.ColumnDefinitions>
+
+                            <Label Margin="0,0,0,5" FontWeight="DemiBold" FontSize="11" Padding="0,1,0,2" Grid.Row="0" Grid.ColumnSpan="5">Roof, Gutters and Downpipes</Label>
+
+                            <ComboBox IsEnabled="{Binding WindCodeIsValid}" x:Name="cboRoofSheetingType" Grid.Row="2" Grid.Column="0" ItemsSource="{Binding RoofProfileOptions}" SelectedValue="{Binding RoofProfile, ValidatesOnDataErrors=True}">
+                                <ComboBox.ItemTemplate>
+                                    <DataTemplate>
+                                        <TextBlock Text="{Binding Title}" />
+                                    </DataTemplate>
+                                </ComboBox.ItemTemplate>
+                            </ComboBox>
+                            <Label IsEnabled="{Binding WindCodeIsValid}" Margin="0,2,0,0" FontWeight="Normal" FontSize="11" Padding="0,1,0,2" Grid.Row="1" Grid.Column="0">roof sheeting type</Label>
+
+                            <ComboBox IsEnabled="{Binding WindCodeIsValid}" x:Name="cboRoofSheetingFinish" Grid.Row="2" Grid.Column="2" ItemsSource="{Binding RoofFinishOptions}" SelectedValue="{Binding RoofFinish, ValidatesOnDataErrors=True}" ComboBox.ItemTemplate="{StaticResource DataTemplate_FinishPicker}" Height="24" VerticalAlignment="Top"></ComboBox>
+                            <Label IsEnabled="{Binding WindCodeIsValid}" Margin="0,2,0,0" FontWeight="Normal" FontSize="11" Padding="0,1,0,2" Grid.Row="1" Grid.Column="2">roof sheeting finish</Label>
+
+
+
+                            <ComboBox IsEnabled="{Binding WindCodeIsValid}" x:Name="cboGutterType" Margin="0 0 0 0" Grid.Row="4" Grid.Column="0" ItemsSource="{Binding GutterProfileOptions}" SelectedValue="{Binding GutterProfile, ValidatesOnDataErrors=True}">
+                                <ComboBox.ItemTemplate>
+                                    <DataTemplate>
+                                        <TextBlock Text="{Binding Title}" />
+                                    </DataTemplate>
+                                </ComboBox.ItemTemplate>
+                            </ComboBox>
+                            <Label IsEnabled="{Binding WindCodeIsValid}" Margin="0,3,0,0" FontWeight="Normal" FontSize="11" Padding="0,1,0,2" Grid.Row="3" Grid.Column="0">gutter type</Label>
+                            
+                            <ComboBox IsEnabled="{Binding WindCodeIsValid}" x:Name="cboGutterFinish" Margin="0 0 0 0" Grid.Row="4" Grid.Column="2" ItemsSource="{Binding GutterFinishOptions}" SelectedValue="{Binding GutterFinish, ValidatesOnDataErrors=True}" ComboBox.ItemTemplate="{StaticResource DataTemplate_FinishPicker}"></ComboBox>
+                            <Label IsEnabled="{Binding WindCodeIsValid}" Margin="0,3,0,0" FontWeight="Normal" FontSize="11" Padding="0,1,0,2" Grid.Row="3" Grid.Column="2">gutter finish</Label>
+
+                            <ComboBox IsEnabled="{Binding WindCodeIsValid}" x:Name="cboBargeCapFinish" Grid.Row="6" Grid.Column="0" ItemsSource="{Binding BargeCapFinishOptions}" SelectedValue="{Binding BargeCapFinish, ValidatesOnDataErrors=True}" SelectedValuePath="Value" ComboBox.ItemTemplate="{StaticResource DataTemplate_FinishOptionPicker}"></ComboBox>
+                            <Label IsEnabled="{Binding WindCodeIsValid}" Margin="0,3,0,0" FontWeight="Normal" FontSize="11" Padding="0,1,0,2" Grid.Row="5" Grid.Column="0">barge cap finish</Label>
+
+                            <ComboBox IsEnabled="{Binding WindCodeIsValid}" x:Name="cboDownpipeType" Margin="0 0 0 0" Grid.Row="8" Grid.Column="0" ItemsSource="{Binding DownpipeProfileOptions}" SelectedValue="{Binding DownpipeProfile, ValidatesOnDataErrors=True}">
+                                <ComboBox.ItemTemplate>
+                                    <DataTemplate>
+                                        <TextBlock Text="{Binding Title, FallbackValue='(Error: Could not get item title)'}" />
+                                    </DataTemplate>
+                                </ComboBox.ItemTemplate>
+                            </ComboBox>
+                            <Label IsEnabled="{Binding WindCodeIsValid}" Margin="0,3,0,0" FontWeight="Normal" FontSize="11" Padding="0,1,0,2" Grid.Row="7" Grid.Column="0">downpipe type</Label>
+
+                            <ComboBox IsEnabled="{Binding WindCodeIsValid}" x:Name="cboDownpipeFinish" Grid.Row="8" Grid.Column="2" ItemsSource="{Binding DownpipeFinishOptions}" SelectedValue="{Binding DownpipeFinish, ValidatesOnDataErrors=True}" SelectedValuePath="Value" ComboBox.ItemTemplate="{StaticResource DataTemplate_FinishOptionPicker}"></ComboBox>
+                            <Label IsEnabled="{Binding WindCodeIsValid}" Margin="0,3,0,0" FontWeight="Normal" FontSize="11" Padding="0,1,0,2" Grid.Row="7" Grid.Column="2">downpipe finish</Label>
+                        </Grid>
+                    </Border>
+
+                    <Border Grid.Row="4" Style="{StaticResource Border_Group}">
+                        <Grid Margin="5, 3">
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="Auto" />
+                                <RowDefinition Height="Auto" />
+                                <RowDefinition Height="Auto" />
+                                <RowDefinition Height="Auto" />
+                                <RowDefinition Height="Auto" />
+                            </Grid.RowDefinitions>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="50*" />
+                                <ColumnDefinition Width="30" />
+                                <ColumnDefinition Width="50*" />
+                            </Grid.ColumnDefinitions>
+
+                            <Label Margin="0,0,0,5" FontWeight="DemiBold" FontSize="11" Padding="0,1,0,2" Grid.Row="0" Grid.ColumnSpan="1">Walls and Openings</Label>
+                            <CheckBox Grid.Column="5" HorizontalAlignment="Right" IsChecked="{Binding Path=BuildingIsEnclosed}" IsEnabled="{Binding WindCodeIsValid}">Enclose Building</CheckBox>
+
+                            
+                            <Label IsEnabled="{Binding WindCodeIsValid}" Margin="0,2,0,0" FontWeight="Normal" FontSize="11" Padding="0,1,0,2" Grid.Row="1" Grid.Column="0">wall sheeting type</Label>
+                            <ComboBox IsEnabled="{Binding WindCodeIsValid}" x:Name="cboWallSheetingType" Grid.Row="2" Grid.Column="0" ItemsSource="{Binding WallProfileOptions}" SelectedValue="{Binding WallProfile, ValidatesOnDataErrors=True}">
+                                <ComboBox.ItemTemplate>
+                                    <DataTemplate>
+                                        <TextBlock Text="{Binding Title}" />
+                                    </DataTemplate>
+                                </ComboBox.ItemTemplate>
+                            </ComboBox>
+                            
+                            <Label IsEnabled="{Binding WindCodeIsValid}" Margin="0,2,0,0" FontWeight="Normal" FontSize="11" Padding="0,1,0,2" Grid.Row="1" Grid.Column="2">wall sheeting finish</Label>
+                            <ComboBox IsEnabled="{Binding WindCodeIsValid}" x:Name="cboWallSheetingFinish" Grid.Row="2" Grid.Column="2" ItemsSource="{Binding WallFinishOptions}" SelectedValue="{Binding WallFinish, ValidatesOnDataErrors=True}" ComboBox.ItemTemplate="{StaticResource DataTemplate_FinishPicker}"></ComboBox>
+
+                            <Label IsEnabled="{Binding WindCodeIsValid}" Margin="0,3,0,0" FontWeight="Normal" FontSize="11" Padding="0,1,0,2" Grid.Row="3" Grid.Column="0">window/door flashing finish</Label>
+                            <ComboBox IsEnabled="{Binding WindCodeIsValid}" x:Name="cboOpeningFlashingFinish" Grid.Row="4" Grid.Column="0" ItemsSource="{Binding FlashingFinishOptions}" SelectedValue="{Binding FlashingFinish, ValidatesOnDataErrors=True}" SelectedValuePath="Value" ComboBox.ItemTemplate="{StaticResource DataTemplate_FinishOptionPicker}"></ComboBox>
+                           
+                            <Label IsEnabled="{Binding WindCodeIsValid}" Margin="0,3,0,0" FontWeight="Normal" FontSize="11" Padding="0,1,0,2" Grid.Row="3" Grid.Column="2">window/door finish</Label>
+                            <ComboBox IsEnabled="{Binding WindCodeIsValid}" x:Name="cboOpeningFinish" Grid.Row="4" Grid.Column="2" ItemsSource="{Binding OpeningFinishOptions}" SelectedValue="{Binding OpeningFinish, ValidatesOnDataErrors=True}" SelectedValuePath="Value" ComboBox.ItemTemplate="{StaticResource DataTemplate_FinishOptionPicker}"></ComboBox>
+                        </Grid>
+                    </Border>
+
+
+                </Grid>
+                </AdornerDecorator>
+
+
+            </TabItem>
+            <TabItem x:Name="tabFrontAwning" Header="Front Awning" IsEnabled="{Binding Path=AwningIsAllowed}">
+                <AdornerDecorator>
+                    <Border Grid.Row="0" Style="{StaticResource Border_Group}">
+                        <Grid Margin="5">
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="Auto" />
+                                <RowDefinition Height="Auto" />
+                                <RowDefinition Height="Auto" />
+                                <RowDefinition Height="Auto" />
+                                <RowDefinition Height="Auto" />
+                            </Grid.RowDefinitions>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="40*" />
+                                <ColumnDefinition Width="30" />
+                                <ColumnDefinition Width="99" />
+                                <ColumnDefinition Width="10" />
+                                <ColumnDefinition Width="30*" />
+                            </Grid.ColumnDefinitions>
+
+
+                            <StackPanel Grid.Row="3" Grid.ColumnSpan="6" Visibility="{Binding Path=FrontAwningType, Converter={StaticResource converterAwingTypeToWidthHeightVisibility}, ConverterParameter='Width'}">
+                                <CheckBox 
+                                    HorizontalAlignment="Left" 
+                                    IsChecked="{Binding Path=FrontAwningIsEnclosed}" 
+                                    IsEnabled="{Binding Path=BuildingIsEnclosed}"
+                                    Margin="0 10 0 0"                              
+                                    >Enclose Awning
+                                </CheckBox>
+
+                                <Label Margin="17 0 0 0" Padding="0 3 0 0" FontSize="11" Visibility="{Binding Path=BuildingIsEnclosed, Converter={StaticResource converterBooleanToVisibilityCollapsed}, ConverterParameter='Negate'}">to enable this option you must enclose the main building</Label>
+                            </StackPanel>
+
+
+                            <ComboBox x:Name="cboFrontAwningType" Grid.Row="2" Grid.Column="0"
+                                    ItemsSource="{Binding Path=FrontAwningTypeOptions}" 
+                                    SelectedValue="{Binding Path= FrontAwningType}"
+                                      IsEnabled="{Binding WindCodeIsValid}"
+                                      SelectedValuePath="Value"
+                                      DisplayMemberPath="Description"
+                                      >
+                            </ComboBox>
+                            <Label Margin="0,3,0,0" FontWeight="Normal" FontSize="11" Padding="0,1,0,2" Grid.Row="1" Grid.Column="0">awning type</Label>
+
+                            <TextBox x:Name="txtFrontAwningWidth" Grid.Row="2" Grid.Column="2" 
+                             Text="{Binding Path= FrontAwningWidth, ValidatesOnDataErrors=True, UpdateSourceTrigger=PropertyChanged}" 
+                             IsEnabled="{Binding WindCodeIsValid}"
+                             Visibility="{Binding Path= FrontAwningType, Converter={StaticResource converterAwingTypeToWidthHeightVisibility}, ConverterParameter='Width'}">
+                            </TextBox>
+                            <Label Margin="0,3,0,0" FontWeight="Normal" FontSize="11" Padding="0,1,0,2" Grid.Row="1" Grid.Column="2"
+                           Visibility="{Binding Path= FrontAwningType, Converter={StaticResource converterAwingTypeToWidthHeightVisibility}, ConverterParameter='Width'}">
+                                width
+                            </Label>
+
+                            <TextBox x:Name="txtFrontAwningHeight" Grid.Row="2" Grid.Column="4" 
+                             Text="{Binding Path= FrontAwningHeight, ValidatesOnDataErrors=True, UpdateSourceTrigger=PropertyChanged}"
+                             IsEnabled="{Binding WindCodeIsValid}"
+                             Visibility="{Binding Path= FrontAwningType, Converter={StaticResource converterAwingTypeToWidthHeightVisibility}, ConverterParameter='Height'}">
+                            </TextBox>
+                            <Label Margin="0,3,0,0" FontWeight="Normal" FontSize="11" Padding="0,1,0,2" Grid.Row="1" Grid.Column="4"
+                           Visibility="{Binding Path= FrontAwningType, Converter={StaticResource converterAwingTypeToWidthHeightVisibility}, ConverterParameter='Height'}">
+                                height
+                            </Label>
+                        </Grid>
+                    </Border>
+                </AdornerDecorator>
+            </TabItem>
+
+
+            <TabItem x:Name="tabRearAwning" Header="Rear Awning"  IsEnabled="{Binding Path=AwningIsAllowed}">
+                <AdornerDecorator>
+                    <Border Grid.Row="0" Style="{StaticResource Border_Group}" VerticalAlignment="Stretch">
+                        <Grid Margin="5">
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="Auto" />
+                                <RowDefinition Height="Auto" />
+                                <RowDefinition Height="Auto" />
+                                <RowDefinition Height="Auto" />
+                            </Grid.RowDefinitions>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="40*" />
+                                <ColumnDefinition Width="30" />
+                                <ColumnDefinition Width="30*" />
+                                <ColumnDefinition Width="10" />
+                                <ColumnDefinition Width="30*" />
+                            </Grid.ColumnDefinitions>
+
+                            <ComboBox x:Name="cboRearAwningType" Grid.Row="2" Grid.Column="0"
+                        ItemsSource="{Binding Path=RearAwningTypeOptions}"  
+                        SelectedValue="{Binding Path= RearAwningType}"
+                                      IsEnabled="{Binding WindCodeIsValid}"
+                                      SelectedValuePath="Value"
+                                      DisplayMemberPath="Description"
+                                      >
+                            </ComboBox>
+                            <Label Margin="0,3,0,0" FontWeight="Normal" FontSize="11" Padding="0,1,0,2" Grid.Row="1" Grid.Column="0">awning type</Label>
+
+                            <TextBox x:Name="txtRearAwningWidth" Grid.Row="2" Grid.Column="2" 
+                             Text="{Binding Path= RearAwningWidth, ValidatesOnDataErrors=True, UpdateSourceTrigger=PropertyChanged}"
+                                     IsEnabled="{Binding Path=RearAwningWidthIsEnabled}"
+                             Visibility="{Binding Path=RearAwningTypeEffective, Converter={StaticResource converterAwingTypeToWidthHeightVisibility}, ConverterParameter='Width'}">
+                            </TextBox>
+                            <Label Margin="0,3,0,0" FontWeight="Normal" FontSize="11" Padding="0,1,0,2" Grid.Row="1" Grid.Column="2"
+                           Visibility="{Binding Path=RearAwningTypeEffective, Converter={StaticResource converterAwingTypeToWidthHeightVisibility}, ConverterParameter='Width'}">
+                                width
+                            </Label>
+
+                            <TextBox x:Name="txtRearAwningHeight" Grid.Row="2" Grid.Column="4" 
+                             Text="{Binding Path= RearAwningHeight, ValidatesOnDataErrors=True, UpdateSourceTrigger=PropertyChanged}"
+                                     IsEnabled="{Binding Path=RearAwningHeightIsEnabled}"
+                             Visibility="{Binding Path=RearAwningTypeEffective, Converter={StaticResource converterAwingTypeToWidthHeightVisibility}, ConverterParameter='Height'}">
+                            </TextBox>
+                            <Label Margin="0,3,0,0" FontWeight="Normal" FontSize="11" Padding="0,1,0,2" Grid.Row="1" Grid.Column="4"
+                           Visibility="{Binding Path=RearAwningTypeEffective, Converter={StaticResource converterAwingTypeToWidthHeightVisibility}, ConverterParameter='Height'}">
+                                height
+                            </Label>
+
+                            <StackPanel Grid.Row="3" Grid.ColumnSpan="6" Visibility="{Binding Path=RearAwningTypeEffective, Converter={StaticResource converterAwingTypeToWidthHeightVisibility}, ConverterParameter='Width'}">
+                                <CheckBox 
+                                    HorizontalAlignment="Left" 
+                                    IsChecked="{Binding Path=RearAwningIsEnclosed}" 
+                                    IsEnabled="{Binding Path=BuildingIsEnclosed}"
+                                    Margin="0 10 0 0"                              
+                                    >Enclose Awning
+                                </CheckBox>
+
+                                <Label Margin="17 0 0 0" Padding="0 3 0 0" FontSize="11" Visibility="{Binding Path=BuildingIsEnclosed, Converter={StaticResource converterBooleanToVisibilityCollapsed}, ConverterParameter='Negate'}">to enable this option you must enclose the main building</Label>
+                            </StackPanel>
+                        </Grid>
+                    </Border>
+                </AdornerDecorator>
+            </TabItem>
+        </TabControl>
+        
+        <!-- Properties -->
+        
+        <!-- Building Preview -->
+        <Grid Grid.Column="2" HorizontalAlignment="Left" VerticalAlignment="Top" Width="402.000" Height="426.040" x:Name="pnlPreview">
+            <Grid.Background>
+                <RadialGradientBrush GradientOrigin="220,130" Center="200,180" RadiusX="200" RadiusY="180" MappingMode="Absolute">
+                    <GradientStop Color="#99555555" Offset="0"></GradientStop>
+                    <GradientStop Color="#45CACACA" Offset="0.7"></GradientStop>
+                    <GradientStop Color="#00EDEDED" Offset="1.0"></GradientStop>
+                    <!-- <GradientStop Color="#FFFF0000" Offset="1.0"></GradientStop> -->
+                </RadialGradientBrush>
+            </Grid.Background>
+
+            <Image Source="{StaticResource img_buildingpreview_building}" />
+        </Grid>
+
+        <!-- Building Preview Labels Overlay -->
+        <Image Grid.Column="2" HorizontalAlignment="Left" VerticalAlignment="Top" Source="{StaticResource img_buildingpreview_labels}" Width="402.000" Height="426.040" SnapsToDevicePixels="True" />
+        <Image Grid.Column="2" HorizontalAlignment="Left" VerticalAlignment="Top" Source="{StaticResource img_buildingpreview_labels_frontawning}" Width="402.000" Height="426.040" SnapsToDevicePixels="True" Visibility="{Binding ElementName=tabFrontAwning, Path=IsSelected, Converter={StaticResource converterBooleanToVisibilityCollapsed}}" />
+        <Image Grid.Column="2" HorizontalAlignment="Left" VerticalAlignment="Top" Source="{StaticResource img_buildingpreview_labels_rearawning}" Width="402.000" Height="426.040" SnapsToDevicePixels="True" Visibility="{Binding ElementName=tabRearAwning, Path=IsSelected, Converter={StaticResource converterBooleanToVisibilityCollapsed}}" />
+    </Grid>
+
+</wizards:WizardPage>

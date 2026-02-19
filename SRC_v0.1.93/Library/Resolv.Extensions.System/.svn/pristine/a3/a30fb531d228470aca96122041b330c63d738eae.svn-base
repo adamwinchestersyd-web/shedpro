@@ -1,0 +1,70 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+
+namespace Resolv.Extensions.System.Collections
+{
+    public static class ListExtensions
+    {
+        public static List<TElement> Union<TElement>(IEnumerable<TElement> set1, IEnumerable<TElement> set2)
+        {
+            if (set1 == null)
+            {
+                return (set2 == null) ? 
+                    null : 
+                    new List<TElement>(set2);
+            }
+
+            if (set2 == null)
+                return new List<TElement>(set1);
+
+            return new List<TElement>(set1.Union<TElement>(set2));
+        }
+
+        public static List<TElement> Union<TElement>(IEnumerable<TElement> set1, IEnumerable<TElement> set2, IEqualityComparer<TElement> comparer )
+        {
+            if (comparer == null)
+                throw new ArgumentNullException("comparer");
+
+            if (set1 == null)
+            {
+                return (set2 == null) ?
+                    null :
+                    new List<TElement>(set2);
+            }
+
+            if (set2 == null)
+                return new List<TElement>(set1);
+
+            return new List<TElement>(set1.Union<TElement>(set2, comparer));
+        }
+
+
+        public static List<TElement> Intersect<TElement>(IEnumerable<TElement> set1, IEnumerable<TElement> set2)
+        {
+            if ((set1 == null) && (set2 == null))
+                return null;
+
+            if ((set1 == null) || (set2 == null))
+                return new List<TElement>();
+
+            return new List<TElement>(set1.Intersect<TElement>(set2));
+        }
+
+        public static List<TElement> Intersect<TElement>(IEnumerable<TElement> set1, IEnumerable<TElement> set2, IEqualityComparer<TElement> comparer)
+        {
+            if (comparer == null)
+                throw new ArgumentNullException("comparer");
+
+            if ((set1 == null) && (set2 == null))
+                return null;
+
+            if ((set1 == null) || (set2 == null))
+                return new List<TElement>();
+
+            return new List<TElement>(set1.Intersect<TElement>(set2, comparer));
+        }
+
+    }
+}

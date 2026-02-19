@@ -1,0 +1,91 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<ClassDiagram MajorVersion="1" MinorVersion="1" MembersFormat="FullSignature">
+  <Class Name="Resolv.CMF.Entities.PropertyChangedArgs" Collapsed="true">
+    <Position X="0.5" Y="2.5" Width="3" />
+    <TypeIdentifier>
+      <HashCode>EAAABAAAIAAAAAAAAAEAAAAAABAAAAAAAAAAAQAAAAA=</HashCode>
+      <FileName>Classes\Entities\Entity.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="Resolv.CMF.Entities.EntityReferenceChangeArgs">
+    <Position X="0.5" Y="3.75" Width="2.25" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAgIAAAAAAAAACAEAAAABAAAAAAAACAAAAAAAA=</HashCode>
+      <FileName>Classes\Entities\Entity.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="Resolv.CMF.Entities.Entity">
+    <Position X="8" Y="0.5" Width="3.5" />
+    <Compartments>
+      <Compartment Name="Fields" Collapsed="true" />
+    </Compartments>
+    <NestedTypes>
+      <Delegate Name="Resolv.CMF.Entities.Entity.PropertyGetter&lt;T&gt;" Collapsed="true">
+        <TypeIdentifier>
+          <NewMemberFileName>Classes\Entities\Entity.cs</NewMemberFileName>
+        </TypeIdentifier>
+      </Delegate>
+      <Delegate Name="Resolv.CMF.Entities.Entity.PropertySetter&lt;T&gt;" Collapsed="true">
+        <TypeIdentifier>
+          <NewMemberFileName>Classes\Entities\Entity.cs</NewMemberFileName>
+        </TypeIdentifier>
+      </Delegate>
+      <Class Name="Resolv.CMF.Entities.Entity.EntityTypeBase" Collapsed="true">
+        <TypeIdentifier>
+          <NewMemberFileName>Classes\Entities\Entity.cs</NewMemberFileName>
+        </TypeIdentifier>
+      </Class>
+      <Class Name="Resolv.CMF.Entities.Entity.EntityType" Collapsed="true">
+        <TypeIdentifier>
+          <NewMemberFileName>Classes\Entities\Entity.cs</NewMemberFileName>
+        </TypeIdentifier>
+      </Class>
+      <Class Name="Resolv.CMF.Entities.Entity.DuplicationContext" Collapsed="true">
+        <TypeIdentifier>
+          <NewMemberFileName>Classes\Entities\Entity.cs</NewMemberFileName>
+        </TypeIdentifier>
+      </Class>
+    </NestedTypes>
+    <TypeIdentifier>
+      <HashCode>1AQCAYEAChYAJAAAMkKJEhZSghDQJoE+gjKoVBjBCNg=</HashCode>
+      <FileName>Classes\Entities\Entity.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="Resolv.CMF.NamedCMFObject" Collapsed="true">
+    <Position X="5.75" Y="0.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>ABAiIIAAAAIAAAQEYABIEAYAAgBAAAAgAAAAQAAAhIA=</HashCode>
+      <FileName>Classes\NamedCMFObject.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="Resolv.CMF.CMFObject" Collapsed="true">
+    <Position X="3.25" Y="0.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AgggQJkSBILA5cQEoACIOBKwBjFMCMIiGXMFRRsAjLA=</HashCode>
+      <FileName>Classes\CMFObject.cs</FileName>
+    </TypeIdentifier>
+    <Lollipop Position="0.2" />
+  </Class>
+  <Enum Name="Resolv.CMF.Entities.PropertyChangeType" Collapsed="true">
+    <Position X="0.5" Y="1.5" Width="3" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAAAAQAAAAQAAAAAAAAAAgAAAAAgAACAAAAA=</HashCode>
+      <FileName>Classes\Entities\Entity.cs</FileName>
+    </TypeIdentifier>
+  </Enum>
+  <Delegate Name="Resolv.CMF.Entities.EntityReferenceChangedEventHandler">
+    <Position X="12.25" Y="0.5" Width="2.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAAAAAAAAAAAAAAAQAAAAAAAAAAAAAABAAAA=</HashCode>
+      <FileName>Classes\Entities\Entity.cs</FileName>
+    </TypeIdentifier>
+  </Delegate>
+  <Delegate Name="Resolv.CMF.Entities.PropertyChangedEventHandler">
+    <Position X="12.25" Y="1.75" Width="2.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAAAAAAgAAAAAAAAAAAAAABAAAAAAAAAAAAA=</HashCode>
+      <FileName>Classes\Entities\Entity.cs</FileName>
+    </TypeIdentifier>
+  </Delegate>
+  <Font Name="Segoe UI" Size="9" />
+</ClassDiagram>

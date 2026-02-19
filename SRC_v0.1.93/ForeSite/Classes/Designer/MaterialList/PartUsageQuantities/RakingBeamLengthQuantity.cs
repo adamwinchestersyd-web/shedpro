@@ -1,0 +1,222 @@
+﻿using System;
+using System.Collections.Generic;
+using System.ComponentModel;
+using System.Data;
+using System.Globalization;
+using System.Linq;
+using System.Text;
+using ForeSite.CMF.Entities.Inventory;
+using ForeSite.CMF.Entities.Inventory.Parts;
+using ForeSite.Designer.BuildingModel;
+using ForeSite.Designer.WindCode;
+using Resolv.CMF;
+using Resolv.CMF.Entities;
+using Resolv.CMF.Schema;
+using Resolv.CMF.Schema.DataTypes;
+using Resolv.CMF.Storage;
+using Resolv.Extensions.System;
+
+namespace ForeSite.Designer.MaterialList.PartUsageQuantities
+{
+    public sealed class RakingBeamLengthQuantity : PartUsageQuantity
+    {
+        internal const string C_CLASS_TITLE = "Raking Beam Length";
+
+        #region Constructors
+
+        /// <summary>
+        /// Instantiate a new instance of this Entity type, using the default Entity class (if no other class 
+        /// is specified within the args argument)
+        /// </summary>
+        /// <param name="environment">
+        /// Reference to the environment that will contain the entity instance
+        /// </param>
+        /// <param name="args">
+        /// Optional entity initialisation args. This can be used to initialise an 
+        /// existing object from storage, or specify whether a new object should be virtual. The 
+        /// CMF class associated with the entity can also be overriden using the .Class property.
+        /// </param>
+        public RakingBeamLengthQuantity(CMFEnvironment environment, EntityInitArgs args = null)
+            : base(environment, environment.Root.Id, EntityType.CMF_CLASSNAME, args)
+        {
+        }
+
+        #endregion // Constructors
+
+
+        #region Properties
+        #endregion
+
+
+
+
+        #region Implementation of ITitledObject
+
+        protected override string DoGetTitle()
+        {
+            return C_CLASS_TITLE;
+        }
+
+        #endregion
+
+
+
+        public override Type ContextType
+        {
+            get { return typeof(RakingBeam); }
+        }
+
+        protected override double DoEvaluate(object context)
+        {
+            var rakingBeam = Converters.CastTo<RakingBeam>(context, ensureNonNull: true);
+            return Math.Abs(rakingBeam.SupportLeftXCoordinate - rakingBeam.SupportRightXCoordinate);
+        }
+
+
+        #region Entity Type Definition
+
+        public new class EntityType : EntityTypeBase
+        {
+            #region CMF Constants
+
+            public static readonly Guid CMF_CLASSID = new Guid("6DED5EEC-EEA0-4821-9C44-98083566ADD2");
+            public static readonly string CMF_CLASSNAME = "ForeSite.Designer.MaterialList.PartUsageQuantities.RakingBeamLengthQuantity";
+
+            #endregion // CMF Constants
+
+
+            public EntityType(CMFSystem system)
+                : base(system)
+            {
+            }
+
+            protected override Entity DoNewEntity(CMFEnvironment environment, EntityInitArgs args)
+            {
+                return new RakingBeamLengthQuantity(environment, args);
+            }
+
+            protected override string DoGetDefaultClassName()
+            {
+                return CMF_CLASSNAME;
+            }
+
+            #region Storage Initialisation
+
+            protected override OperationResult DoInitializeStorageProperties(StorageSchemaIdentifier schemaVersion, StorageSchemaStatusInfo schemaStatus, CMFEnvironment environment)
+            {
+                //new Property(environment)
+                //{
+                //    Id = PROPID_Multiplier,
+                //    Domain = environment.Root,
+                //    Name = PROPNAME_Multiplier,
+                //    InitialState = ObjectInitState.New,
+
+                //    Type = SimplePropertyType.Instance,
+                //    ValueType = Resolv.CMF.Schema.RSCMFV1.ValueTypes.Float,
+                //    StorageType = PropertyStorageType.CMFStorage,
+                //}.Save();
+
+                //return OperationResult.Success | OperationResult.DataChanged;
+                return OperationResult.Success;
+            }
+
+            protected override OperationResult DoInitializeStorageSchemata(StorageSchemaIdentifier schemaVersion, StorageSchemaStatusInfo schemaStatus, CMFEnvironment environment)
+            {
+                //// STEP 1: Get references to dependencies
+
+                //// STEP 2: Create new objects
+                //new Schema(environment)
+                //{
+                //    Id = CMF_SCHEMAID,
+                //    Domain = environment.Root,
+                //    Name = CMF_CLASSNAME,
+                //    InitialState = ObjectInitState.New,
+
+                //    Title = "Part Usage Quantity",
+                //    Description = "Specifies a dynamic quantity for a part usage, based on some part of the building model (e.g. volume of building, length etc)",
+
+                //    PropertiesList = new[] 
+                //            {
+                //                environment.Properties[PROPID_Multiplier],
+                //            }
+                //}.Save();
+
+
+                //// RETURN: SUCCESS
+                //return OperationResult.Success | OperationResult.DataChanged;
+                return OperationResult.Success;
+            }
+
+            protected override OperationResult DoInitializeStorageClasses(StorageSchemaIdentifier schemaVersion, StorageSchemaStatusInfo schemaStatus, CMFEnvironment environment)
+            {
+                // STEP 2: Create new objects
+                new Class(environment)
+                {
+                    Id = CMF_CLASSID,
+                    Domain = environment.Root,
+                    Name = CMF_CLASSNAME,
+                    InitialState = ObjectInitState.New,
+
+                    BaseId = PartUsageQuantity.EntityType.CMF_CLASSID,
+
+                    Title = C_CLASS_TITLE,
+                    Description = "",
+
+                    EntityTypeClass = typeof(RakingBeamLengthQuantity.EntityType),
+                    IsAbstract = false,
+
+
+                }.Save(new CMFObjectSaveArgs { Depth = ObjectTreeDepth.AllReferenced });
+
+
+                // RETURN: SUCCESS
+                return OperationResult.Success | OperationResult.DataChanged;
+            }
+
+            protected override OperationResult DoInitializeStoragePropertySettings(StorageSchemaIdentifier schemaVersion, StorageSchemaStatusInfo schemaStatus, CMFEnvironment environment)
+            {
+                //PropertySettings.SetDefaultPropertySettings(
+                //    PROPID_Multiplier,
+                //    new SimplePropertySettings(environment)
+                //    {
+                //        InitialState = ObjectInitState.New,
+                //        Title = "Multiplier",
+                //        Description = "Multiplies the dynamic quantity by the specified amount.",
+                //        IsUserVisible = true,
+                //        IsUserEditable = true,
+                //        IsReadOnly = false,
+                //        IsGroupSettable = true,
+                //        DisplaySuggestion = PropertyDisplaySuggestion.ComboBox,
+                //        //DefaultValue = null,
+                //    }
+                //);
+
+                //// RETURN: SUCCESS
+                //return OperationResult.Success | OperationResult.DataChanged;
+                return OperationResult.Success;
+            }
+
+            protected override OperationResult DoInitializeStorageValueSettings(StorageSchemaIdentifier schemaVersion, StorageSchemaStatusInfo schemaStatus, CMFEnvironment environment)
+            {
+                //ValueSettings.SetDefaultValueSettings(
+                //    PROPID_Multiplier,
+                //    new NumericValueSettings(environment)
+                //    {
+                //        InitialState = ObjectInitState.New,
+                //        DefaultValueNative = 1.0
+                //    }
+                //);
+
+                //// RETURN: SUCCESS
+                //return OperationResult.Success | OperationResult.DataChanged;
+                return OperationResult.Success;
+            }
+
+            #endregion // Storage Initialisation
+
+        }
+
+        #endregion // Entity Type Implementation
+
+    }
+}

@@ -1,0 +1,118 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="12.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProductVersion>8.0.30703</ProductVersion>
+    <SchemaVersion>2.0</SchemaVersion>
+    <ProjectGuid>{E4A807C4-9B50-4B83-B310-ECA5EDF99272}</ProjectGuid>
+    <OutputType>Library</OutputType>
+    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <RootNamespace>Resolv.Extensions.System</RootNamespace>
+    <AssemblyName>Resolv.Extensions.System</AssemblyName>
+    <TargetFrameworkVersion>v4.0</TargetFrameworkVersion>
+    <FileAlignment>512</FileAlignment>
+    <TargetFrameworkProfile />
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\Debug\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <Prefer32Bit>false</Prefer32Bit>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\Release\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <Prefer32Bit>false</Prefer32Bit>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="System" />
+    <Reference Include="System.Core" />
+    <Reference Include="System.Management" />
+    <Reference Include="System.Security" />
+    <Reference Include="System.Xml.Linq" />
+    <Reference Include="System.Data.DataSetExtensions" />
+    <Reference Include="Microsoft.CSharp" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Xml" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="AppExtensions.cs" />
+    <Compile Include="Arithmetic\Interval.cs" />
+    <Compile Include="ArrayExtensions.cs" />
+    <Compile Include="AssemblyInfo.cs" />
+    <Compile Include="Collections\DelegateComparer.cs" />
+    <Compile Include="Collections\DelegateKeyedCollection.cs" />
+    <Compile Include="Collections\DictionaryComparer.cs" />
+    <Compile Include="Collections\DictionaryEqualityExtensions.cs" />
+    <Compile Include="Collections\IOrderedDictionary.cs" />
+    <Compile Include="Collections\KeyedCollectionExtensions.cs" />
+    <Compile Include="Collections\ListExtensions.cs" />
+    <Compile Include="Collections\OrderedDictionary.cs" />
+    <Compile Include="Collections\UniqueList.cs" />
+    <Compile Include="Collections\UniqueNames.cs" />
+    <Compile Include="Converters.cs" />
+    <Compile Include="Data\DataExtensions.cs" />
+    <Compile Include="DateTimeExtensions.cs" />
+    <Compile Include="EnumExtensions.cs" />
+    <Compile Include="ExceptionExtensions.cs" />
+    <Compile Include="Exceptions\IUserException.cs" />
+    <Compile Include="Exceptions\UserException.cs" />
+    <Compile Include="HashCode.cs" />
+    <Compile Include="Hashing\Crc32.cs" />
+    <Compile Include="Hashing\HashExtensions.cs" />
+    <Compile Include="IConverter.cs" />
+    <Compile Include="IItemMap.cs" />
+    <Compile Include="INotifyUnorderedCollectionChanged.cs" />
+    <Compile Include="IntegerExtensions.cs" />
+    <Compile Include="IO\FileComparers.cs" />
+    <Compile Include="IO\MimeTypesMap.cs" />
+    <Compile Include="Net\AddressExtensions.cs" />
+    <Compile Include="IntersectableObject.cs" />
+    <Compile Include="CopyableObject.cs" />
+    <Compile Include="DoubleExtensions.cs" />
+    <Compile Include="ICopyable.cs" />
+    <Compile Include="IIntersectable.cs" />
+    <Compile Include="IO\FileSystem.cs" />
+    <Compile Include="IO\PathExtensions.cs" />
+    <Compile Include="Net\ExtendedWebClient.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="NumberSystems\Base26.cs" />
+    <Compile Include="NumberSystems\Base36.cs" />
+    <Compile Include="NumberSystems\Base36NumbersFirst.cs" />
+    <Compile Include="NumberSystems\NumberSystemConverter.cs" />
+    <Compile Include="ObjectDumper.cs" />
+    <Compile Include="ObjectExtensions.cs" />
+    <Compile Include="ObjectHelper.cs" />
+    <Compile Include="ObjectInspector.cs" />
+    <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="PropertyAccessorDelegates.cs" />
+    <Compile Include="Arithmetic\Range.cs" />
+    <Compile Include="RegistryExtensions.cs" />
+    <Compile Include="StringExtensions.cs" />
+    <Compile Include="Threading\ThreadingExtensions.cs" />
+    <Compile Include="TypeExtensions.cs" />
+    <Compile Include="UI\OptionWrapper.cs" />
+    <Compile Include="UI\ShellHelpers.cs" />
+    <Compile Include="UriExtensions.cs" />
+  </ItemGroup>
+  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+  <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
+       Other similar extension points exist, see Microsoft.Common.targets.
+  <Target Name="BeforeBuild">
+  </Target>
+  <Target Name="AfterBuild">
+  </Target>
+  -->
+</Project>

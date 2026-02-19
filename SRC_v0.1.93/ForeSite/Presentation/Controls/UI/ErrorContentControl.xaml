@@ -1,0 +1,44 @@
+﻿<UserControl x:Class="ForeSite.Presentation.Controls.UI.ErrorContentControl"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    Height="Auto" Width="Auto" MinWidth="200">
+       
+        <Border BorderBrush="Black" BorderThickness="1" Width="Auto" Height="Auto" CornerRadius="4" Margin="0 0 0 3">
+            <Border.Background>
+                <RadialGradientBrush Center="0,0" RadiusX="1" RadiusY="1" GradientOrigin="0,0">
+                    <GradientStop Offset="0" Color="#ffFF66" />
+                    <GradientStop Offset="1" Color="#ffff00" />
+                </RadialGradientBrush>
+            </Border.Background>
+            <StackPanel Hyperlink.RequestNavigate="message_RequestNavigate">
+                <TextBlock x:Name="errorLabel" Text="Error" TextWrapping="Wrap" FontWeight="Bold" Padding="5 5 5 0" />
+                <TextBlock x:Name="errorDescription" Text="Error Description" TextWrapping="Wrap" FontWeight="Normal" Padding="5 2 5 0"/>
+
+                <!-- <TextBlock Text="Suggested Solutions" FontWeight="Bold" Padding="5 8 5 0"/> -->
+
+                <ItemsControl x:Name="solutionsPanel" Padding="5 8 5 5" Hyperlink.RequestNavigate="solutions_RequestNavigate">
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate>
+                            <TextBlock Padding="0" Margin="0 0 0 5" TextWrapping="Wrap">
+                                <Hyperlink NavigateUri="SOLUTION" Tag="{Binding Path=.}" ToolTip="Automatically fix this problem">
+                                    <TextBlock Text="{Binding Path=Label}" />
+                                </Hyperlink>
+                            </TextBlock>
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+
+                    <ItemsControl.ItemsPanel>
+                        <ItemsPanelTemplate>
+                            <StackPanel Orientation="Vertical" />
+                        </ItemsPanelTemplate>
+                    </ItemsControl.ItemsPanel>
+                </ItemsControl>
+
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+                <Button x:Name="btDismiss" Width="Auto" HorizontalAlignment="Right" Margin="5" Padding="10 2 10 2" Click="btDismiss_Click">Ignore Warning</Button>
+            </StackPanel>
+                
+        </StackPanel>
+        </Border>
+
+</UserControl>

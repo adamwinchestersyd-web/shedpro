@@ -1,0 +1,71 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<ClassDiagram MajorVersion="1" MinorVersion="1">
+  <Comment CommentText="Master Part Definitions (supplier independent)">
+    <Position X="0.5" Y="1.75" Height="0.49" Width="4.044" />
+  </Comment>
+  <Class Name="ForeSite.CMF.Entities.Inventory.Parts.Part">
+    <Position X="0.5" Y="2.25" Width="2.75" />
+    <NestedTypes>
+      <Class Name="ForeSite.CMF.Entities.Inventory.Parts.Part.EntityType" Collapsed="true">
+        <TypeIdentifier>
+          <NewMemberFileName>Classes\CMF\Entities\Inventory\Parts\Part.cs</NewMemberFileName>
+        </TypeIdentifier>
+      </Class>
+    </NestedTypes>
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAAAAAAAAAAAAAAgAAAAAAAAACAAAAAAAAAA=</HashCode>
+      <FileName>Classes\CMF\Entities\Inventory\Parts\Part.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="ForeSite.CMF.Entities.Inventory.SupplierParts.GenericSupplierPart">
+    <Position X="10.25" Y="7.25" Width="2.75" />
+    <NestedTypes>
+      <Class Name="ForeSite.CMF.Entities.Inventory.SupplierParts.GenericSupplierPart.EntityType" Collapsed="true">
+        <TypeIdentifier>
+          <NewMemberFileName>Classes\CMF\Entities\Inventory\SupplierParts\GenericSupplierPart.cs</NewMemberFileName>
+        </TypeIdentifier>
+      </Class>
+    </NestedTypes>
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=</HashCode>
+      <FileName>Classes\CMF\Entities\Inventory\SupplierParts\GenericSupplierPart.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="ForeSite.CMF.Entities.Inventory.SupplierParts.SupplierPart">
+    <Position X="6.5" Y="0.5" Width="3" />
+    <NestedTypes>
+      <Class Name="ForeSite.CMF.Entities.Inventory.SupplierParts.SupplierPart.EntityType" Collapsed="true">
+        <TypeIdentifier>
+          <NewMemberFileName>Classes\CMF\Entities\Inventory\SupplierParts\SupplierPart.cs</NewMemberFileName>
+        </TypeIdentifier>
+      </Class>
+    </NestedTypes>
+    <TypeIdentifier>
+      <HashCode>IBAAACAAIAAgAMAAQAAggAgIAAAEAAAgAgAAAABAABA=</HashCode>
+      <FileName>Classes\CMF\Entities\Inventory\SupplierParts\SupplierPart.cs</FileName>
+    </TypeIdentifier>
+    <Lollipop Position="0.2" />
+  </Class>
+  <Class Name="ForeSite.CMF.Entities.Inventory.SupplierParts.OpeningSupplierPart" Collapsed="true">
+    <Position X="4" Y="7.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=</HashCode>
+      <FileName>Classes\CMF\Entities\Inventory\SupplierParts\OpeningSupplierPart.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="ForeSite.CMF.Entities.Inventory.SupplierParts.RadSupplierPart" Collapsed="true">
+    <Position X="1" Y="9.75" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAIAAAAAAAAAAAAAAAAAAAQAAEgAAAAAAAAAAABAA=</HashCode>
+      <FileName>Classes\CMF\Entities\Inventory\SupplierParts\RadSupplierPart.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Interface Name="ForeSite.CMF.Entities.Inventory.IPart" Collapsed="true">
+    <Position X="4.75" Y="0.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>IBAAAAAAAAAAAAAAQAAAAAgAAAAAAAAAAAAAAAAAAAA=</HashCode>
+      <FileName>Classes\CMF\Entities\Inventory\IPart.cs</FileName>
+    </TypeIdentifier>
+  </Interface>
+  <Font Name="Segoe UI" Size="9" />
+</ClassDiagram>

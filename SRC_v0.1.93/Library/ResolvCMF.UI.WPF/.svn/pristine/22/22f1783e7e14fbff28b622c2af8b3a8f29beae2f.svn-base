@@ -1,0 +1,27 @@
+﻿<Window x:Class="Resolv.CMF.UI.WPF.AccessControl.LoginWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:AccessControl="clr-namespace:Resolv.CMF.UI.WPF.AccessControl"
+        xmlns:behaviors="clr-namespace:Resolv.WPF.Styles.Behaviors;assembly=Resolv.WPF" 
+        Title="Log in" Width="495" MaxHeight="340"
+        Background="{DynamicResource {x:Static SystemColors.ControlBrushKey}}"
+        WindowStyle="SingleBorderWindow"
+        ResizeMode="NoResize"
+        behaviors:WindowBehaviors.HideCloseButton="True" WindowStartupLocation="CenterScreen" 
+        >
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" MinHeight="190" MaxHeight="190" />
+        </Grid.RowDefinitions>
+
+        <ContentPresenter x:Name="ctlBanner" Grid.Row="0" HorizontalAlignment="Stretch">
+        </ContentPresenter>
+        
+
+        <AccessControl:LoginForm x:Name="ctlLoginForm" Margin="5" Grid.Row="1"></AccessControl:LoginForm>
+    </Grid>
+    
+    
+    
+</Window>

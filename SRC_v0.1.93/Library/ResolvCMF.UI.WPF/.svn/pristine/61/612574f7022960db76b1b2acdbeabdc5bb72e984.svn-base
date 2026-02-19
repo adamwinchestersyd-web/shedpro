@@ -1,0 +1,185 @@
+﻿<UserControl x:Class="Resolv.CMF.UI.WPF.AccessControl.AclEditor"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:local="clr-namespace:Resolv.CMF.UI.WPF"
+             xmlns:lvlayout="clr-namespace:Itenso.Windows.Controls.ListViewLayout;assembly=Itenso.Windows.Controls.ListViewLayout"
+             mc:Ignorable="d" 
+             DataContext="{Binding RelativeSource={x:Static RelativeSource.Self}, Path=ViewModel}"
+             d:DesignHeight="300" d:DesignWidth="600">
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+        
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="*" />
+            <ColumnDefinition Width="Auto" />
+        </Grid.ColumnDefinitions>
+
+        <!-- ROW 0+1: Inheritance Paths + Edit Parent ACLs button -->
+        <Label Grid.Row="0" Grid.Column="0" FontWeight="DemiBold">Inherit Permissions From:</Label>
+        <ItemsControl Grid.Row="1" Grid.Column="0" ItemsSource="{Binding Path=InheritedPaths}" BorderThickness="1">
+            <ItemsControl.ItemTemplate>
+                <DataTemplate>
+                    <StackPanel Orientation="Horizontal">
+                        <CheckBox Name="check" IsChecked="{Binding IsChecked, Mode=TwoWay}" Margin="3" VerticalAlignment="Center" />
+                        <ContentPresenter Content="{Binding Label}" Margin="1"/>
+                    </StackPanel>
+                </DataTemplate>
+            </ItemsControl.ItemTemplate>
+        </ItemsControl>
+        <StackPanel Grid.Row="1" Grid.Column="1" Orientation="Vertical" Margin="10 0 0 0">
+            <Button x:Name="btParents" Padding="20 5" Margin="0 0 0 0" Click="btParents_Click">Parent Permissions ...</Button>
+        </StackPanel>
+
+
+        <!-- ROW 2+3: Grants + Add/Remove Buttons -->
+        <Label Grid.Row="2" Grid.Column="0" FontWeight="DemiBold" Margin="0 10 0 0">Permissions:</Label>
+        
+        <!-- For information on the List View Layout Manager, see http://www.codeproject.com/Articles/25058/ListView-Layout-Manager -->
+        <ListView x:Name="lvwGrants" Grid.Row="3" Grid.Column="0" Margin="0" lvlayout:ListViewLayoutManager.Enabled="True" SelectedValuePath="ModelNative" ItemsSource="{Binding Path=Entries}">
+            <ListView.ItemContainerStyle>
+                <Style TargetType="ListViewItem">
+                    <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+                    <Setter Property="VerticalContentAlignment" Value="Stretch" />
+                </Style>
+            </ListView.ItemContainerStyle>
+            <ListView.View>
+                <GridView AllowsColumnReorder="False">
+                    <GridViewColumn 
+                                    x:Name="Column_Subject" 
+                                    Header="Grant To" 
+                                    lvlayout:RangeColumn.MinWidth="50"
+                                    >
+                        <GridViewColumn.HeaderContainerStyle>
+                            <Style TargetType="{x:Type GridViewColumnHeader}">
+                                <Setter Property="HorizontalContentAlignment" Value="Left"></Setter>
+                            </Style>
+                        </GridViewColumn.HeaderContainerStyle>
+                        <GridViewColumn.CellTemplate>
+                            <DataTemplate>
+                                <Border BorderThickness="0 0 0 1" BorderBrush="#CCCCCC" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" Margin="-6,-2,-6,-3" Padding="3">
+                                    <TextBlock Name="PropertyCellTextBlock" VerticalAlignment="Top" HorizontalAlignment="Stretch" Text="{Binding Path=SubjectLabel}" Margin="0" Padding="0 3"></TextBlock>
+                                </Border>
+                            </DataTemplate>
+                        </GridViewColumn.CellTemplate>
+                    </GridViewColumn>
+                    <GridViewColumn 
+                                    x:Name="Column_Permissions" 
+                                    Header="Permissions" 
+                                    lvlayout:ProportionalColumn.Width="33"
+                                    >
+                        <GridViewColumn.HeaderContainerStyle>
+                            <Style TargetType="{x:Type GridViewColumnHeader}">
+                                <Setter Property="HorizontalContentAlignment" Value="Left"></Setter>
+                            </Style>
+                        </GridViewColumn.HeaderContainerStyle>
+                        <GridViewColumn.CellTemplate>
+                            <DataTemplate>
+                                <!-- <Border BorderThickness="1" BorderBrush="#CCCCCC" Background="#EFEFEF" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" Margin="-6,-2,-6,-3" Padding="3"> -->
+                                <Border BorderThickness="0 0 0 1" BorderBrush="#CCCCCC" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" Margin="-6,-2,-6,-3" Padding="3">
+                                <Grid HorizontalAlignment="Stretch" VerticalAlignment="Top">
+                                    <Grid.RowDefinitions>
+                                        <RowDefinition Height="Auto" />
+                                        <RowDefinition Height="Auto" />
+                                    </Grid.RowDefinitions>
+
+                                    <ItemsControl ItemsSource="{Binding Path=PermissionsGranted}" HorizontalAlignment="Stretch" Grid.Row="0">
+                                        <ItemsControl.ItemTemplate>
+                                            <DataTemplate>
+                                                <Grid HorizontalAlignment="Stretch" Margin="0 0 0 2">
+                                                    <Grid.ColumnDefinitions>
+                                                        <ColumnDefinition Width="*" />
+                                                        <ColumnDefinition Width="Auto" />
+                                                    </Grid.ColumnDefinitions>
+                                                    <TextBlock Name="PermissionNameTextBlock" Text="{Binding Path=Title}" Grid.Column="0" ToolTip="{Binding Path=Description}"/>
+                                                    <Button x:Name="DeletePermissionButton" Click="DeletePermissionButton_Click" Grid.Column="1" Padding="0" Height="16" FontSize="9" Width="16" Margin="5 0 0 0">x</Button>
+                                                </Grid>
+                                            </DataTemplate>
+                                        </ItemsControl.ItemTemplate>
+                                    </ItemsControl>
+
+                                    <Button Grid.Row="1" x:Name="AddPermissionButton" Click="AddPermissionButton_Click" Content="Add Permission" HorizontalAlignment="Stretch" Padding="5 2 5 2">
+                                        <Button.ContextMenu>
+                                                <ContextMenu x:Name="AddButtonMenu" 
+                                                         FocusManager.IsFocusScope="False" 
+                                                         MenuItem.Click="AddButtonMenu_Click" 
+                                                         >
+                                                </ContextMenu>
+                                            </Button.ContextMenu>
+                                    </Button>
+                                </Grid>
+                                </Border>
+                                <!-- </Border> -->
+                                <!-- <TextBlock Name="PropertyCellTextBlock" VerticalAlignment="Top" HorizontalAlignment="Stretch"  Text="{Binding Path=PermissionsGrantedLabel}" Margin="0" Padding="0 3"></TextBlock> -->
+
+                            </DataTemplate>
+                        </GridViewColumn.CellTemplate>
+                    </GridViewColumn>
+                    <GridViewColumn 
+                                    x:Name="Column_Paths" 
+                                    Header="Apply To" 
+                                    lvlayout:RangeColumn.MinWidth="200"
+                                    >
+                        <GridViewColumn.HeaderContainerStyle>
+                            <Style TargetType="{x:Type GridViewColumnHeader}">
+                                <Setter Property="HorizontalContentAlignment" Value="Left"></Setter>
+                            </Style>
+                        </GridViewColumn.HeaderContainerStyle>
+                        <GridViewColumn.CellTemplate>
+                            <DataTemplate>
+                                <!-- <TextBlock Name="PropertyCellTextBlock" VerticalAlignment="Top" HorizontalAlignment="Stretch"  Text="{Binding Path=PathLabels}" Margin="0" Padding="0 3"></TextBlock> -->
+                                <!--
+                                <ListBox ItemsSource="{Binding Path=Paths}" SelectionMode="Extended" BorderThickness="0">
+                                    <ListBox.Resources>
+                                        <Style TargetType="{x:Type ListBoxItem}">
+                                            <Setter Property="IsSelected" Value="{Binding IsChecked, Mode=TwoWay}"/>
+                                            <Style.Triggers>
+                                                <Trigger Property="IsSelected" Value="True">
+                                                    <Setter Property="Background" Value="Red"/>
+                                                    <Setter Property="Foreground" Value="DarkSlateGray" />
+                                                </Trigger>
+                                            </Style.Triggers>
+                                        </Style>
+                                    </ListBox.Resources>
+                                    <ListBox.ItemTemplate>
+                                        <DataTemplate>
+                                            <StackPanel Orientation="Horizontal">
+                                                <CheckBox Name="check" IsChecked="{Binding IsChecked, Mode=TwoWay}" Margin="3" VerticalAlignment="Center" />
+                                                <ContentPresenter Content="{Binding Label}" Margin="1"/>
+                                            </StackPanel>
+                                        </DataTemplate>
+                                    </ListBox.ItemTemplate>
+                                </ListBox>
+                                -->
+                                <Border BorderThickness="0 0 0 1" BorderBrush="#CCCCCC" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" Margin="-6,-2,-6,-3" Padding="3">
+                                <ItemsControl ItemsSource="{Binding Path=Paths}" BorderThickness="0">
+                                    <ItemsControl.ItemTemplate>
+                                        <DataTemplate>
+                                            <StackPanel Orientation="Horizontal">
+                                                <CheckBox Name="check" IsChecked="{Binding IsChecked, Mode=TwoWay}" Margin="3" VerticalAlignment="Center" />
+                                                <ContentPresenter Content="{Binding Label}" Margin="1"/>
+                                            </StackPanel>
+                                        </DataTemplate>
+                                    </ItemsControl.ItemTemplate>
+                                </ItemsControl>
+                                </Border>
+                            </DataTemplate>
+                        </GridViewColumn.CellTemplate>
+                    </GridViewColumn>                    
+                    
+                </GridView>
+            </ListView.View>
+        </ListView>
+        
+        <StackPanel Grid.Row="3" Grid.Column="1" Orientation="Vertical" Margin="10 0 0 0">
+            <Button x:Name="AddEntryButton" Padding="20 5" Margin="0 0 0 10" Click="AddEntryButton_Click">Add ...</Button>
+            <Button x:Name="DeleteEntryButton" Padding="20 5" Margin="0 0 0 10" Click="DeleteEntryButton_Click">Delete</Button>
+        </StackPanel>
+    </Grid>
+</UserControl>

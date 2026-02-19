@@ -1,0 +1,80 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<ClassDiagram MajorVersion="1" MinorVersion="1" MembersFormat="NameAndType">
+  <Class Name="ForeSite.Designer.BuildingModel.Grid">
+    <Position X="10.5" Y="2" Width="3.75" />
+    <NestedTypes>
+      <Class Name="ForeSite.Designer.BuildingModel.Grid.EntityType" Collapsed="true">
+        <TypeIdentifier>
+          <NewMemberFileName>Classes\Designer\BuildingModel\Grid.cs</NewMemberFileName>
+        </TypeIdentifier>
+      </Class>
+    </NestedTypes>
+    <TypeIdentifier>
+      <HashCode>BIAAAAQgBADQAQSAgAMIAA0AAAiwECAKAQEFgGFFQJw=</HashCode>
+      <FileName>Classes\Designer\BuildingModel\Grid.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="ForeSite.Designer.BuildingModel.Gridline">
+    <Position X="1" Y="0.5" Width="3.5" />
+    <NestedTypes>
+      <Class Name="ForeSite.Designer.BuildingModel.Gridline.EntityType" Collapsed="true">
+        <TypeIdentifier>
+          <NewMemberFileName>Classes\Designer\BuildingModel\Gridline.cs</NewMemberFileName>
+        </TypeIdentifier>
+      </Class>
+    </NestedTypes>
+    <TypeIdentifier>
+      <HashCode>AAAAAAAhEFAIBQAAgCAgAASAIIKJAgIMAEEAAAAEAgQ=</HashCode>
+      <FileName>Classes\Designer\BuildingModel\Gridline.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="ForeSite.Designer.BuildingModel.BoundGridline">
+    <Position X="0.5" Y="9.5" Width="3" />
+    <Compartments>
+      <Compartment Name="Nested Types" Collapsed="false" />
+    </Compartments>
+    <NestedTypes>
+      <Class Name="ForeSite.Designer.BuildingModel.BoundGridline.EntityType" Collapsed="true">
+        <TypeIdentifier>
+          <NewMemberFileName>Classes\Designer\BuildingModel\BoundGridline.cs</NewMemberFileName>
+        </TypeIdentifier>
+      </Class>
+    </NestedTypes>
+    <TypeIdentifier>
+      <HashCode>AAAAAACAAEAABAAAAAACAAAAAICAACIIAAAAAAAQAAA=</HashCode>
+      <FileName>Classes\Designer\BuildingModel\BoundGridline.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="ForeSite.Designer.BuildingModel.SimpleGridline">
+    <Position X="4" Y="9.5" Width="3" />
+    <Compartments>
+      <Compartment Name="Nested Types" Collapsed="false" />
+    </Compartments>
+    <NestedTypes>
+      <Class Name="ForeSite.Designer.BuildingModel.SimpleGridline.EntityType" Collapsed="true">
+        <TypeIdentifier>
+          <NewMemberFileName>Classes\Designer\BuildingModel\SimpleGridline.cs</NewMemberFileName>
+        </TypeIdentifier>
+      </Class>
+    </NestedTypes>
+    <TypeIdentifier>
+      <HashCode>AEAAAAAABEAIBAAAAAAAAAAAAACAAAIIAAAAAAAAAwA=</HashCode>
+      <FileName>Classes\Designer\BuildingModel\SimpleGridline.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Interface Name="ForeSite.Designer.BuildingModel.IGridlineCoordinateSource" Collapsed="true">
+    <Position X="11.75" Y="0.5" Width="3" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAEAABAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=</HashCode>
+      <FileName>Classes\Designer\BuildingModel\Gridline.cs</FileName>
+    </TypeIdentifier>
+  </Interface>
+  <Enum Name="ForeSite.Designer.BuildingModel.GridlinePositionMode" Collapsed="true">
+    <Position X="11.75" Y="1.25" Width="3" />
+    <TypeIdentifier>
+      <HashCode>AAgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACBAAAA=</HashCode>
+      <FileName>Classes\Designer\BuildingModel\Gridline.cs</FileName>
+    </TypeIdentifier>
+  </Enum>
+  <Font Name="Segoe UI" Size="9" />
+</ClassDiagram>

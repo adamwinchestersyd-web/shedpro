@@ -1,0 +1,36 @@
+﻿<FixedDocument
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:fsd="clr-namespace:ForeSite.Designer.Drawing;assembly=ShedPro"
+    xmlns:fspcr="clr-namespace:ForeSite.Presentation.Controls.Report;assembly=ShedPro"
+    >
+
+    <PageContent>
+        <FixedPage VerticalAlignment="Stretch" HorizontalAlignment="Stretch">
+            <Border BorderBrush="Black" BorderThickness="0,2,0,0" Width="{Binding Path=PrintableWidth}" Height="{Binding Path=PrintableHeight}">
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto" />
+
+                        <RowDefinition Height="*" />
+                        
+                        <RowDefinition Height="Auto" />
+                    </Grid.RowDefinitions>
+
+                    <!-- Title Block -->
+                    <fspcr:DesignSummaryBlock Grid.Row="0" VerticalAlignment="Bottom" HorizontalAlignment="Stretch" Margin="0 0 0 0" DataContext="{Binding Path=DefaultViewInfo}" BorderBrush="Black" BorderThickness="0 0 0 2" />
+
+                    <!-- Building Details Block -->
+                    <fspcr:QuoteBlock Grid.Row="1" VerticalAlignment="Stretch" HorizontalAlignment="Stretch" Margin="0 10 0 10" BorderThickness="0,0,0,2" />
+
+                    <!-- Footer: Page Number -->
+                    <Border BorderBrush="Black" BorderThickness="0,2,0,0" Grid.Column="0" Grid.Row="2" Grid.ColumnSpan="1">
+                        <!-- <TextBlock TextAlignment="Right" Padding="10,5,10,5" Text="{Binding Path=DefaultViewInfo.PageInfo.SectionPageNumberFormatted}" /> -->
+                        <TextBlock TextAlignment="Right" Padding="10,5,10,5" Text="Page 1 of 1" />
+                    </Border>
+
+                </Grid>
+            </Border>
+        </FixedPage>
+    </PageContent>    
+</FixedDocument>

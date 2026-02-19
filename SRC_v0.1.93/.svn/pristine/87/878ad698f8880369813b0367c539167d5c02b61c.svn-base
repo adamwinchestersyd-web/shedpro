@@ -1,0 +1,167 @@
+﻿<ResourceDictionary 
+    x:Class="ArbitraryNameToEliminateBogusGenericsError1"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:fs="clr-namespace:ForeSite"
+    xmlns:fsdc="clr-namespace:ForeSite.Designer.Commanding"
+    xmlns:ctl="clr-namespace:Wpf.Controls;assembly=Wpf.SplitButton"
+    >
+
+
+    <ToolBar x:Key="ContextToolBar_BuildingDesigner" HorizontalAlignment="Stretch" Style="{StaticResource ToolBarStyle_Main}" ToolBarTray.IsLocked="True">
+        <!--<Button Command="fs:App.SaveCurrentDocumentCommand">
+            <StackPanel Orientation="Horizontal">
+                <Image Source="{StaticResource icon_toolbar_save}" SnapsToDevicePixels="True">
+                    <Image.BitmapEffect>
+                        <DropShadowBitmapEffect ShadowDepth="2" Softness="0.15" />
+                    </Image.BitmapEffect>
+                </Image>
+                <TextBlock VerticalAlignment="Center">Save</TextBlock>
+            </StackPanel>
+        </Button>-->
+        <ctl:SplitButton Name="btSave" Placement="Bottom" Mode="Split" Style="{StaticResource ToolBarSplitButtonStyle}" Command="fs:App.SaveCurrentDocumentCommand">
+            <ContentControl.Content>
+                <StackPanel Orientation="Horizontal">
+                    <Image Source="{StaticResource icon_toolbar_save}" SnapsToDevicePixels="True">
+                        <Image.BitmapEffect>
+                            <DropShadowBitmapEffect ShadowDepth="2" Softness="0.15" />
+                        </Image.BitmapEffect>
+                    </Image>
+                    <TextBlock VerticalAlignment="Center">Save</TextBlock>
+                </StackPanel>
+            </ContentControl.Content>
+            
+            <MenuItem Header="Save" Command="fs:App.SaveCurrentDocumentCommand" />
+            <MenuItem Header="Save As..." Command="fs:App.SaveCurrentDocumentAsCommand" />
+        </ctl:SplitButton>
+        <Button Command="fs:App.PrintCurrentDocumentCommand">
+            <StackPanel Orientation="Horizontal">
+                <Image Source="{StaticResource icon_toolbar_print}" SnapsToDevicePixels="True">
+                    <Image.BitmapEffect>
+                        <DropShadowBitmapEffect ShadowDepth="2" Softness="0.15" />
+                    </Image.BitmapEffect>
+                </Image>
+                <TextBlock VerticalAlignment="Center">Print</TextBlock>
+            </StackPanel>
+        </Button>
+        <Button Command="fs:App.PrintPreviewCommand">
+            <StackPanel Orientation="Horizontal">
+                <Image Source="{StaticResource icon_toolbar_documentpreview}" SnapsToDevicePixels="True">
+                    <Image.BitmapEffect>
+                        <DropShadowBitmapEffect ShadowDepth="2" Softness="0.15" />
+                    </Image.BitmapEffect>
+                </Image>
+                <TextBlock VerticalAlignment="Center">Preview</TextBlock>
+            </StackPanel>
+        </Button>
+        <Button Command="fs:App.CloseCurrentDocumentCommand">
+            <StackPanel Orientation="Horizontal">
+                <Image Source="{StaticResource icon_toolbar_close}" SnapsToDevicePixels="True">
+                    <Image.BitmapEffect>
+                        <DropShadowBitmapEffect ShadowDepth="2" Softness="0.15" />
+                    </Image.BitmapEffect>
+                </Image>
+                <TextBlock VerticalAlignment="Center">Close</TextBlock>
+            </StackPanel>
+        </Button>
+
+        <Separator HorizontalAlignment="Stretch"></Separator>
+
+        <Button IsEnabled="True" Command="fs:App.UndoCommand" ToolTip="Undo">
+            <Image Source="{StaticResource icon_toolbar_undo}" SnapsToDevicePixels="True">
+                <Image.BitmapEffect>
+                    <DropShadowBitmapEffect ShadowDepth="2" Softness="0.15" />
+                </Image.BitmapEffect>
+            </Image>
+        </Button>
+        <Button IsEnabled="True" Command="fs:App.RedoCommand" ToolTip="Redo">
+            <Image Source="{StaticResource icon_toolbar_redo}" SnapsToDevicePixels="True">
+                <Image.BitmapEffect>
+                    <DropShadowBitmapEffect ShadowDepth="2" Softness="0.15" />
+                </Image.BitmapEffect>
+            </Image>
+        </Button>
+
+        <Separator HorizontalAlignment="Stretch"></Separator>
+
+        <Button Command="fsdc:WPFCommands.ZoomInCommand" ToolTip="Zoom In">
+            <Image Source="{StaticResource icon_toolbar_zoom_in}" SnapsToDevicePixels="True">
+                <Image.BitmapEffect>
+                    <DropShadowBitmapEffect ShadowDepth="2" Softness="0.15" />
+                </Image.BitmapEffect>
+            </Image>
+        </Button>
+        <Button Command="fsdc:WPFCommands.ZoomOutCommand" ToolTip="Zoom Out">
+            <Image Source="{StaticResource icon_toolbar_zoom_out}" SnapsToDevicePixels="True">
+                <Image.BitmapEffect>
+                    <DropShadowBitmapEffect ShadowDepth="2" Softness="0.15" />
+                </Image.BitmapEffect>
+            </Image>
+        </Button>
+        <Button Command="fsdc:WPFCommands.ZoomToFitCommand" ToolTip="Fit Drawing to Window">
+            <Image Source="{StaticResource icon_toolbar_zoom_fit}" SnapsToDevicePixels="True">
+                <Image.BitmapEffect>
+                    <DropShadowBitmapEffect ShadowDepth="2" Softness="0.15" />
+                </Image.BitmapEffect>
+            </Image>
+        </Button>
+    </ToolBar>
+
+
+    <ToolBar x:Key="ContextToolBar_Entity" HorizontalAlignment="Stretch" Style="{StaticResource ToolBarStyle_Main}" ToolBarTray.IsLocked="True">
+        <Button Command="fs:App.SaveCurrentDocumentCommand">
+            <StackPanel Orientation="Horizontal">
+                <Image Source="{StaticResource icon_toolbar_save}" SnapsToDevicePixels="True">
+                    <Image.BitmapEffect>
+                        <DropShadowBitmapEffect ShadowDepth="2" Softness="0.15" />
+                    </Image.BitmapEffect>
+                </Image>
+                <TextBlock VerticalAlignment="Center">Save</TextBlock>
+            </StackPanel>
+        </Button>
+        <Button Command="fs:App.PrintCurrentDocumentCommand">
+            <StackPanel Orientation="Horizontal">
+                <Image Source="{StaticResource icon_toolbar_print}" SnapsToDevicePixels="True">
+                    <Image.BitmapEffect>
+                        <DropShadowBitmapEffect ShadowDepth="2" Softness="0.15" />
+                    </Image.BitmapEffect>
+                </Image>
+                <TextBlock VerticalAlignment="Center">Print</TextBlock>
+            </StackPanel>
+        </Button>
+        <Button Command="fs:App.PrintPreviewCommand">
+            <StackPanel Orientation="Horizontal">
+                <!--<Image Source="{StaticResource icon_toolbar_print}" SnapsToDevicePixels="True">
+                    <Image.BitmapEffect>
+                        <DropShadowBitmapEffect ShadowDepth="2" Softness="0.15" />
+                    </Image.BitmapEffect>
+                </Image>-->
+                <TextBlock VerticalAlignment="Center">Print Preview</TextBlock>
+            </StackPanel>
+        </Button>
+        <Button Command="fs:App.CloseCurrentDocumentCommand">
+            <StackPanel Orientation="Horizontal">
+                <Image Source="{StaticResource icon_toolbar_close}" SnapsToDevicePixels="True">
+                    <Image.BitmapEffect>
+                        <DropShadowBitmapEffect ShadowDepth="2" Softness="0.15" />
+                    </Image.BitmapEffect>
+                </Image>
+                <TextBlock VerticalAlignment="Center">Close</TextBlock>
+            </StackPanel>
+        </Button>
+    </ToolBar>
+
+    <ToolBar x:Key="ContextToolBar_CloseOnly" HorizontalAlignment="Stretch" Style="{StaticResource ToolBarStyle_Main}" ToolBarTray.IsLocked="True">
+        <Button Command="fs:App.CloseCurrentDocumentCommand">
+            <StackPanel Orientation="Horizontal">
+                <Image Source="{StaticResource icon_toolbar_close}" SnapsToDevicePixels="True">
+                    <Image.BitmapEffect>
+                        <DropShadowBitmapEffect ShadowDepth="2" Softness="0.15" />
+                    </Image.BitmapEffect>
+                </Image>
+                <TextBlock VerticalAlignment="Center">Close</TextBlock>
+            </StackPanel>
+        </Button>
+    </ToolBar>
+
+</ResourceDictionary>

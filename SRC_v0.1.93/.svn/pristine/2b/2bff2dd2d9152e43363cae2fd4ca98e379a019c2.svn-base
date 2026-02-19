@@ -1,0 +1,345 @@
+﻿using System;
+using Resolv.CMF;
+using Resolv.CMF.Entities;
+using Resolv.CMF.Schema;
+using Resolv.CMF.Storage;
+
+namespace ForeSite.Designer.BuildingModel
+{
+    public sealed class DimensionLock : Entity //, IEquatable<DimensionLock>
+    {
+        #region Field Declarations
+
+        private Gridline _end1Gridline;
+        private Gridline _end2Gridline;
+
+        #endregion
+
+
+
+        #region Constructors
+
+        /// <summary>
+        /// Instantiate a new instance of this Entity type, using the default Entity class (if no other class 
+        /// is specified within the args argument)
+        /// </summary>
+        /// <param name="environment">
+        /// Reference to the environment that will contain the entity instance
+        /// </param>
+        /// <param name="args">
+        /// Optional entity initialisation args. This can be used to initialise an 
+        /// existing object from storage, or specify whether a new object should be virtual. The 
+        /// CMF class associated with the entity can also be overriden using the .Class property.
+        /// </param>
+        public DimensionLock(CMFEnvironment environment, EntityInitArgs args = null) 
+            : base(environment, environment.Root.Id, EntityType.CMF_CLASSNAME, args)
+        {
+        }
+
+        #endregion // Constructors
+
+
+        #region Properties and helpers
+
+        public string LockName
+        {
+            get { return GridAxis.GetDimensionAxisKey(this.End1Gridline, this.End2Gridline); }
+        }
+
+
+        public Gridline End1Gridline
+        {
+            get { return _end1Gridline; }
+            set
+            {
+                if (_end1Gridline != value)
+                {
+                    _end1Gridline = value;
+                }
+            }
+        }
+
+        public Gridline End2Gridline
+        {
+            get { return _end2Gridline; }
+            set
+            {
+                if (_end2Gridline != value)
+                {
+                    _end2Gridline = value;
+                }
+            }
+        }
+
+        #endregion
+
+
+        public bool ContainsGridline(Gridline gridline)
+        {
+            return (this.End1Gridline == gridline || this.End2Gridline == gridline);
+        }
+
+
+        #region CMF Methods
+
+        protected override bool DoTryGetClrPropertyValue(string clrPropertyName, out object value)
+        {
+            switch (clrPropertyName)
+            {
+                case "End1Gridline":
+                    value = this.End1Gridline;
+                    return true;
+
+                case "End2Gridline":
+                    value = this.End2Gridline;
+                    return true;
+
+                default:
+                    return base.DoTryGetClrPropertyValue(clrPropertyName, out value);
+            }
+        }
+
+        protected override bool DoTrySetClrPropertyValue(string clrPropertyName, object value)
+        {
+            switch (clrPropertyName)
+            {
+                case "End1Gridline":
+                    this.End1Gridline = (Gridline)value;
+                    return true;
+
+                case "End2Gridline":
+                    this.End2Gridline = (Gridline)value;
+                    return true;
+
+                default:
+                    return base.DoTrySetClrPropertyValue(clrPropertyName, value);
+            }
+        }
+
+        #endregion
+
+
+
+        #region Entity Type Definition
+
+        public new class EntityType : EntityTypeBase
+        {
+            #region CMF Constants            
+
+            public const string CMF_CLASSNAME = "DimensionLock";
+            public static readonly Guid CMF_CLASSID = new Guid("B30F6C5B-BD44-4BD0-80E2-E295F4AC0E62");
+            public static readonly Guid CMF_SCHEMAID = new Guid("97A2FD30-7A0D-4D57-9C77-29C556CC26D8");
+
+            public const string PROPNAME_End1Gridline = "DimensionLock.End1Gridline";
+            public const string PROPNAME_End2Gridline = "DimensionLock.End2Gridline";
+
+            public static readonly Guid PROPID_End1Gridline = new Guid("08033B48-78A0-48E9-9817-980FE63CDF0A");
+            public static readonly Guid PROPID_End2Gridline = new Guid("E9F298A3-F98A-4697-AE80-1A282065E5D8");
+           
+            #endregion
+
+
+
+            #region EntityType Implementation
+
+            public EntityType(CMFSystem system)
+                : base(system)
+            {
+            }
+
+
+			protected override Entity DoNewEntity(CMFEnvironment environment, EntityInitArgs args)
+			{
+                return new DimensionLock(environment, args);
+			}
+
+			protected override string DoGetDefaultClassName()
+			{
+				return CMF_CLASSNAME;
+			}
+
+
+			#region Entity Storage Initialisation
+
+			protected override OperationResult DoInitializeStorageProperties(StorageSchemaIdentifier schemaVersion, StorageSchemaStatusInfo schemaStatus, CMFEnvironment environment)
+			{
+				// STEP 1: Create new objects
+					//new Property(environment)
+					//{
+					//    Id = PROPID_MyFloatProperty,
+					//    Domain = environment.Root,
+					//    Name = PROPNAME_MyFloatProperty,
+					//    InitialState = ObjectInitState.New,
+
+					//    Type = SimplePropertyType.Instance,
+					//    ValueType = Resolv.CMF.Schema.RSCMFV1.ValueTypes.Float,
+					//    StorageType = PropertyStorageType.CMFStorage,
+					//}.Save();
+
+					//new Property(environment)
+					//{
+					//    Id = PROPID_MyEntityProperty,
+					//    Domain = environment.Root,
+					//    Name = PROPNAME_MyEntityProperty,
+					//    InitialState = ObjectInitState.New,
+
+					//    Type = OrderedChildEntityPropertyType.Instance,
+					//    ValueType = Resolv.CMF.Schema.RSCMFV1.ValueTypes.EntityLink,
+					//    StorageType = PropertyStorageType.CMFStorage,
+					//}.Save();
+
+				// RETURN: SUCCESS
+				//return OperationResult.Success | OperationResult.DataChanged;
+				return OperationResult.Success;
+			}
+
+			protected override OperationResult DoInitializeStorageSchemata(StorageSchemaIdentifier schemaVersion, StorageSchemaStatusInfo schemaStatus, CMFEnvironment environment)
+			{
+				// STEP 1: Create new objects
+					//new Resolv.CMF.Schema.Schema(environment)
+					//{
+					//    Id = CMF_SchemaId,
+					//    Domain = environment.Root,
+					//    Name = CMF_SchemaName,
+					//    InitialState = ObjectInitState.New,
+
+					//    Title = "xxx_Title_xxx",
+					//    Description = "",
+
+					//    PropertiesList = new[] 
+					//                    {
+					//                        environment.Properties[PROPID_MyFloatProperty],
+					//                        environment.Properties[PROPID_MyEntityProperty],
+					//                    }
+					//}.Save();
+
+				// RETURN: SUCCESS
+				//return OperationResult.Success | OperationResult.DataChanged;
+				return OperationResult.Success;
+			}
+
+			protected override OperationResult DoInitializeStorageClasses(StorageSchemaIdentifier schemaVersion, StorageSchemaStatusInfo schemaStatus, CMFEnvironment environment)
+			{
+				// STEP 1: Create new objects
+					//new Class(environment)
+					//{
+					//    Id = CMF_ClassId,
+					//    Domain = environment.Root,
+					//    Name = CMF_ClassName,
+					//    InitialState = ObjectInitState.New,
+
+					//    BaseId = Entity.EntityType.CMF_CLASSID,
+
+					//    Title = schema.Title,
+					//    Description = schema.Description,
+					//    EntityTypeClass = typeof(MyEntity.EntityType),
+
+					//    SchemataList = new[]
+					//                    {
+					//                        environment.Schemata[CMF_SchemaId],
+					//                    }
+					//}.Save(new CMFObjectSaveArgs { Depth = ObjectTreeDepth.AllReferenced });
+
+				// RETURN: SUCCESS
+				//return OperationResult.Success | OperationResult.DataChanged;
+				return OperationResult.Success;
+			}
+
+			protected override OperationResult DoInitializeStoragePropertySettings(StorageSchemaIdentifier schemaVersion, StorageSchemaStatusInfo schemaStatus, CMFEnvironment environment)
+			{
+				// STEP 1: Create new objects
+					//PropertySettings.SetDefaultPropertySettings(
+					//    PROPID_MyFloatProperty,
+					//    new SimplePropertySettings(environment)
+					//    {
+					//        InitialState = ObjectInitState.New,
+					//        Title = "xxx_Title_xxx",
+					//        Description = "xxx_Description_xxx",
+					//        IsUserVisible = true,
+					//        IsUserEditable = true,
+					//        IsReadOnly = false,
+					//        IsGroupSettable = true,
+					//        DisplaySuggestion = PropertyDisplaySuggestion.Textbox,
+					//        //DefaultValue = null,
+					//    }
+					//);
+
+					//PropertySettings.SetDefaultPropertySettings(
+					//    PROPID_MyEntityProperty,
+					//    new CollectionPropertySettings(environment)
+					//    {
+					//        InitialState = ObjectInitState.New,
+					//        Title = "xxx_Title_xxx",
+					//        Description = "xxx_Description_xxx",
+					//        IsUserVisible = true,
+					//        IsUserEditable = true,
+					//        IsReadOnly = false,
+					//        IsGroupSettable = false,
+					//        DisplaySuggestion = PropertyDisplaySuggestion.Textbox,
+					//        MinimumItems = 1,
+					//        MaximumItems = 10,
+					//        //DefaultValue = null,
+					//    }
+					//);
+
+				// RETURN: SUCCESS
+				//return OperationResult.Success | OperationResult.DataChanged;
+				return OperationResult.Success;
+			}
+
+			protected override OperationResult DoInitializeStorageValueSettings(StorageSchemaIdentifier schemaVersion, StorageSchemaStatusInfo schemaStatus, CMFEnvironment environment)
+			{
+				// STEP 1: Create new objects
+					//ValueSettings.SetDefaultValueSettings(
+					//    PROPID_MyEntityProperty,
+					//    new NumericValueSettings(environment)
+					//    {
+					//        InitialState = ObjectInitState.New,
+					//        AllowedRange = new NumericRange(ComparisonOperator.GTE, 0.0, ComparisonOperator.LTE, 100000, "xxx_Label_OPTIONAL_xxx")
+					//    }
+					//);
+
+					//ValueSettings.SetDefaultValueSettings(
+					//    PROPID_MyEntityProperty,
+					//    new EntityValueSettings(environment)
+					//    {
+					//        InitialState = ObjectInitState.New,
+					//        AllowedClassNamesList = new[]
+					//                {
+					//                    MyOtherEntity.EntityType.CMF_CLASSNAME
+					//                }
+					//    }
+					//);
+
+				// RETURN: SUCCESS
+				//return OperationResult.Success | OperationResult.DataChanged;
+				return OperationResult.Success;
+			}
+
+			#endregion // Entity Storage Initialisation
+
+            #endregion EntityType Implementation
+        }
+
+        #endregion // Entity Type Definition
+
+
+        public override string ToString()
+        {
+            return String.Concat(
+                new string[]
+                    {
+                        "{",
+                        this.GetType().Name,
+                        " Axis=",
+                        (this.End1Gridline != null) ? this.End1Gridline.Axis.ToString() : "NONE",
+                        ", Gridline1 Index=",
+                        (this.End1Gridline != null) ? this.End1Gridline.Index.ToString() : "NONE",
+                        ", Gridline2 Index=",
+                        (this.End2Gridline != null) ? this.End2Gridline.Index.ToString() : "NONE",
+                        "}"
+                    }
+                );
+        }
+    }
+}

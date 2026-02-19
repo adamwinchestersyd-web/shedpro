@@ -1,0 +1,29 @@
+﻿<rscmfwpf:EntityEditorBase x:Class="ForeSite.Presentation.Controls.EntityEditors.QuotationViewer"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             xmlns:local="clr-namespace:ForeSite.Presentation.Controls.EntityEditors"
+             xmlns:rscmfwpf="clr-namespace:Resolv.CMF.UI.WPF;assembly=ResolvCMF.UI.WPF"
+             xmlns:report="clr-namespace:ForeSite.Presentation.Controls.Report"
+             mc:Ignorable="d" 
+             d:DesignHeight="800" d:DesignWidth="600"
+             Background="White"
+    >
+    <ScrollViewer HorizontalScrollBarVisibility="Disabled" VerticalScrollBarVisibility="Auto">
+        <Grid Margin="10">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"></RowDefinition>
+                <RowDefinition Height="Auto"></RowDefinition>
+                <RowDefinition Height="Auto"></RowDefinition>
+            </Grid.RowDefinitions>
+
+            <report:DesignSummaryBlock Grid.Row="0" MinWidth="400" x:Name="ctlDesignSummary" Margin="0"></report:DesignSummaryBlock>
+
+            <Separator Grid.Row="1" BorderBrush="Black" BorderThickness="1" Margin="0 0 0 10" x:Name="ctlSeparator"></Separator>
+            
+            <report:QuoteBlock Grid.Row="2" MinWidth="400" x:Name="ctlQuoteDetail"></report:QuoteBlock>
+            
+        </Grid>
+    </ScrollViewer>
+</rscmfwpf:EntityEditorBase>

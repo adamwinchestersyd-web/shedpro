@@ -1,0 +1,51 @@
+﻿<UserControl x:Class="ForeSite.UI.UserUI.UserManagerViewer"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:rscmfWpfEditors="clr-namespace:Resolv.CMF.UI.WPF.EntityEditors;assembly=ResolvCMF.UI.WPF"
+             xmlns:Diagnostic="clr-namespace:Resolv.CMF.UI.WPF.Diagnostic;assembly=ResolvCMF.UI.WPF" mc:Ignorable="d" 
+             d:DesignHeight="457" d:DesignWidth="772">
+    <Grid Background="{StaticResource Gradient_DocumentBackground}">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="50"></RowDefinition>
+            <RowDefinition Height="*"></RowDefinition>
+        </Grid.RowDefinitions>
+
+        <Border Grid.Row="0" Background="White">
+            <TextBlock VerticalAlignment="Bottom" FontFamily="AvantGarde Bk BT,Arial" FontSize="28pt" Foreground="Gray" Margin="10,0,0,0">users and organisations</TextBlock>
+        </Border>
+
+        <Grid Grid.Row="1" Margin="10">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="150" />
+            </Grid.ColumnDefinitions>
+
+            <Diagnostic:SystemTreeView 
+                x:Name="tvwSystem"
+                SelectedItemChanged="tvwSystem_SelectedItemChanged" 
+                MouseDoubleClick="tvwSystem_MouseDoubleClick"
+                >
+                <Diagnostic:SystemTreeView.ModelProvider>
+                    <Diagnostic:UserManagerTreeViewModelProvider ShowDomainRoles="False" />
+                </Diagnostic:SystemTreeView.ModelProvider>
+            </Diagnostic:SystemTreeView>
+
+            <StackPanel Orientation="Vertical" Grid.Column="1" Margin="5 0 0 0">
+                <Button x:Name="btEdit" Click="btEdit_Click">Edit</Button>
+                <Button x:Name="btDelete" Margin="0 5 0 0" Click="btDelete_Click">Delete</Button>
+
+                <Button x:Name="btPermissions" Click="btPermissions_Click" Margin="0 32 0 0">Permissions</Button>
+
+                <Button x:Name="btAddDomain" Click="btAddDomain_Click" Margin="0 32 0 0">Add Organisation ...</Button>
+                <Button x:Name="btAddUser" Click="btAddUser_Click" Margin="0 5 0 0">Add User ...</Button>
+
+            </StackPanel>
+
+
+
+        </Grid>
+
+    </Grid>
+</UserControl>

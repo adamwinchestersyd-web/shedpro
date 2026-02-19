@@ -1,0 +1,288 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="12.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProductVersion>8.0.30703</ProductVersion>
+    <SchemaVersion>2.0</SchemaVersion>
+    <ProjectGuid>{A075AB76-129D-4877-ABFF-DE6485C2C20A}</ProjectGuid>
+    <OutputType>library</OutputType>
+    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <RootNamespace>Resolv.CMF</RootNamespace>
+    <AssemblyName>ResolvCMF.UI.WPF</AssemblyName>
+    <TargetFrameworkVersion>v4.8</TargetFrameworkVersion>
+    <TargetFrameworkProfile>
+    </TargetFrameworkProfile>
+    <FileAlignment>512</FileAlignment>
+    <ProjectTypeGuids>{60dc8134-eba5-43b8-bcc9-bb4bc16c2548};{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}</ProjectTypeGuids>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\Debug\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+    <Prefer32Bit>false</Prefer32Bit>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\Release\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+    <Prefer32Bit>false</Prefer32Bit>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="Itenso.Windows.Controls.ListViewLayout">
+      <HintPath>..\Itenso.Windows.Controls.ListViewLayout\Itenso.Windows.Controls.ListViewLayout.dll</HintPath>
+    </Reference>
+    <Reference Include="System" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Drawing" />
+    <Reference Include="System.Windows.Forms" />
+    <Reference Include="System.Xml" />
+    <Reference Include="Microsoft.CSharp" />
+    <Reference Include="System.Core" />
+    <Reference Include="System.Xml.Linq" />
+    <Reference Include="System.Data.DataSetExtensions" />
+    <Reference Include="System.Xaml">
+      <RequiredTargetFramework>4.0</RequiredTargetFramework>
+    </Reference>
+    <Reference Include="WindowsBase" />
+    <Reference Include="PresentationCore" />
+    <Reference Include="PresentationFramework" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="Classes\MVVM\CMFUnorderedCollectionViewModel.cs" />
+    <Compile Include="Classes\MVVM\Validation\EntityValidation.cs" />
+    <Compile Include="Classes\MVVM\Validation\NumericValidation.cs" />
+    <Compile Include="Classes\MVVM\ViewModels\AccessControl\AclEntryViewModel.cs" />
+    <Compile Include="Classes\MVVM\ViewModels\AccessControl\AclViewModel.cs" />
+    <Compile Include="Classes\UI\WPF\AccessControl\AclEditor.xaml.cs">
+      <DependentUpon>AclEditor.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Classes\UI\WPF\AccessControl\AclEditorWindow.xaml.cs">
+      <DependentUpon>AclEditorWindow.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Classes\UI\WPF\AccessControl\AclModel.cs" />
+    <Compile Include="Classes\UI\WPF\AccessControl\EffectivePermissionsViewer.xaml.cs">
+      <DependentUpon>EffectivePermissionsViewer.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Classes\UI\WPF\AccessControl\LoginForm.xaml.cs">
+      <DependentUpon>LoginForm.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Classes\UI\WPF\AccessControl\LoginWindow.xaml.cs">
+      <DependentUpon>LoginWindow.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Classes\UI\WPF\CMFObjectDetails.xaml.cs">
+      <DependentUpon>CMFObjectDetails.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Classes\UI\WPF\ComboBoxDefaultInputHandler.cs" />
+    <Compile Include="Classes\UI\WPF\ContactSelectPopup.xaml.cs">
+      <DependentUpon>ContactSelectPopup.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Classes\UI\WPF\Diagnostic\CMFTreeViewItemModel.cs" />
+    <Compile Include="Classes\UI\WPF\Diagnostic\DomainLibraryTreeViewItemModel.cs" />
+    <Compile Include="Classes\UI\WPF\Diagnostic\EntitiesTreeViewItemModel.cs" />
+    <Compile Include="Classes\UI\WPF\Diagnostic\EntityDiagnosticWindow.xaml.cs">
+      <DependentUpon>EntityDiagnosticWindow.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Classes\UI\WPF\Diagnostic\EntityTreeView.cs" />
+    <Compile Include="Classes\UI\WPF\Diagnostic\EntityTreeViewItemModel.cs" />
+    <Compile Include="Classes\UI\WPF\Diagnostic\NamedCMFObjectTreeViewItemModel.cs" />
+    <Compile Include="Classes\UI\WPF\Diagnostic\SystemEditor.xaml.cs">
+      <DependentUpon>SystemEditor.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Classes\UI\WPF\Diagnostic\SystemTreeView.cs" />
+    <Compile Include="Classes\UI\WPF\Diagnostic\TreeViewItemModel.cs" />
+    <Compile Include="Classes\UI\WPF\EntityEditorBase.cs" />
+    <Compile Include="Classes\UI\WPF\EntityEditors\AddressEditorControl.xaml.cs">
+      <DependentUpon>AddressEditorControl.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Classes\UI\WPF\EntityEditors\EntityDirectoryControl.xaml.cs">
+      <DependentUpon>EntityDirectoryControl.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Classes\UI\WPF\EntityEditors\EntityEditorControl.xaml.cs">
+      <DependentUpon>EntityEditorControl.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Classes\UI\WPF\EntityReferenceComboBox.cs" />
+    <Compile Include="Classes\UI\WPF\EntityReferenceListBox.cs" />
+    <Compile Include="Classes\UI\WPF\EntitySelectorBasic.xaml.cs">
+      <DependentUpon>EntitySelectorBasic.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Classes\UI\WPF\EntitySelectorComboBox.cs" />
+    <Compile Include="Classes\UI\WPF\EntitySelectorWindow.xaml.cs">
+      <DependentUpon>EntitySelectorWindow.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Classes\UI\WPF\EnvironmentWindow.xaml.cs">
+      <DependentUpon>EnvironmentWindow.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Classes\UI\WPF\ErrorDisplayHelper.cs" />
+    <Compile Include="Classes\UI\WPF\PropertySheet.cs" />
+    <Compile Include="Classes\UI\WPF\TreeExtensions.cs" />
+    <Compile Include="Classes\UI\WPF\ValueEditors\DefaultValueEditorSelector.cs" />
+    <Compile Include="Classes\UI\WPF\PropertyValueEditors\SimplePropertyValueEditor.cs" />
+    <Compile Include="Classes\UI\WPF\TextboxInputHandlerDefault.cs" />
+    <Compile Include="Classes\UI\WPF\ValueConverters.cs" />
+    <Compile Include="Classes\UI\WPF\PropertyValueEditors\CollectionPropertyValueEditor.cs" />
+    <Compile Include="Classes\UI\WPF\ValueEditorComboBox.cs" />
+    <Compile Include="Classes\UI\WPF\ValueEditorContactSelector.xaml.cs">
+      <DependentUpon>ValueEditorContactSelector.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Classes\UI\WPF\ValueEditorController.cs" />
+    <Compile Include="Classes\UI\WPF\ValueEditorErrorAdorner.cs" />
+    <Compile Include="Classes\UI\WPF\ValueEditorInputHandlerBase.cs" />
+    <Compile Include="Classes\UI\WPF\ValueEditors\ComboBoxValueEditor.cs" />
+    <Compile Include="Classes\UI\WPF\ValueEditors\EntityChildValueEditor.cs" />
+    <Compile Include="Classes\UI\WPF\ValueEditors\EntityReferenceComboBoxValueEditor.cs" />
+    <Compile Include="Classes\UI\WPF\ValueEditors\IStylableValueEditorCollection.cs" />
+    <Compile Include="Classes\UI\WPF\ValueEditors\IValueEditor.cs" />
+    <Compile Include="Classes\UI\WPF\ValueEditors\IValueEditorSelector.cs" />
+    <Compile Include="Classes\UI\WPF\ValueEditors\NumericRangeValueEditor.xaml.cs">
+      <DependentUpon>NumericRangeValueEditor.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Classes\UI\WPF\ValueEditors\TextValueEditor.cs" />
+    <Compile Include="Classes\UI\WPF\ValueEditors\ValueEditorAddress.cs" />
+    <Compile Include="Classes\UI\WPF\ValueEditors\ValueEditorAdapter.cs" />
+    <Compile Include="Classes\UI\WPF\ValueEditors\ValueEditorRadioButtonGroup.cs" />
+    <Compile Include="Classes\UI\WPF\ValueEditors\ValueEditorSelectorBase.cs" />
+    <Compile Include="Classes\UI\WPF\ValueEditorTextBox.cs" />
+    <Compile Include="Classes\UI\WPF\EntityEditorWindow.xaml.cs">
+      <DependentUpon>EntityEditorWindow.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Properties\AssemblyInfo.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Properties\Resources.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Resources.resx</DependentUpon>
+    </Compile>
+    <Compile Include="Properties\Settings.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DependentUpon>Settings.settings</DependentUpon>
+      <DesignTimeSharedInput>True</DesignTimeSharedInput>
+    </Compile>
+    <EmbeddedResource Include="Properties\Resources.resx">
+      <Generator>ResXFileCodeGenerator</Generator>
+      <LastGenOutput>Resources.Designer.cs</LastGenOutput>
+    </EmbeddedResource>
+    <None Include="Properties\Settings.settings">
+      <Generator>SettingsSingleFileGenerator</Generator>
+      <LastGenOutput>Settings.Designer.cs</LastGenOutput>
+    </None>
+    <AppDesigner Include="Properties\" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\Resolv.Extensions.System\Resolv.Extensions.System.csproj">
+      <Project>{E4A807C4-9B50-4B83-B310-ECA5EDF99272}</Project>
+      <Name>Resolv.Extensions.System</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\Resolv.WPF\Resolv.WPF.csproj">
+      <Project>{AFF33BE2-2C93-4845-B3D6-6E85760C5928}</Project>
+      <Name>Resolv.WPF</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\ResolvCMF\ResolvCMF.csproj">
+      <Project>{3C2475A3-A059-423D-9481-6B8CA2BE94DB}</Project>
+      <Name>ResolvCMF</Name>
+    </ProjectReference>
+  </ItemGroup>
+  <ItemGroup>
+    <Page Include="Classes\UI\WPF\AccessControl\AclEditor.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="Classes\UI\WPF\AccessControl\AclEditorWindow.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="Classes\UI\WPF\AccessControl\EffectivePermissionsViewer.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="Classes\UI\WPF\AccessControl\LoginForm.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="Classes\UI\WPF\AccessControl\LoginWindow.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="Classes\UI\WPF\CMFObjectDetails.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="Classes\UI\WPF\ContactSelectPopup.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="Classes\UI\WPF\Diagnostic\EntityDiagnosticWindow.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="Classes\UI\WPF\Diagnostic\SystemEditor.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="Classes\UI\WPF\EntityEditors\AddressEditorControl.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="Classes\UI\WPF\EntityEditors\EntityDirectoryControl.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="Classes\UI\WPF\EntityEditors\EntityEditorControl.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="Classes\UI\WPF\EntitySelectorBasic.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="Classes\UI\WPF\EntitySelectorWindow.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="Classes\UI\WPF\EnvironmentWindow.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="Classes\UI\WPF\ValueEditorContactSelector.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="Classes\UI\WPF\EntityEditorWindow.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="Classes\UI\WPF\ValueEditors\NumericRangeValueEditor.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="Themes\generic.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="Resources\InputErrorTemplates.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="Resources\ListBoxWithCheckBoxTemplate.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+  </ItemGroup>
+  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+  <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
+       Other similar extension points exist, see Microsoft.Common.targets.
+  <Target Name="BeforeBuild">
+  </Target>
+  <Target Name="AfterBuild">
+  </Target>
+  -->
+</Project>

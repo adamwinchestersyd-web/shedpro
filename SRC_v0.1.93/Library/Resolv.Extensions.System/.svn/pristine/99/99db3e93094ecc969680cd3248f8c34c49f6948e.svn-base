@@ -1,0 +1,103 @@
+﻿using System;
+using System.Linq.Expressions;
+using System.Collections.Generic;
+using System.Linq;
+using System.Reflection;
+using System.Text;
+
+namespace Resolv.Extensions.System
+{
+    public static class TypeExtensions
+    {
+        /// <summary>
+        /// Returns a Default value for the type - functionally equivalent to something 
+        /// like default(bool). For reference types null is returned.
+        /// </summary>
+        /// <param name="t"></param>
+        /// <returns></returns>
+        public static object GetDefaultValue(this Type t)
+        {
+            if (t.IsValueType && Nullable.GetUnderlyingType(t) == null)
+            {
+                return Activator.CreateInstance(t);
+            }
+
+            return null;
+        }
+
+
+
+        /// <summary>
+        /// <para>Returns the string member name of a method or property reference. Usage requires a 
+        /// lambda expression.</para>
+        /// <para>Example:</para>
+        /// <code>
+        /// class Person 
+        /// {
+        ///     public int Age { get; set; }
+        ///     public void IncreaseAge() { this.Age++; }
+        /// }
+        /// 
+        /// Person person = new Person();
+        /// Debug.Print(TypeExtensions.GetMemberName(() => person.Age));    // prints "Age"
+        /// Debug.Print(TypeExtensions.GetMemberName(() => person.IncreaseAge()));   // prints "IncreaseAge"
+        /// </code>
+        /// </summary>
+        /// <typeparam name="T"></typeparam>
+        /// <param name="expression"></param>
+        /// <returns></returns>
+        public static string GetMemberName<T>(Expression<Func<T>> expression)
+        {
+            return GetMemberName(expression.Body);
+        }
+
+        public static string GetMemberName(Expression<Action> expression)
+        {
+            return GetMemberName(expression.Body);
+        }
+
+        public static string GetMemberName<T>()
+        {
+            return typeof(T).Name;
+        }
+
+
+        private static string GetMemberName(Expression expression)
+        {
+            switch (expression.NodeType)
+            {
+                case ExpressionType.MemberAccess:
+                    var memberExpression = (MemberExpression)expression;
+                    var supername = GetMemberName(memberExpression.Expression);
+
+                    return String.IsNullOrEmpty(supername) 
+                        ? memberExpression.Member.Name 
+                        : String.Concat(supername, '.', memberExpression.Member.Name);
+
+                case ExpressionType.Call:
+                    var callExpression = (MethodCallExpression)expression;
+                    return callExpression.Method.Name;
+
+                case ExpressionType.Convert:
+                    var unaryExpression = (UnaryExpression)expression;
+                    return GetMemberName(unaryExpression.Operand);
+
+                case ExpressionType.Constant:
+                case ExpressionType.Parameter:
+                    return String.Empty;
+
+                default:
+                    throw new ArgumentException("The expression is not a member access or method call expression");
+            }
+        }
+
+
+
+        private static string DumpValuesRecursive(this object target, ObjectDumperOptions options = null, IEnumerable<Type> ignoredTypes = null )
+        {
+            return ObjectDumper.Dump(target, options, ignoredTypes);
+        }
+
+
+    }
+}

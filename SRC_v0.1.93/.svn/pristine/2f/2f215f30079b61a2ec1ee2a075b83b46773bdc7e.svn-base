@@ -1,0 +1,165 @@
+﻿<UserControl x:Class="ForeSite.Presentation.Controls.AssistantOptions.AwningAddOptions"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:fpca="clr-namespace:ForeSite.Presentation.Controls.AssistantOptions"
+    xmlns:behaviors="clr-namespace:Resolv.WPF.Styles.Behaviors;assembly=Resolv.WPF" 
+             DataContext="{Binding RelativeSource={RelativeSource Self}}">
+
+    <UserControl.Resources>
+        <fpca:AwningAddOptionElementVisibilityConverter x:Key="AwningAddOptionElementVisibilityConverter" />
+        <fpca:AwningAddOptionHeightEnabledConverter x:Key="AwningAddOptionHeightEnabledConverter" />
+        <fpca:AwningTypeConverter x:Key="AwningTypeConverter" />
+        <fpca:StringToInt32Required x:Key="StringToInt32Required" />
+
+        <!-- Really, this style ought to live in a more generic name space as we are keep re-using it. -->
+        <ControlTemplate x:Key="ValidationTemplate">
+            <DockPanel LastChildFill="true">
+                <Border Background="Red" DockPanel.Dock="right" Margin="-25,0,0,0" Width="16" Height="16" CornerRadius="8"
+                    ToolTip="{Binding ElementName=customAdorner, Path=AdornedElement.(Validation.Errors)[0].ErrorContent}">
+                    <TextBlock Text="!" VerticalAlignment="center" HorizontalAlignment="center" FontWeight="Bold" Foreground="white">
+                    </TextBlock>
+                </Border>
+                <AdornedElementPlaceholder Name="customAdorner" VerticalAlignment="Center" >
+                    <Border BorderBrush="red" BorderThickness="1" />
+                </AdornedElementPlaceholder>
+            </DockPanel>
+        </ControlTemplate>
+
+        <Style x:Key="ValidationErrorStyle" TargetType="TextBox">
+            <Setter Property="Foreground" Value="#333333" />
+            <Setter Property="MaxLength" Value="40" />
+            <Setter Property="MinWidth" Value="90" />
+            <Style.Triggers>
+                <Trigger Property="Validation.HasError" Value="true">
+                    <Setter Property="ToolTip"
+                            Value="{Binding RelativeSource={RelativeSource Self},
+                                    Path=(Validation.Errors)[0].ErrorContent}"/>
+                </Trigger>
+            </Style.Triggers>
+        </Style>
+    </UserControl.Resources>
+
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+
+        <Label Grid.Row="0" x:Name="lblAwningType" FontWeight="Bold" Padding="0 5 0 0" Content="Awning Style">
+            <Label.Visibility>
+                <Binding Path="ToolStep" Converter="{StaticResource AwningAddOptionElementVisibilityConverter}"/>
+            </Label.Visibility>            
+        </Label>
+        <ComboBox Grid.Row="1" x:Name="cboAwningType" BorderBrush="Black" BorderThickness="1" FontWeight="Normal">
+            <ComboBox.Visibility>
+                <Binding Path="ToolStep" Converter="{StaticResource AwningAddOptionElementVisibilityConverter}"/>
+            </ComboBox.Visibility>
+            <ComboBox.SelectedItem>
+                <Binding Path="AwningType" Converter="{StaticResource AwningTypeConverter}"/>
+            </ComboBox.SelectedItem>
+        </ComboBox>
+
+        <Label Grid.Row="2" FontWeight="Bold" Padding="0 5 0 0">Width</Label>
+        <TextBox Grid.Row="3" x:Name="txtWidth" BorderBrush="Black" BorderThickness="1" KeyDown="OnTextboxKeyAction" 
+            Validation.Error="ValidationError"
+            Validation.ErrorTemplate="{StaticResource ValidationTemplate}" 
+            Style="{StaticResource ValidationErrorStyle}"
+            behaviors:TextBoxBehaviors.SelectTextOnFocus="True"
+            >
+            <TextBox.Text>
+                <Binding Path="AwningWidth" UpdateSourceTrigger="PropertyChanged" Converter="{StaticResource StringToInt32Required}" ValidatesOnDataErrors="True" NotifyOnValidationError="True">
+                    <Binding.ValidationRules>
+                        <fpca:StringToInt32Required/>
+                    </Binding.ValidationRules>
+                </Binding>
+            </TextBox.Text>
+        </TextBox>
+
+        <Label Grid.Row="4" FontWeight="Bold" Padding="0 10 0 0" x:Name="lblHeight" Content="Height">
+            <Label.Visibility>
+                <MultiBinding Converter="{StaticResource AwningAddOptionHeightEnabledConverter}">
+                    <Binding ElementName="cboAwningType" Path="SelectedItem"/>
+                    <Binding Path="ToolStep"/>
+                    <Binding Path="DummyAwningHasNeighbour"/>
+                </MultiBinding>
+            </Label.Visibility>
+        </Label>
+        <TextBox Grid.Row="5" x:Name="txtHeight" BorderBrush="Black" BorderThickness="1" 
+            KeyDown="OnTextboxKeyAction" 
+            Validation.Error="ValidationError"
+            Validation.ErrorTemplate="{StaticResource ValidationTemplate}" 
+            Style="{StaticResource ValidationErrorStyle}"
+            behaviors:TextBoxBehaviors.SelectTextOnFocus="True" 
+            >
+            <TextBox.Visibility>
+                <MultiBinding Converter="{StaticResource AwningAddOptionHeightEnabledConverter}">
+                    <Binding ElementName="cboAwningType" Path="SelectedItem"/>
+                    <Binding Path="ToolStep"/>
+                    <Binding Path="DummyAwningHasNeighbour"/>
+                </MultiBinding> 
+            </TextBox.Visibility>
+            <TextBox.Text>
+                <Binding Path="AwningHeight" UpdateSourceTrigger="PropertyChanged" Converter="{StaticResource StringToInt32Required}" ValidatesOnDataErrors="True" NotifyOnValidationError="True">
+                    <Binding.ValidationRules>
+                        <fpca:StringToInt32Required/>
+                    </Binding.ValidationRules>
+                </Binding>
+            </TextBox.Text>
+        </TextBox>
+        
+        <Label Grid.Row="6" x:Name="lblCreateWalls" FontWeight="Bold" Padding="0 10 0 0" Content="Create Walls">
+            <Label.Visibility>
+                <Binding Path="ToolStep" Converter="{StaticResource AwningAddOptionElementVisibilityConverter}"/>
+            </Label.Visibility>
+        </Label>
+        <StackPanel Grid.Row="7">
+            <RadioButton GroupName="CreateWalls" x:Name="rbDontCreateWalls" FontWeight="Normal" IsChecked="True" Content="Don't Create Walls (leave awning open)" Click="OnRadioBtnClickAction">
+                <RadioButton.Visibility>
+                    <Binding Path="ToolStep" Converter="{StaticResource AwningAddOptionElementVisibilityConverter}"/>
+                </RadioButton.Visibility>
+            </RadioButton>
+            <RadioButton GroupName="CreateWalls" x:Name="rbCreateWalls" FontWeight="Normal" Margin="0 2 0 2" Content="Enclose Awning" Click="OnRadioBtnClickAction">
+                <RadioButton.Visibility>
+                    <Binding Path="ToolStep" Converter="{StaticResource AwningAddOptionElementVisibilityConverter}"/>
+                </RadioButton.Visibility>
+            </RadioButton>
+            <CheckBox x:Name="chkRemoveShedWall" FontWeight="Normal" Margin="18 2 0 0" Content="Remove Shed Side Wall">
+                <CheckBox.IsEnabled>
+                    <Binding ElementName="rbCreateWalls" Path="IsChecked"/>
+                </CheckBox.IsEnabled>
+                <CheckBox.Visibility>
+                    <Binding Path="ToolStep" Converter="{StaticResource AwningAddOptionElementVisibilityConverter}"/>
+                </CheckBox.Visibility>
+                <CheckBox.IsChecked>
+                    <Binding Path="RemoveBuildingSideWalls"/>
+                </CheckBox.IsChecked> 
+            </CheckBox>
+        </StackPanel>
+        
+        <Label Grid.Row="8" x:Name="lblCreateFloor" FontWeight="Bold" Padding="0 10 0 0" Content="Create Floor">
+            <Label.Visibility>
+                <Binding Path="ToolStep" Converter="{StaticResource AwningAddOptionElementVisibilityConverter}"/>
+            </Label.Visibility>
+        </Label>
+        <CheckBox Grid.Row="9" x:Name="chkCreateFloor" FontWeight="Normal" IsThreeState="False" IsChecked="{Binding Path=CreateFloor}" Content="Add concrete slab">
+            <CheckBox.Visibility>
+                <Binding Path="ToolStep" Converter="{StaticResource AwningAddOptionElementVisibilityConverter}"/>
+            </CheckBox.Visibility>
+        </CheckBox>
+
+
+        <Button Padding="0 3 0 3 "  Grid.Row="10" Margin="0 10 0 0" HorizontalAlignment="Right" MinWidth="100" x:Name="btDone" Click="btDone_Click">Done</Button>
+        <Button Padding="0 3 0 3 "  Grid.Row="10" Margin="0 10 0 0" HorizontalAlignment="Left" MinWidth="100" x:Name="btCancel" Click="btCancel_Click">Cancel</Button>
+
+    </Grid>
+</UserControl>

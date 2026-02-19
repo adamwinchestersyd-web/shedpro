@@ -1,0 +1,183 @@
+﻿<assistantoptions:OpeningAddOptions x:Class="ForeSite.Presentation.Controls.AssistantOptions.ClearOpeningAddOptions"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:assistantoptions="clr-namespace:ForeSite.Presentation.Controls.AssistantOptions"
+             xmlns:converters="clr-namespace:Resolv.WPF.DataBinding.Conversion;assembly=Resolv.WPF" 
+             xmlns:validators="clr-namespace:Resolv.WPF.DataBinding.Validation;assembly=Resolv.WPF" 
+             xmlns:behaviors="clr-namespace:Resolv.WPF.Styles.Behaviors;assembly=Resolv.WPF"  
+             mc:Ignorable="d" 
+             d:DesignHeight="437" d:DesignWidth="282"
+             >
+
+    <UserControl.Resources>
+        <converters:BooleanToVisibilityConverter x:Key="booleanToVisibilityConverter" />
+        <converters:IntegerToStringConverter x:Key="RequiredIntegerConverter" EmptyValue="0" ExceptionOnError="true" />
+
+        <!-- TODO: Move this to a XAML library -->
+        <ControlTemplate x:Key="ValidationTemplate">
+            <DockPanel LastChildFill="true">
+                <Border Background="Red" DockPanel.Dock="right" Margin="-25,0,0,0" Width="16" Height="16" CornerRadius="8"
+                    ToolTip="{Binding ElementName=customAdorner, Path=AdornedElement.(Validation.Errors)[0].ErrorContent}">
+                    <TextBlock Text="!" VerticalAlignment="center" HorizontalAlignment="center" FontWeight="Bold" Foreground="white">
+                    </TextBlock>
+                </Border>
+                <AdornedElementPlaceholder Name="customAdorner" VerticalAlignment="Center" >
+                    <Border BorderBrush="red" BorderThickness="1" />
+                </AdornedElementPlaceholder>
+            </DockPanel>
+        </ControlTemplate>
+
+        <!-- TODO: Move this to a XAML library -->
+        <Style x:Key="ValidationErrorStyle" TargetType="TextBox">
+            <Setter Property="Foreground" Value="#333333" />
+            <Setter Property="MaxLength" Value="40" />
+            <Setter Property="MinWidth" Value="90" />
+            <Style.Triggers>
+                <Trigger Property="Validation.HasError" Value="true">
+                    <Setter Property="ToolTip"
+                            Value="{Binding RelativeSource={RelativeSource Self},
+                                    Path=(Validation.Errors)[0].ErrorContent}"/>
+                </Trigger>
+            </Style.Triggers>
+        </Style>
+    </UserControl.Resources>
+
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+
+        <!-- Row 0: Stack of Controls -->
+        <StackPanel Orientation="Vertical">
+
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                </Grid.RowDefinitions>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="50*" />
+                    <ColumnDefinition Width="10" />
+                    <ColumnDefinition Width="50*" />
+                </Grid.ColumnDefinitions>
+
+                <!-- Width -->
+                <Label x:Name="lblOpeningWidth" FontWeight="Bold" Padding="0 10 0 0" Content="Opening Width" Grid.Column="0" Grid.Row="0"></Label>
+
+                <ComboBox x:Name="cboDoorWidthMode" Grid.Column="0" Grid.Row="1" Margin="0 0 0 5" ItemsSource="{Binding OpeningWidthModeOptions}" SelectedValuePath="Value" DisplayMemberPath="Title" SelectedValue="{Binding OpeningWidthMode}" FontWeight="Normal">
+                </ComboBox>
+
+                <Grid Grid.Column="0" Grid.Row="2" Visibility="{Binding OpeningWidthFieldVisibility, FallbackValue=Visible}">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="Auto" />
+                    </Grid.ColumnDefinitions>
+                    <TextBox Grid.Row="0" Grid.Column="0" x:Name="txtWidth" 
+                         BorderBrush="Black" BorderThickness="1" 
+                         behaviors:TextBoxBehaviors.SelectTextOnFocus="True"
+                         
+                         TextBox.Text="{
+                            Binding OpeningWidth, 
+                            Mode=TwoWay, 
+                            ValidatesOnExceptions=True, 
+                            UpdateSourceTrigger=PropertyChanged, 
+                            ValidatesOnDataErrors=True, NotifyOnValidationError=True
+                         }"
+                    />
+                    <Label FontWeight="Normal" Padding="2 10 10 0" Grid.Column="1" Grid.Row="0">mm</Label>
+                </Grid>
+
+                <!-- Height -->
+                <Label x:Name="lblOpeningHeight" FontWeight="Bold" Padding="0 10 0 0" Content="Opening Height" Grid.Column="2" Grid.Row="0"></Label>
+
+                <ComboBox x:Name="cboDoorHeightMode" Grid.Column="2" Grid.Row="1" Margin="0 0 0 5" ItemsSource="{Binding OpeningHeightModeOptions}" SelectedValuePath="Value" DisplayMemberPath="Title" SelectedValue="{Binding OpeningHeightMode}" FontWeight="Normal">
+                </ComboBox>
+
+                <Grid Grid.Column="2" Grid.Row="2" Visibility="{Binding OpeningHeightFieldVisibility, FallbackValue=Visible}">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="Auto" />
+                    </Grid.ColumnDefinitions>
+
+                    <TextBox Grid.Row="1" Grid.Column="0" x:Name="txtHeight" 
+                         BorderBrush="Black" BorderThickness="1" 
+                         behaviors:TextBoxBehaviors.SelectTextOnFocus="True"
+
+                         TextBox.Text="{
+                            Binding OpeningHeight, 
+                            Mode=TwoWay, 
+                            ValidatesOnExceptions=True, 
+                            UpdateSourceTrigger=PropertyChanged, 
+                            ValidatesOnDataErrors=True, NotifyOnValidationError=True
+                         }"
+                />
+                    <Label FontWeight="Normal" Padding="2 10 10 0" Grid.Column="1" Grid.Row="0">mm</Label>
+                </Grid>
+            </Grid>
+
+
+
+
+            <Label FontWeight="Bold" Padding="0 10 0 0" Grid.Row="0" Grid.Column="0">Base Height (mm)</Label>
+            <TextBox Grid.Row="1" Grid.Column="0" x:Name="txtBaseHeight" 
+                         BorderBrush="Black" BorderThickness="1" 
+                         Validation.ErrorTemplate="{StaticResource ValidationTemplate}" 
+                         Style="{StaticResource ValidationErrorStyle}"
+                         behaviors:TextBoxBehaviors.SelectTextOnFocus="True"
+                         
+                         TextBox.Text="{
+                            Binding OpeningY, 
+                            Mode=TwoWay, 
+                            ValidatesOnExceptions=True, 
+                            UpdateSourceTrigger=LostFocus, 
+                            ValidatesOnDataErrors=True, NotifyOnValidationError=True
+                         }"
+                />
+
+
+
+            <Label x:Name="lblFlashingFinish" FontWeight="Bold" Padding="0 10 0 0" Content="Flashing Finish"></Label>
+            <ComboBox 
+                x:Name="cboFlashingFinish" 
+                BorderBrush="#333" BorderThickness="1" FontWeight="Normal" 
+                ItemsSource="{Binding FlashingFinishesAvailable}" 
+                SelectedValuePath="Value" 
+                SelectedValue="{
+                            Binding FlashingFinish, 
+                            Mode=TwoWay, 
+                            ValidatesOnExceptions=True, 
+                            UpdateSourceTrigger=PropertyChanged, 
+                            ValidatesOnDataErrors=True, NotifyOnValidationError=True
+                         }"
+                ItemTemplate="{StaticResource DataTemplate_FinishOptionPicker}">
+            </ComboBox>
+
+            
+
+        </StackPanel>
+
+        <!-- Row 1: Action Buttons -->
+        <Grid Grid.Row="1">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="35*" />
+                <ColumnDefinition Width="65*" />
+            </Grid.ColumnDefinitions>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="42"/>
+                <RowDefinition Height="42" />
+            </Grid.RowDefinitions>
+
+            <Button Padding="0 3 0 3 "  Grid.Row="0" Grid.Column="0" Grid.ColumnSpan="2" Margin="0 10 0 0" HorizontalAlignment="Stretch" MinWidth="100" x:Name="btAddAnother" Click="OnAddAnotherClick">Add Another ...</Button>
+            <Button Padding="0 3 0 3 "  Grid.Row="1" Grid.Column="0" Margin="0 10 0 0" MinWidth="70" x:Name="btCancel" Click="OnCancelClick">Cancel</Button>
+            <Button Padding="0 3 0 3 "  Grid.Row="1" Grid.Column="1" Margin="10 10 0 0" MinWidth="70" x:Name="btDone" Click="OnDoneClick">Done</Button>
+
+
+        </Grid>
+
+    </Grid>
+</assistantoptions:OpeningAddOptions>

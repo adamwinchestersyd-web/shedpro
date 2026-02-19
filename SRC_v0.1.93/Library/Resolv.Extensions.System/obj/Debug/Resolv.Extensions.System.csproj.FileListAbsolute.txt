@@ -1,0 +1,6 @@
+C:\Working\YLSM-FS\SRC_v0.1.93\Library\Resolv.Extensions.System\bin\Debug\Resolv.Extensions.System.dll
+C:\Working\YLSM-FS\SRC_v0.1.93\Library\Resolv.Extensions.System\bin\Debug\Resolv.Extensions.System.pdb
+C:\Working\YLSM-FS\SRC_v0.1.93\Library\Resolv.Extensions.System\obj\Debug\Resolv.Extensions.System.csprojAssemblyReference.cache
+C:\Working\YLSM-FS\SRC_v0.1.93\Library\Resolv.Extensions.System\obj\Debug\Resolv.Extensions.System.csproj.CoreCompileInputs.cache
+C:\Working\YLSM-FS\SRC_v0.1.93\Library\Resolv.Extensions.System\obj\Debug\Resolv.Extensions.System.dll
+C:\Working\YLSM-FS\SRC_v0.1.93\Library\Resolv.Extensions.System\obj\Debug\Resolv.Extensions.System.pdb

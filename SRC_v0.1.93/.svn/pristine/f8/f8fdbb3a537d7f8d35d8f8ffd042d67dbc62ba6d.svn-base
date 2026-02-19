@@ -1,0 +1,261 @@
+﻿<assistantoptions:OpeningAddOptions x:Class="ForeSite.Presentation.Controls.AssistantOptions.RadAddOptions"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:assistantoptions="clr-namespace:ForeSite.Presentation.Controls.AssistantOptions"
+             xmlns:converters="clr-namespace:Resolv.WPF.DataBinding.Conversion;assembly=Resolv.WPF" 
+             xmlns:validators="clr-namespace:Resolv.WPF.DataBinding.Validation;assembly=Resolv.WPF" 
+             xmlns:behaviors="clr-namespace:Resolv.WPF.Styles.Behaviors;assembly=Resolv.WPF"
+             xmlns:System="clr-namespace:System;assembly=mscorlib"
+             xmlns:BuildingModel="clr-namespace:ForeSite.Designer.BuildingModel"
+             
+             mc:Ignorable="d" 
+             d:DesignHeight="480" d:DesignWidth="282"
+             d:DataContext="{d:DesignInstance Type=assistantoptions:OpeningRadAddOptionsViewModel, IsDesignTimeCreatable=False}"
+             >
+    <UserControl.Resources>
+        <converters:BooleanToVisibilityConverter x:Key="booleanToVisibilityConverter" />
+    </UserControl.Resources>
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+
+
+        <StackPanel Orientation="Vertical">
+
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                </Grid.RowDefinitions>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="50*" />
+                    <ColumnDefinition Width="10" />
+                    <ColumnDefinition Width="50*" />
+                </Grid.ColumnDefinitions>
+
+                <!-- Width -->
+                <Label x:Name="lblDoorWidth" FontWeight="Bold" Padding="0 10 0 0" Content="Door Width" Grid.Column="0" Grid.Row="0"></Label>
+
+                <ComboBox x:Name="cboDoorWidthMode" Grid.Column="0" Grid.Row="1" Margin="0 0 0 5" ItemsSource="{Binding OpeningWidthModeOptions}" SelectedValuePath="Value" DisplayMemberPath="Title" SelectedValue="{Binding OpeningWidthMode}" FontWeight="Normal">
+                </ComboBox>
+
+                <Grid Grid.Column="0" Grid.Row="2" Visibility="{Binding OpeningWidthFieldVisibility, FallbackValue=Visible}">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="Auto" />
+                    </Grid.ColumnDefinitions>
+                    <TextBox Grid.Row="0" Grid.Column="0" x:Name="txtWidth" 
+                         BorderBrush="Black" BorderThickness="1" 
+                         behaviors:TextBoxBehaviors.SelectTextOnFocus="True"
+                         
+                         TextBox.Text="{
+                            Binding OpeningWidth, 
+                            Mode=TwoWay, 
+                            ValidatesOnExceptions=True, 
+                            UpdateSourceTrigger=PropertyChanged, 
+                            ValidatesOnDataErrors=True, NotifyOnValidationError=True
+                         }"
+                    />
+                    <Label FontWeight="Normal" Padding="2 10 10 0" Grid.Column="1" Grid.Row="0">mm</Label>
+                </Grid>
+
+                <!-- Height -->
+                <Label x:Name="lblDoorHeight" FontWeight="Bold" Padding="0 10 0 0" Content="Door Height" Grid.Column="2" Grid.Row="0"></Label>
+
+                <ComboBox x:Name="cboDoorHeightMode" Grid.Column="2" Grid.Row="1" Margin="0 0 0 5" ItemsSource="{Binding OpeningHeightModeOptions}" SelectedValuePath="Value" DisplayMemberPath="Title" SelectedValue="{Binding OpeningHeightMode}" FontWeight="Normal">
+                </ComboBox>
+
+                <Grid Grid.Column="2" Grid.Row="2" Visibility="{Binding OpeningHeightFieldVisibility, FallbackValue=Visible}">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="Auto" />
+                    </Grid.ColumnDefinitions>
+
+                    <TextBox Grid.Row="1" Grid.Column="0" x:Name="txtHeight" 
+                         BorderBrush="Black" BorderThickness="1" 
+                         behaviors:TextBoxBehaviors.SelectTextOnFocus="True"
+
+                         TextBox.Text="{
+                            Binding OpeningHeight, 
+                            Mode=TwoWay, 
+                            ValidatesOnExceptions=True, 
+                            UpdateSourceTrigger=PropertyChanged, 
+                            ValidatesOnDataErrors=True, NotifyOnValidationError=True
+                         }"
+                />
+                    <Label FontWeight="Normal" Padding="2 10 10 0" Grid.Column="1" Grid.Row="0">mm</Label>
+                </Grid>
+            </Grid>
+            
+            
+
+
+
+
+
+
+            <Label x:Name="lblDoorType" FontWeight="Bold" Padding="0 10 0 0" Content="Door Type"></Label>
+            <ComboBox 
+                x:Name="cboDoorType" 
+                BorderBrush="#333" BorderThickness="1" FontWeight="Normal" 
+                ItemsSource="{Binding Path=RadDefinitionsAvailable}" 
+                SelectedValuePath="Value" 
+                SelectedValue="{
+                    Binding Path=RadDefinition, 
+                    Mode=TwoWay, 
+                    ValidatesOnExceptions=True, 
+                    UpdateSourceTrigger=PropertyChanged,
+                    ValidatesOnDataErrors=True, NotifyOnValidationError=True
+                }">
+            </ComboBox>
+
+
+            <Label x:Name="lblDoorFinish" FontWeight="Bold" Padding="0 10 0 0" Content="Door Finish"></Label>
+            <ComboBox 
+                x:Name="cboDoorFinish" 
+                BorderBrush="#333" BorderThickness="1" FontWeight="Normal" 
+                ItemsSource="{Binding OpeningFinishesAvailable}" 
+                SelectedValuePath="Value" 
+                SelectedValue="{
+                            Binding OpeningFinish, 
+                            Mode=TwoWay, 
+                            ValidatesOnExceptions=True, 
+                            UpdateSourceTrigger=PropertyChanged, 
+                            ValidatesOnDataErrors=True, NotifyOnValidationError=True
+                         }"
+                ItemTemplate="{StaticResource DataTemplate_FinishOptionPicker}">
+            </ComboBox>
+            
+
+            <Label x:Name="lblFlashingFinish" FontWeight="Bold" Padding="0 10 0 0" Content="Flashing Finish"></Label>
+            <ComboBox 
+                x:Name="cboFlashingFinish" 
+                BorderBrush="#333" BorderThickness="1" FontWeight="Normal" 
+                ItemsSource="{Binding FlashingFinishesAvailable}" 
+                SelectedValuePath="Value" 
+                SelectedValue="{
+                            Binding FlashingFinish, 
+                            Mode=TwoWay, 
+                            ValidatesOnExceptions=True, 
+                            UpdateSourceTrigger=PropertyChanged, 
+                            ValidatesOnDataErrors=True, NotifyOnValidationError=True
+                         }"
+                ItemTemplate="{StaticResource DataTemplate_FinishOptionPicker}">
+            </ComboBox>
+
+
+
+
+
+
+            <Label x:Name="lblWindLocks" FontWeight="Bold" Padding="0 10 0 0" Content="Windlocks"></Label>
+            <ComboBox x:Name="cboWindLocks" BorderBrush="Black" BorderThickness="1" FontWeight="Normal"
+                ItemsSource="{Binding IsWindlockedOptionsAvailable}"
+                IsEnabled="{Binding IsWindowlockedOptionIsEnabled}"
+                SelectedValuePath="Value" 
+                SelectedValue="{
+                            Binding IsWindlocked, 
+                            Mode=TwoWay, 
+                            ValidatesOnExceptions=True, 
+                            UpdateSourceTrigger=PropertyChanged, 
+                            ValidatesOnDataErrors=True, 
+                            NotifyOnValidationError=True
+                         }"
+                >
+            </ComboBox>
+
+            
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="50*"></ColumnDefinition>
+                    <ColumnDefinition Width="10"></ColumnDefinition>
+                    <ColumnDefinition Width="50*"></ColumnDefinition>
+                </Grid.ColumnDefinitions>
+                
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"></RowDefinition>
+                    <RowDefinition Height="Auto"></RowDefinition>
+                </Grid.RowDefinitions>
+
+
+                <Label x:Name="lblDriveType" Grid.Column="0" Grid.Row="0" FontWeight="Bold" Padding="0 10 0 0" Content="Drive Type"></Label>
+                <ComboBox x:Name="cboDriveType" Grid.Column="0" Grid.Row="1" BorderBrush="Black" BorderThickness="1" FontWeight="Normal"
+                ItemsSource="{Binding DriveTypesAvailable}" 
+                SelectedValuePath="Value" 
+                SelectedValue="{
+                            Binding DriveTypePreference, 
+                            Mode=TwoWay, 
+                            ValidatesOnExceptions=True, 
+                            UpdateSourceTrigger=PropertyChanged, 
+                            ValidatesOnDataErrors=True, 
+                            NotifyOnValidationError=True
+                         }"
+                      >
+                </ComboBox>
+
+                <Label x:Name="lblDrivePosition" Grid.Column="2" Grid.Row="0" FontWeight="Bold" Padding="0 10 0 0" Content="Drive Position"></Label>
+                <ComboBox 
+                x:Name="cboDrivePosition" 
+                Grid.Column="2" Grid.Row="1"
+                BorderBrush="Black" BorderThickness="1" FontWeight="Normal"
+                ItemsSource="{Binding DriveSidesAvailable}"
+                SelectedValuePath="Value" 
+                SelectedValue="{
+                            Binding DriveSide, 
+                            Mode=TwoWay, 
+                            ValidatesOnExceptions=True, 
+                            UpdateSourceTrigger=PropertyChanged, 
+                            ValidatesOnDataErrors=True, 
+                            NotifyOnValidationError=True
+                         }"
+                >
+                    <!--
+                <ComboBox.Items>
+                    <ComboBoxItem Tag="{x:Static BuildingModel:OpeningSide.Left}">Left</ComboBoxItem>
+                    <ComboBoxItem Tag="{x:Static BuildingModel:OpeningSide.Right}">Right</ComboBoxItem>
+                </ComboBox.Items>
+                -->
+                </ComboBox>
+            </Grid>
+            
+
+
+
+
+
+            <Label x:Name="lblIncludeDoor" FontWeight="Bold" Padding="0 10 0 0" Content="Include Door in Parts List"></Label>
+            <StackPanel Orientation="Horizontal">
+                <RadioButton FontWeight="Normal" Margin="0 2 0 2" IsChecked="{Binding Path=IncludeOpeningInPartsList, FallbackValue=True}" Content="Yes" />
+                <RadioButton FontWeight="Normal" Margin="15 2 0 2" IsChecked="{Binding Path=ExcludeOpeningInPartsList, FallbackValue=False}" Content="No (customer to supply)" />
+            </StackPanel>
+
+        </StackPanel>
+        
+        <Grid Grid.Row="1">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="35*" />
+                <ColumnDefinition Width="65*" />
+            </Grid.ColumnDefinitions>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="42"/>
+                <RowDefinition Height="42" />
+            </Grid.RowDefinitions>
+
+            <Button Padding="0 3 0 3 "  Grid.Row="0" Grid.Column="0" Grid.ColumnSpan="2" Margin="0 10 0 0" HorizontalAlignment="Stretch" MinWidth="100" x:Name="btAddAnother" Click="OnAddAnotherClick">Add Another ...</Button>
+            
+            <Button Padding="0 3 0 3 "  Grid.Row="1" Grid.Column="0" Margin="0 10 0 0" MinWidth="70" x:Name="btCancel" Click="OnCancelClick">Cancel</Button>
+            <Button Padding="0 3 0 3 "  Grid.Row="1" Grid.Column="1" Margin="10 10 0 0" MinWidth="70" x:Name="btDone" Click="OnDoneClick">Done</Button>
+
+
+        </Grid>
+
+
+
+    </Grid>
+</assistantoptions:OpeningAddOptions>

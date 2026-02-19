@@ -1,0 +1,138 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<ClassDiagram MajorVersion="1" MinorVersion="1" MembersFormat="FullSignature">
+  <Class Name="ForeSite.Designer.BuildingModel.Building">
+    <Position X="0.75" Y="1" Width="3" />
+    <Compartments>
+      <Compartment Name="Fields" Collapsed="true" />
+    </Compartments>
+    <NestedTypes>
+      <Struct Name="ForeSite.Designer.BuildingModel.Building.GirtPositionProposal" Collapsed="true">
+        <TypeIdentifier>
+          <NewMemberFileName>Classes\Designer\BuildingModel\Building.cs</NewMemberFileName>
+        </TypeIdentifier>
+      </Struct>
+      <Class Name="ForeSite.Designer.BuildingModel.Building.EntityType" Collapsed="true">
+        <TypeIdentifier>
+          <NewMemberFileName>Classes\Designer\BuildingModel\Building.cs</NewMemberFileName>
+        </TypeIdentifier>
+      </Class>
+    </NestedTypes>
+    <TypeIdentifier>
+      <HashCode>lV4O1301T3/5Pf/bs8pe29ba3t2SbAu/3n9jfzvf/4s=</HashCode>
+      <FileName>Classes\Designer\BuildingModel\Building.cs</FileName>
+    </TypeIdentifier>
+    <Lollipop Position="0.2" />
+  </Class>
+  <Class Name="ForeSite.Designer.BuildingModel.EndWall">
+    <Position X="11.5" Y="14.5" Width="2.25" />
+    <NestedTypes>
+      <Class Name="ForeSite.Designer.BuildingModel.EndWall.EntityType" Collapsed="true">
+        <TypeIdentifier>
+          <NewMemberFileName>Classes\Designer\BuildingModel\EndWall.cs</NewMemberFileName>
+        </TypeIdentifier>
+      </Class>
+    </NestedTypes>
+    <TypeIdentifier>
+      <HashCode>ESAAAAAgEQCAAQUCgABBFASQAgCAggMgAQkAAACCAgE=</HashCode>
+      <FileName>Classes\Designer\BuildingModel\EndWall.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="ForeSite.Designer.BuildingModel.Wall">
+    <Position X="6.75" Y="2.5" Width="3.5" />
+    <NestedTypes>
+      <Class Name="ForeSite.Designer.BuildingModel.Wall.EntityType" Collapsed="true">
+        <TypeIdentifier>
+          <NewMemberFileName>Classes\Designer\BuildingModel\Wall.cs</NewMemberFileName>
+        </TypeIdentifier>
+      </Class>
+    </NestedTypes>
+    <TypeIdentifier>
+      <HashCode>EWkEiRa2UAiIE5kfCANhh86QsgKBiBPEdQ2oGnDqphc=</HashCode>
+      <FileName>Classes\Designer\BuildingModel\Wall.cs</FileName>
+    </TypeIdentifier>
+    <Lollipop Position="0.2" />
+  </Class>
+  <Class Name="ForeSite.Designer.BuildingModel.SideWall">
+    <Position X="14.5" Y="14.5" Width="2.75" />
+    <Compartments>
+      <Compartment Name="Fields" Collapsed="true" />
+    </Compartments>
+    <NestedTypes>
+      <Class Name="ForeSite.Designer.BuildingModel.SideWall.EntityType" Collapsed="true">
+        <TypeIdentifier>
+          <NewMemberFileName>Classes\Designer\BuildingModel\SideWall.cs</NewMemberFileName>
+        </TypeIdentifier>
+      </Class>
+    </NestedTypes>
+    <TypeIdentifier>
+      <HashCode>AgAAAAQgEECABQECgAABFQSgAACAgAIAAQkACACCAgE=</HashCode>
+      <FileName>Classes\Designer\BuildingModel\SideWall.cs</FileName>
+    </TypeIdentifier>
+    <Lollipop Position="0.2" />
+  </Class>
+  <Class Name="ForeSite.Designer.BuildingModel.WallCorner">
+    <Position X="4.25" Y="2.25" Width="1.5" />
+    <NestedTypes>
+      <Class Name="ForeSite.Designer.BuildingModel.WallCorner.EntityType" Collapsed="true">
+        <TypeIdentifier>
+          <NewMemberFileName>Classes\Designer\BuildingModel\WallCorner.cs</NewMemberFileName>
+        </TypeIdentifier>
+      </Class>
+    </NestedTypes>
+    <TypeIdentifier>
+      <HashCode>XYIiAMA4ZZ2DGOwJWgBAAISehSFwqhgQJBEvawidRoM=</HashCode>
+      <FileName>Classes\Designer\BuildingModel\WallCorner.cs</FileName>
+    </TypeIdentifier>
+    <Lollipop Position="0.2" />
+  </Class>
+  <Class Name="ForeSite.Designer.BuildingModel.WallSpan">
+    <Position X="16" Y="3.25" Width="1.5" />
+    <NestedTypes>
+      <Class Name="ForeSite.Designer.BuildingModel.WallSpan.EntityType" Collapsed="true">
+        <TypeIdentifier>
+          <NewMemberFileName>Classes\Designer\BuildingModel\WallSpan.cs</NewMemberFileName>
+        </TypeIdentifier>
+      </Class>
+    </NestedTypes>
+    <TypeIdentifier>
+      <HashCode>ETAEElIwAAgCC0AmSAIhBI4hBRggnHKUAMgSCxCKFRM=</HashCode>
+      <FileName>Classes\Designer\BuildingModel\WallSpan.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="ForeSite.Designer.BuildingModel.EndWallSpan">
+    <Position X="21.25" Y="8" Width="1.5" />
+    <NestedTypes>
+      <Class Name="ForeSite.Designer.BuildingModel.EndWallSpan.EntityType" Collapsed="true">
+        <TypeIdentifier>
+          <NewMemberFileName>Classes\Designer\BuildingModel\EndWallSpan.cs</NewMemberFileName>
+        </TypeIdentifier>
+      </Class>
+    </NestedTypes>
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAAAAAQAAAAAgAAAAAAAAAAAAAAAAAAAAAAA=</HashCode>
+      <FileName>Classes\Designer\BuildingModel\EndWallSpan.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="ForeSite.Designer.BuildingModel.SideWallSpan">
+    <Position X="21.25" Y="5.5" Width="1.5" />
+    <NestedTypes>
+      <Class Name="ForeSite.Designer.BuildingModel.SideWallSpan.EntityType" Collapsed="true">
+        <TypeIdentifier>
+          <NewMemberFileName>Classes\Designer\BuildingModel\SideWallSpan.cs</NewMemberFileName>
+        </TypeIdentifier>
+      </Class>
+    </NestedTypes>
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAAAAAQAAAAAgAAABAAAAAAAAAAAAAAAAAAA=</HashCode>
+      <FileName>Classes\Designer\BuildingModel\SideWallSpan.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Enum Name="ForeSite.Designer.BuildingModel.WallCornerFlashingType" Collapsed="true">
+    <Position X="12.5" Y="1.5" Width="3" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAAAEAAAAAQAAAAAAAIAAAAAAAAAACAEAAAA=</HashCode>
+      <FileName>Classes\Designer\BuildingModel\WallCorner.cs</FileName>
+    </TypeIdentifier>
+  </Enum>
+  <Font Name="Segoe UI" Size="9" />
+</ClassDiagram>

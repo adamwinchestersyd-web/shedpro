@@ -1,0 +1,462 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Data;
+using System.Linq;
+using System.Text;
+
+namespace Resolv.Extensions.System.Data
+{
+    public static class DataExtensions
+    {
+        /// <summary>
+        /// Returns the ordinal for the specified column name, or -1 if the column name cannot be found
+        /// </summary>
+        /// <param name="dr"></param>
+        /// <param name="columnName"></param>
+        /// <returns></returns>
+        public static int GetOptionalOrdinal(this IDataRecord dr, string columnName)
+        {
+            // Code from: https://stackoverflow.com/questions/373230/check-for-column-name-in-a-sqldatareader-object
+            for (int i=0; i < dr.FieldCount; i++)
+            {
+                if (dr.GetName(i).Equals(columnName, StringComparison.InvariantCultureIgnoreCase))
+                {
+                    return i;
+                }
+            }
+
+            // RETURN: NOT FOUND
+            return -1;
+        }
+
+
+        /// <summary>
+        /// Returns true if the specified recordset/datareader contains the named column
+        /// </summary>
+        /// <param name="dr"></param>
+        /// <param name="columnName"></param>
+        /// <returns></returns>
+        public static bool TryGetOrdinal(this IDataRecord dr, string columnName, out int ordinal)
+        {
+            ordinal = GetOptionalOrdinal(dr, columnName);
+            return (ordinal >= 0);
+        }
+
+
+
+        /// <summary>
+        /// Returns true if the specified recordset/datareader contains the named column
+        /// </summary>
+        /// <param name="dr"></param>
+        /// <param name="columnName"></param>
+        /// <returns></returns>
+        public static bool ContainsColumn(this IDataRecord dr, string columnName)
+        {
+            int ordinal = GetOptionalOrdinal(dr, columnName);
+            return (ordinal >= 0);
+        }
+
+        /// <summary>
+        /// Returns TRUE if the specified column exists in the result set AND is not null
+        /// </summary>
+        /// <param name="dr"></param>
+        /// <param name="columnName"></param>
+        /// <returns></returns>
+        public static bool ContainsColumnWithValue(this IDataRecord dr, string columnName)
+        {
+            int ordinal = GetOptionalOrdinal(dr, columnName);
+            if (ordinal < 0)
+            {
+                return false;
+            }
+
+            return (!dr.IsDBNull(ordinal));
+        }
+
+
+
+
+        /// <summary>
+        /// Returns an empty string in place 
+        /// </summary>
+        /// <param name="dr">DataReader or DataRecord</param>
+        /// <param name="colName"></param>
+        /// <returns></returns>
+        public static string GetOptionalNullableString(this IDataRecord dr, string colName, string nullValueReplacement)
+        {
+            int colIndex = dr.GetOptionalOrdinal(colName);  // Raises an exception if name not found
+
+            if (colIndex >=0 && !dr.IsDBNull(colIndex))
+            {
+                return dr.GetString(colIndex);
+            }
+            else
+            {
+                return nullValueReplacement;
+            }
+                
+        }
+
+        /// <summary>
+        /// Returns an empty string in place 
+        /// </summary>
+        /// <param name="dr">DataReader or DataRecord</param>
+        /// <param name="colName"></param>
+        /// <returns></returns>
+        public static string GetNullableString(this IDataRecord dr, string colName, string nullValueReplacement)
+        {
+            int colIndex = dr.GetOrdinal(colName);  // Raises an exception if name not found
+
+            if (!dr.IsDBNull(colIndex))
+            {
+                return dr.GetString(colIndex);
+            }
+            else
+            {
+                return nullValueReplacement;
+            }
+        }
+
+
+
+
+
+        public static DateTime? GetOptionalNullableDate(this IDataRecord dr, string colName, DateTimeKind dateKind)
+        {
+            int colIndex = dr.GetOptionalOrdinal(colName);
+            if (colIndex >= 0 && !dr.IsDBNull(colIndex))
+            {
+                DateTime dbDate = dr.GetDateTime(colIndex);
+                return new DateTime(dbDate.Ticks, dateKind);
+            }
+            else
+            {
+                return null;
+            }
+        }
+
+        public static DateTime? GetNullableDate(this IDataRecord dr, string colName, DateTimeKind dateKind)
+        {
+            int colIndex = dr.GetOrdinal(colName);
+            if (!dr.IsDBNull(colIndex))
+            {
+                DateTime dbDate = dr.GetDateTime(colIndex);
+                return new DateTime(dbDate.Ticks, dateKind);
+            }
+            else
+            {
+                return null;
+            }
+        }
+
+
+
+        public static DateTime GetOptionalNullableDate(this IDataRecord dr, string colName, DateTimeKind dateKind, DateTime nullValueReplacement)
+        {
+            int colIndex = dr.GetOptionalOrdinal(colName);
+            if (colIndex >= 0 && !dr.IsDBNull(colIndex))
+            {
+                DateTime dbDate = dr.GetDateTime(colIndex);
+                return new DateTime(dbDate.Ticks, dateKind);
+            }
+            else
+            {
+                return nullValueReplacement;
+            }
+        }
+
+        public static DateTime GetNullableDate(this IDataRecord dr, string colName, DateTimeKind dateKind, DateTime nullValueReplacement)
+        {
+            int colIndex = dr.GetOrdinal(colName);
+            if (!dr.IsDBNull(colIndex))
+            {
+                DateTime dbDate = dr.GetDateTime(colIndex);
+                return new DateTime(dbDate.Ticks, dateKind);
+            }
+            else
+            {
+                return nullValueReplacement;
+            }
+        }
+
+
+
+
+
+        public static double? GetOptionalNullableDouble(this IDataRecord dr, string colName)
+        {
+            int colIndex = dr.GetOptionalOrdinal(colName);
+            if (colIndex >= 0 && !dr.IsDBNull(colIndex))
+            {
+                return dr.GetDouble(colIndex);
+            }
+            else
+            {
+                return null;
+            }
+        }
+
+
+        public static double? GetNullableDouble(this IDataRecord dr, string colName)
+        {
+            int colIndex = dr.GetOrdinal(colName);
+            if (!dr.IsDBNull(colIndex))
+            {
+                return dr.GetDouble(colIndex);
+            }
+            else
+            {
+                return null;
+            }
+        }
+
+
+
+        public static double GetOptionalNullableDouble(this IDataRecord dr, string colName, double nullValueReplacement)
+        {
+            int colIndex = dr.GetOptionalOrdinal(colName);
+            if (colIndex >= 0 && !dr.IsDBNull(colIndex))
+            {
+                return dr.GetDouble(colIndex);
+            }
+            else
+            {
+                return nullValueReplacement;
+            }
+        }
+
+
+        public static double GetNullableDouble(this IDataRecord dr, string colName, double nullValueReplacement)
+        {
+            int colIndex = dr.GetOrdinal(colName);
+            if (!dr.IsDBNull(colIndex))
+            {
+                return dr.GetDouble(colIndex);
+            }
+            else
+            {
+                return nullValueReplacement;
+            }
+        }
+
+
+
+
+
+        public static UInt64 GetOptionalNullableUInt64(this IDataRecord dr, string colName, UInt64 nullValueReplacement)
+        {
+            int colIndex = dr.GetOptionalOrdinal(colName);
+            if (colIndex >= 0 && !dr.IsDBNull(colIndex))
+            {
+                return (UInt64)dr.GetValue(colIndex);
+            }
+            else
+            {
+                return nullValueReplacement;
+            }
+        }
+
+
+        public static UInt64 GetNullableUInt64(this IDataRecord dr, string colName, UInt64 nullValueReplacement)
+        {
+            int colIndex = dr.GetOrdinal(colName);
+            if (!dr.IsDBNull(colIndex))
+            {
+                return (UInt64)dr.GetValue(colIndex);
+            }
+            else
+            {
+                return nullValueReplacement;
+            }
+        }
+
+
+
+        public static UInt64? GetOptionalNullableUInt64(this IDataRecord dr, string colName)
+        {
+            int colIndex = dr.GetOptionalOrdinal(colName);
+            if (colIndex >= 0 && !dr.IsDBNull(colIndex))
+            {
+                return (UInt64)dr.GetValue(colIndex);
+            }
+            else
+            {
+                return null;
+            }
+        }
+
+
+        public static UInt64? GetNullableUInt64(this IDataRecord dr, string colName)
+        {
+            int colIndex = dr.GetOrdinal(colName);
+            if (!dr.IsDBNull(colIndex))
+            {
+                return (UInt64)dr.GetValue(colIndex);
+            }
+            else
+            {
+                return null;
+            }
+        }
+
+
+
+
+
+        public static UInt32 GetOptionalNullableUInt32(this IDataRecord dr, string colName, UInt32 nullValueReplacement)
+        {
+            int colIndex = dr.GetOptionalOrdinal(colName);
+            if (colIndex >= 0 && !dr.IsDBNull(colIndex))
+            {
+                //return (UInt32)(dr.GetInt32(colIndex) + 2147483648);
+                return (UInt32)dr.GetValue(colIndex);
+            }
+            else
+            {
+                return nullValueReplacement;
+            }
+        }
+
+
+        public static UInt32 GetNullableUInt32(this IDataRecord dr, string colName, UInt32 nullValueReplacement)
+        {
+            int colIndex = dr.GetOrdinal(colName);
+            if (!dr.IsDBNull(colIndex))
+            {
+                //return (UInt32)(dr.GetInt32(colIndex) + 2147483648);
+                return (UInt32)dr.GetValue(colIndex);
+            }
+            else
+            {
+                return nullValueReplacement;
+            }
+        }
+
+        public static UInt32? GetNullableUInt32(this IDataRecord dr, string colName)
+        {
+            int colIndex = dr.GetOrdinal(colName);
+            if (!dr.IsDBNull(colIndex))
+            {
+                return (UInt32)dr.GetValue(colIndex);
+            }
+            else
+            {
+                return null;
+            }
+        }
+
+
+        public static Int32 GetOptionalNullableInt32(this IDataRecord dr, string colName, Int32 nullValueReplacement)
+        {
+            int colIndex = dr.GetOptionalOrdinal(colName);
+            if (colIndex >= 0 && !dr.IsDBNull(colIndex))
+            {
+                return dr.GetInt32(colIndex);
+            }
+            else
+            {
+                return nullValueReplacement;
+            }
+        }
+
+        public static Int32? GetOptionalNullableInt32(this IDataRecord dr, string colName)
+        {
+            int colIndex = dr.GetOptionalOrdinal(colName);
+            if (colIndex >= 0 && !dr.IsDBNull(colIndex))
+            {
+                return dr.GetInt32(colIndex);
+            }
+            else
+            {
+                return null;
+            }
+        }
+
+        public static Int32 GetNullableInt32(this IDataRecord dr, string colName, Int32 nullValueReplacement)
+        {
+            int colIndex = dr.GetOrdinal(colName);
+            if (!dr.IsDBNull(colIndex))
+            {
+                return dr.GetInt32(colIndex);
+            }
+            else
+            {
+                return nullValueReplacement;
+            }
+        }
+
+        public static Int32? GetNullableInt32(this IDataRecord dr, string colName)
+        {
+            int colIndex = dr.GetOrdinal(colName);
+            if (!dr.IsDBNull(colIndex))
+            {
+                return dr.GetInt32(colIndex);
+            }
+            else
+            {
+                return null;
+            }
+        }
+
+
+
+
+        public static UInt16 GetOptionalNullableUInt16(this IDataRecord dr, string colName, UInt16 nullValueReplacement)
+        {
+            int colIndex = dr.GetOptionalOrdinal(colName);
+            if (colIndex >= 0 && !dr.IsDBNull(colIndex))
+            {
+                //return (UInt16)(dr.GetInt16(colIndex) + 32768);
+                return (UInt16)dr.GetValue(colIndex);
+            }
+            else
+            {
+                return nullValueReplacement;
+            }
+        }
+
+
+        public static UInt16 GetNullableUInt16(this IDataRecord dr, string colName, UInt16 nullValueReplacement)
+        {
+            int colIndex = dr.GetOrdinal(colName);
+            if (!dr.IsDBNull(colIndex))
+            {
+                //return (UInt16)(dr.GetInt16(colIndex) + 32768);
+                return (UInt16)dr.GetValue(colIndex);
+            }
+            else
+            {
+                return nullValueReplacement;
+            }
+        }
+
+
+
+        public static Int16 GetOptionalNullableInt16(this IDataRecord dr, string colName, Int16 nullValueReplacement)
+        {
+            int colIndex = dr.GetOptionalOrdinal(colName);
+            if (colIndex >= 0 && !dr.IsDBNull(colIndex))
+            {
+                return dr.GetInt16(colIndex);
+            }
+            else
+            {
+                return nullValueReplacement;
+            }
+        }
+
+        public static Int16 GetNullableInt16(this IDataRecord dr, string colName, Int16 nullValueReplacement)
+        {
+            int colIndex = dr.GetOrdinal(colName);
+            if (!dr.IsDBNull(colIndex))
+            {
+                return dr.GetInt16(colIndex);
+            }
+            else
+            {
+                return nullValueReplacement;
+            }
+        }
+
+    }
+}

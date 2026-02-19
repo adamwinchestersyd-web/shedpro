@@ -1,0 +1,404 @@
+﻿using System;
+using System.Collections;
+using System.Collections.Generic;
+using System.Linq;
+using System.Reflection;
+using System.Text;
+
+
+namespace Resolv.Extensions.System
+{
+    public class ObjectDumperOptions
+    {
+        public ObjectDumperOptions()
+        {
+            this.IndentSize = 4;
+            this.PropertyNameFormat = "{0}";
+            this.PropertySimpleValueFormat = "{0}";
+            this.ListObjectDetailMultipleTimes = false;
+            this.UseClassShortNames = false;
+        }
+
+        public int IndentSize { get; set; }
+
+        public string PropertyNameFormat { get; set; }
+
+        public string PropertySimpleValueFormat { get; set; }
+
+        public bool ListObjectDetailMultipleTimes { get; set; }
+
+        /// <summary>
+        /// If TRUE then type names shown for objects will use only the 
+        /// short name for the class, not the fully qualified name (with namespace)
+        /// </summary>
+        public bool UseClassShortNames { get; set; }
+    }
+
+
+    public class ObjectDumper
+    {
+        // Refer to: http://stackoverflow.com/questions/852181/c-printing-all-properties-of-an-object
+        // Answer: http://stackoverflow.com/a/10478008/949129
+
+        //private int _level;
+
+        private ObjectDumperOptions _options;
+
+        private StringBuilder _stringBuilder;
+        private List<int> _hashListOfFoundElements;
+
+        private readonly HashSet<Type> _ignoredTypes;
+        private HashSet<Type> _ignoredDerivedTypes;
+
+        private ObjectDumper(ObjectDumperOptions options, IEnumerable<Type> ignoredTypes)
+        {
+            this._options = options ?? new ObjectDumperOptions();
+
+            if (ignoredTypes != null)
+            {
+                this._ignoredTypes = new HashSet<Type>(ignoredTypes);
+            }
+        }
+
+        public static string Dump(object element, ObjectDumperOptions options = null, IEnumerable<Type> ignoredTypes = null)
+        {
+            var instance = new ObjectDumper(options, ignoredTypes);
+            return instance.DumpElement(element);
+        }
+
+        private bool IsIgnoredObject(object element)
+        {
+            if (element == null)
+                return false;
+
+            return this.IsIgnoredType(element.GetType());
+        }
+
+        private bool IsIgnoredType(Type elementType)
+        {
+            if (this._ignoredTypes == null)
+                return false;
+
+            if (this._ignoredTypes.Contains(elementType))
+                return true;
+
+            if (this._ignoredDerivedTypes != null && this._ignoredDerivedTypes.Contains(elementType))
+                return true;
+
+            // Test for sub types of each ignored type
+                foreach (Type type in this._ignoredTypes)
+                {
+                    if (!type.IsAssignableFrom(elementType))
+                        continue;
+
+                    // elementType is a subclass of the ignored type, or implements the ignored interface. Add the concrete type to the list of ignored derived types
+                    if (this._ignoredDerivedTypes == null)
+                        this._ignoredDerivedTypes = new HashSet<Type>();
+
+                    this._ignoredDerivedTypes.Add(elementType);
+                    return true;
+                }
+
+            // RETURN: NOT Ignored
+            return false;
+        }
+
+
+        private string DumpElement(object element)
+        {
+            _stringBuilder = new StringBuilder();
+            _hashListOfFoundElements = new List<int>();
+
+            this.DumpElement(0, element);
+
+            return _stringBuilder.ToString();
+        }
+
+        private void DumpElement(int level, object element)
+        {
+            // STEP 1: Handle Simple elements
+                if (element == null || element is ValueType || element is string)
+                {
+                    Write(level, FormatValue(element));
+                    return;
+                }
+
+            //// STEP 2: Handle skipped elements (show object summary only)
+            //    if (!this._options.ListObjectDetailMultipleTimes && IsTouched(element))
+            //    {
+            //        Write(
+            //            level,
+            //            String.Format(
+            //                "{{{0}: \"{1}\"}} (object detail previously listed)",
+            //                FormatTypeName(element),
+            //                element.ToString()
+            //            )
+            //        );
+            //        return;
+            //    }
+
+            // STEP 3: FLAG object as touched
+                this.FlagIsTouched(element);
+
+            // STEP 4: Handle ignored elements (show object summary only)
+                Type elementType = element.GetType();
+                if (this.IsIgnoredType(elementType))
+                {
+                    Write(
+                        level,
+                        FormatValue(element, showObjectAsSummary: true)
+                    );
+                    return;
+                }
+
+            // STEP 5: DUMP Collections
+                // OPTION 5a: Dump Keyed Collection
+                IDictionary dictionaryElement = element as IDictionary;
+                if (dictionaryElement != null)
+                {
+                    DumpDictionary(level, dictionaryElement);
+                    return;
+                }
+
+                // OPTION 5b: Dump List/Enumerable Collection
+                IEnumerable enumerableElement = element as IEnumerable;
+                if (enumerableElement != null)
+                {
+                    DumpCollection(level, enumerableElement);
+                    return;
+                }
+
+            // STEP 6: Dump Objects
+                if (level == 0)
+                {
+                    Write(level, FormatValue(element, showObjectAsSummary:false));      // Outputs type name with ...
+                    level++;
+                }
+                DumpObject(level, element);
+        }
+
+
+        private void DumpCollection(int level, IEnumerable enumerableElement)
+        {
+            int i = 0;
+            foreach (object item in enumerableElement)
+            {
+                string itemName = string.Format("[{0}]", i);
+
+                DumpNameValuePair(level, itemName, item);
+                i++;
+            }
+        }
+
+        private void DumpDictionary(int level, IDictionary dictionaryElement)
+        {
+            foreach (object key in dictionaryElement.Keys)
+            {
+                string keyDisplay = key.ToString();
+                object item = dictionaryElement[key];
+
+                string itemName = string.Format("[\"{0}\"]", keyDisplay);
+
+                DumpNameValuePair(level, itemName, item);
+            }
+        }
+
+
+        private void DumpObject(int level, object element)
+        {
+            // STEP 1: Get list of public fields and properties
+                MemberInfo[] members = element.GetType().GetMembers(BindingFlags.Public | BindingFlags.Instance);
+
+            // STEP 2: Output each Field / Property
+                foreach (MemberInfo memberInfo in members)
+                {
+                    DumpObjectProperty(level, element, memberInfo);
+                }
+        }
+
+        private void DumpObjectProperty(int level, object element, MemberInfo memberInfo)
+        {
+            // STEP 1: Get details of member as field, or as property
+                FieldInfo fieldInfo = memberInfo as FieldInfo;
+                PropertyInfo propertyInfo = memberInfo as PropertyInfo;
+
+                if (fieldInfo == null && propertyInfo == null)
+                {
+                    // ABORT if we could not get info
+                    return;
+                }
+                
+            // STEP 2: Get information about data type of field/property
+                Type type = (fieldInfo != null)
+                    ? fieldInfo.FieldType
+                    : propertyInfo.PropertyType;
+
+            // STEP 3: Get value of field/property from object being dumped
+                object value = (fieldInfo != null)
+                                   ? fieldInfo.GetValue(element)
+                                   : propertyInfo.GetValue(element, null);
+
+
+            // STEP 4: Dump value using appropriate handling
+                DumpNameValuePair(level, memberInfo.Name, value);    
+
+                //if (!this._options.ListObjectDetailMultipleTimes && AlreadyTouched(value))
+                //{
+                //    Write(
+                //        level,
+                //        "{0}: {1} (object detail previously listed)",
+
+                //        FormatPropertyName(memberInfo.Name),
+                //        FormatValue(value, true)
+                //    );  
+                //} 
+                //else
+                //{
+                //    DumpNameValuePair(level, memberInfo.Name, value);    
+                //}
+        }
+
+
+        private void DumpNameValuePair(int level, string name, object value)
+        {
+            // STEP 1: Get basic information about value
+                Type type = (value == null) ? null : value.GetType();
+                //bool isEnumerable = (type != null) && typeof(IEnumerable).IsAssignableFrom(type);
+
+
+            // STEP 2: Output simple values and ignored types without recursion
+                bool recurse = true;
+                string note = "";
+
+                if (value == null || type.IsValueType || type == typeof(string))
+                {
+                    recurse = false;
+                }
+                else if (this.IsIgnoredType(type))
+                {
+                    recurse = false;
+                }
+                else if (!this._options.ListObjectDetailMultipleTimes && IsTouched(value))
+                {
+                    recurse = false;
+                    note = " (object detail previously listed)";
+                }
+
+            // STEP 4: Output Value
+                Write(
+                    level,
+                    "{0}: {1}{2}",
+
+                    FormatPropertyName(name),
+                    FormatValue(value, !recurse),       // When recurse is false, FormatValue will show object as a summary
+                    note        // Reason for summary may be appended to line
+                );    
+
+            // STEP 5: Recurse into additional levels
+                if (recurse)
+                {
+                    DumpElement(level + 1, value); 
+                }
+        }
+
+
+
+
+        private void FlagIsTouched(object value)
+        {
+            _hashListOfFoundElements.Add(value.GetHashCode());
+        }
+
+        private bool IsTouched(object value)
+        {
+            if (value == null)
+                return false;
+
+            int hash = value.GetHashCode();
+            for (var i = 0; i < _hashListOfFoundElements.Count; i++)
+            {
+                if (_hashListOfFoundElements[i] == hash)
+                    return true;
+            }
+            return false;
+        }
+
+        private void Write(int level, string value, params object[] args)
+        {
+            string space = new string(' ', level * this._options.IndentSize);
+
+            if (args != null && args.Length > 0)
+                value = string.Format(value, args);
+
+            _stringBuilder.AppendLine(space + value);
+        }
+
+
+        private string FormatTypeName(object o)
+        {
+            return (this._options.UseClassShortNames) 
+                ? FormatGenericTypeString(o.GetType()) 
+                : o.GetType().FullName;
+        }
+
+
+        /// <summary>
+        /// Translate short names for generic types from CLR format (e.g. List`1) to c# style (e.g. List&lt;string&gt;)
+        /// </summary>
+        /// <param name="t"></param>
+        /// <returns></returns>
+        private static string FormatGenericTypeString(Type t)
+        {
+            if (!t.IsGenericType)
+            {
+                return t.Name;
+            }
+
+            string genericTypeName = t.GetGenericTypeDefinition().Name;
+            genericTypeName = genericTypeName.Substring(0, genericTypeName.IndexOf('`'));
+            string genericArgs = string.Join(",", t.GetGenericArguments().Select(ta => FormatGenericTypeString(ta)).ToArray());
+            return genericTypeName + "<" + genericArgs + ">";
+        }
+
+
+        private string FormatValue(object o, bool showObjectAsSummary = false)
+        {
+            string value;
+
+            if (o == null)
+                value = ("null");
+
+            else if (o is DateTime)
+                value = (((DateTime)o).ToShortDateString());
+
+            else if (o is string)
+                value = string.Format("\"{0}\"", o);
+
+            else if (o is char && (char)o == '\0')
+                value = string.Empty;
+
+            else if (o is ValueType)
+                value = (o.ToString());
+
+            else if (o is IEnumerable)
+                value = String.Concat("{", FormatTypeName(o), "[]}...");
+
+            else if (showObjectAsSummary)
+                // Output object type with string summary
+                value = String.Concat("{", FormatTypeName(o), ": \"", o.ToString() , "\"}");
+
+            else 
+                // Output object type only
+                value = String.Concat("{", FormatTypeName(o), "}...");
+
+            return String.Format(this._options.PropertySimpleValueFormat, value);
+
+        }
+
+        private string FormatPropertyName(string propertyName)
+        {
+            return String.Format(this._options.PropertyNameFormat, propertyName);
+        }
+
+    }
+}

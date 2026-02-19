@@ -1,0 +1,76 @@
+﻿<UserControl x:Class="ResolvCMFTest.ForeSite.UI.WindCodeUI.WindCodeViewer"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             
+             xmlns:rscmf="clr-namespace:Resolv.CMF.UI.WPF;assembly=ResolvCMF.UI.WPF"
+             xmlns:rscmfve="clr-namespace:Resolv.CMF.UI.WPF.ValueEditors;assembly=ResolvCMF.UI.WPF"
+             
+             DataContext="{Binding RelativeSource={RelativeSource Self}}"
+             
+             mc:Ignorable="d" 
+             d:DesignHeight="400" d:DesignWidth="800">
+
+    <Grid Background="{StaticResource Gradient_DocumentBackground}">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="50"></RowDefinition>
+            <RowDefinition Height="*"></RowDefinition>
+        </Grid.RowDefinitions>
+
+        <rscmf:ValueEditorController x:Name="controller"/>
+
+        <Border Grid.Row="0" Background="White">
+            <TextBlock VerticalAlignment="Bottom" FontFamily="AvantGarde Bk BT,Arial" FontSize="28pt" Foreground="Gray" Margin="10,0,0,0">wind code details</TextBlock>
+        </Border>
+
+        <TabControl 
+            Grid.Row="1"
+            Grid.RowSpan="2" 
+            Name="tcWindows" 
+            BorderBrush="Transparent" BorderThickness="0" 
+            TabStripPlacement="Bottom" 
+            Style="{StaticResource TabControlStyle_DocumentViewer}" 
+            ItemContainerStyle="{StaticResource TabItemStyle_DocumentViewer}"
+            >
+            <TabItem Header="basic details" IsSelected="True">
+                <Grid Margin="0">
+                    <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled" VerticalAlignment="Stretch" HorizontalAlignment="Stretch" Margin="0,0,0,0">
+                        <StackPanel Orientation="Vertical" Margin="10">
+                            <Label Margin="0,10,0,0" FontWeight="DemiBold" Padding="0,1,0,2">Name</Label>
+                            
+                            <rscmf:ValueEditorTextBox 
+                                x:Name="txtTitle" 
+                                rscmf:ValueEditorController.ControllerName="controller" 
+                                rscmf:ValueEditorController.BoundPropertyName="Meta.Title">
+                                    <rscmf:ValueEditorTextBox.InputHandler>
+                                        <rscmf:TextboxInputHandlerDefault />
+                                    </rscmf:ValueEditorTextBox.InputHandler>
+                            </rscmf:ValueEditorTextBox>
+
+                            <Label Margin="0,10,0,0" FontWeight="DemiBold" Padding="0,1,0,2">Description</Label>
+                            <rscmf:ValueEditorTextBox 
+                                x:Name="txtDescription" 
+                                AcceptsReturn="True"
+                                TextWrapping="Wrap"
+                                MinLines="5"
+                                MinHeight="100"
+                                Height="Auto"
+                                rscmf:ValueEditorController.ControllerName="controller" 
+                                rscmf:ValueEditorController.BoundPropertyName="Meta.Description">
+                                <rscmf:ValueEditorTextBox.InputHandler>
+                                    <rscmf:TextboxInputHandlerDefault />
+                                </rscmf:ValueEditorTextBox.InputHandler>
+                            </rscmf:ValueEditorTextBox>
+                        </StackPanel>
+                    </ScrollViewer>
+                </Grid>
+            </TabItem>
+            <TabItem Header="parameters" IsSelected="False">
+                <!-- Can set PropertyColumnWidth="{numeric width in pixels}" here, but leaving it as default will auto-size property column to content -->
+                <rscmf:PropertySheet x:Name="ctlProperties" BorderBrush="#333" BorderThickness="1" Background="#999" Margin="10" VerticalAlignment="Stretch"></rscmf:PropertySheet>
+            </TabItem>
+        </TabControl>
+            
+    </Grid>
+</UserControl>
